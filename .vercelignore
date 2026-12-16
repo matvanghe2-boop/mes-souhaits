@@ -4,3 +4,6 @@ README.md
 .env*
 .gitignore
 .vercel
+
+# graphify (carte du code pour Claude, regénérée en local)
+graphify-out/

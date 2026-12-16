@@ -1,0 +1,5 @@
+{
+  "commande": "node outils/verifier-syntaxe.mjs",
+  "delai_s": 60,
+  "essais_max": 3
+}
