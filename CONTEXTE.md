@@ -26,7 +26,7 @@ On dit « Je m'en occupe » avec son prénom, et tout le monde voit en direct qu
 ## Décisions et ce qui a été écarté exprès
 - Mode admin par clé dans le fragment d'URL : `https://<site>/#admin=<ADMIN_KEY>`.
 - `MIGRATION_DEPUIS` / `MIGRATION_VERS` (facultatif) emmènent les réglages des visiteurs après un changement d'adresse.
-- Dans Orbit : catégorie Relations, pingouin de fête (ajouté le 2026-11-17).
+- Dans Orbit : catégorie Relations, pingouin de fête (ajouté le 2026-11-17). Le fond du réseau reste en `theme="default"` : la page a déjà sa neige.
 
 ## État actuel
 - En ligne. Dernière modification des fichiers le 2026-12-15.

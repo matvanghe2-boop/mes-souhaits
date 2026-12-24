@@ -635,7 +635,8 @@ h1.long{font-size:clamp(2.4rem,8vw,5rem)}
 </head>
 <body>
 <orbit-header app-name="Mes souhaits" theme="gift" accent-var="--bougie" github="https://github.com/matvanghe2-boop/mes-souhaits" compact static></orbit-header>
-<orbit-ambient accent-var="--bougie" density="0.6" blend="screen"></orbit-ambient>
+<!-- theme="default" : la page a déjà sa propre neige, le fond du réseau n'en ajoute pas une seconde. -->
+<orbit-ambient theme="default" accent-var="--bougie" density="0.6" blend="screen"></orbit-ambient>
 <div class="intro" id="intro">
   <div class="intro-guirlande" id="intro-guirlande">
     <svg viewBox="0 0 360 46" preserveAspectRatio="none"><path d="M0 6 Q20 40 40 6 Q60 40 80 6 Q100 40 120 6 Q140 40 160 6 Q180 40 200 6 Q220 40 240 6 Q260 40 280 6 Q300 40 320 6 Q340 40 360 6"/></svg>
