@@ -29,6 +29,7 @@ On dit « Je m'en occupe » avec son prénom, et tout le monde voit en direct qu
 - Dans Orbit : catégorie Relations, pingouin de fête (ajouté le 2026-11-17). Le fond du réseau reste en `theme="default"` : la page a déjà sa neige.
 
 ## État actuel
+- 2026-12-24, **en ligne** : polices servies par le site au lieu de Google Fonts, mêmes familles et mêmes graisses (`polices/`, déclarées en tête du style de `page.html`). `outils/partage.html`, qui fabrique les images, reste sur Google.
 - En ligne. Dernière modification des fichiers le 2026-12-15.
 - 2026-12-16 : `CLAUDE.md`, `CONTEXTE.md`, `.claude/` et `outils/verifier-syntaxe.mjs` commités et poussés ;
   `graphify-out/` ignoré par git et par Vercel.

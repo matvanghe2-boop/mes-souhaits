@@ -50,8 +50,9 @@ http.createServer(async (req, res) => {
       "/partage-fete.jpg": ["partage-fete.jpg", "image/jpeg"],
       "/apple-touch-icon.png": ["apple-touch-icon.png", "image/png"]
     };
-    if (statiques[url.pathname]) {
-      const [fichier, type] = statiques[url.pathname];
+    const police = /^\/polices\/([a-z0-9-]+\.woff2)$/.exec(url.pathname);
+    if (police || statiques[url.pathname]) {
+      const [fichier, type] = police ? [`polices/${police[1]}`, "font/woff2"] : statiques[url.pathname];
       res.writeHead(200, { "content-type": type, "cache-control": "no-store" });
       res.end(await readFile(path.join(racine, fichier)));
       return;
