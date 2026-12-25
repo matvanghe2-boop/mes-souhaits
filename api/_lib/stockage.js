@@ -5,6 +5,7 @@
 export const CLES = {
   liste: "noel:liste",
   resa: "noel:reservations",
+  mercis: "noel:mercis",
   version: "noel:version"
 };
 

@@ -27,6 +27,29 @@ export async function lireCorps(request, max = 200000) {
   }
 }
 
+/* ---------- Cadeau à plusieurs ----------
+   Une part = une entrée de la table des réservations. La première garde le nom de champ d'un cadeau simple
+   (« velo »), les suivantes s'appellent « velo#2 », « velo#3 »… : une réservation d'avant reste lisible telle
+   quelle, et un cadeau peut passer de une à plusieurs personnes sans rien déplacer. */
+export const PARTS_MAX = 12;
+export const nombreDeParts = c => { const n = Math.round(Number(c && c.parts)); return n >= 2 ? Math.min(n, PARTS_MAX) : 1; };
+export const champPart = (id, rang) => (rang === 1 ? id : `${id}#${rang}`);
+export const champsDe = id => Array.from({ length: PARTS_MAX }, (_, i) => champPart(id, i + 1));
+
+/** Table brute → Map id → [{ champ, brut, h }], dans l'ordre des parts. */
+export function parCadeau(plat) {
+  const t = Array.isArray(plat) ? plat : [], sortie = new Map();
+  for (let i = 0; i + 1 < t.length; i += 2) {
+    const [id, rang] = String(t[i]).split("#");
+    let h = "";
+    try { h = JSON.parse(t[i + 1]).h || ""; } catch { /* entrée illisible */ }
+    if (!sortie.has(id)) sortie.set(id, []);
+    sortie.get(id).push({ champ: t[i], rang: Number(rang || 1), brut: t[i + 1], h });
+  }
+  for (const places of sortie.values()) places.sort((a, b) => a.rang - b.rang);
+  return sortie;
+}
+
 export const empreinte = s => createHash("sha256").update(String(s)).digest("hex");
 
 export function memeSecret(a, b) {
@@ -69,14 +92,25 @@ export function reservationPublique(brut) {
   } catch { return null; }
 }
 
-export function reservationsPubliques(plat) {
-  const sortie = {};
-  const t = Array.isArray(plat) ? plat : [];
-  for (let i = 0; i + 1 < t.length; i += 2) {
-    const r = reservationPublique(t[i + 1]);
-    if (r) sortie[t[i]] = r;
+const enumerer = noms => (noms.length > 1 ? `${noms.slice(0, -1).join(", ")} et ${noms[noms.length - 1]}` : noms[0] || "");
+
+/** Un cadeau complet à plusieurs, résumé en une réservation. */
+export const reservationCommune = parts => ({ nom: enumerer(parts.map(p => p.nom)), message: "", quand: Math.max(...parts.map(p => Number(p.quand) || 0)), cle: parts[0].cle });
+
+/** `reservations` : ce qui est pris, comme avant (un cadeau à plusieurs n'y est qu'une fois complet).
+    `parts` : qui a pris une part, pour les seuls cadeaux à plusieurs. */
+export function reservationsPubliques(plat, liste) {
+  const parts = {}, reservations = {};
+  const attendues = new Map(((liste && liste.cadeaux) || []).map(c => [c.id, nombreDeParts(c)]));
+  for (const [id, places] of parCadeau(plat)) {
+    const publiques = places.map(p => reservationPublique(p.brut)).filter(Boolean);
+    if (!publiques.length) continue;
+    const n = attendues.get(id) || 1;
+    if (n === 1) { reservations[id] = publiques[0]; continue; }
+    parts[id] = publiques;
+    if (publiques.length >= n) reservations[id] = reservationCommune(publiques);
   }
-  return sortie;
+  return { reservations, parts };
 }
 
 /** Vérifie et nettoie la liste envoyée par le mode admin. */
@@ -121,6 +155,7 @@ export function nettoyerListe(brut) {
       lien,
       coeur: g.coeur === true,
       papier: papier >= 1 && papier <= 6 ? papier : 1,
+      parts: nombreDeParts(g),
       suggestion: texte(g.suggestion, 80),
       mot: texte(g.mot, 200)
     });

@@ -15,7 +15,8 @@ export async function GET(request) {
       if (String(actuelle) === v) return json({ inchange: true, version: actuelle });
     }
     const [version, liste, resa] = await redis(["GET", CLES.version], ["GET", CLES.liste], ["HGETALL", CLES.resa]);
-    return json({ version: Number(version || 0), liste: lireListe(liste), reservations: reservationsPubliques(resa) });
+    const lue = lireListe(liste);
+    return json({ version: Number(version || 0), liste: lue, ...reservationsPubliques(resa, lue) });
   } catch (e) {
     return erreurBase(e);
   }

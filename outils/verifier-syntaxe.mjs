@@ -88,3 +88,6 @@ if (problemes.length) {
   process.exit(1);
 }
 console.log(`OK : ${nScripts} fichier(s) JavaScript et ${nBlocs} bloc(s) <script> vérifiés, liens locaux présents.`);
+
+// Puis les essais du serveur (parts, réservations, page gardée, mercis), sur une base en mémoire.
+process.exit(spawnSync(process.execPath, [join(racine, "outils/tester.mjs")], { stdio: "inherit" }).status ?? 1);

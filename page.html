@@ -31,6 +31,12 @@
 })();
 try{if(!localStorage.getItem((window.__DEMO__?"mes-souhaits-demo:":"noel-famille:")+"vu")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro-active")}catch(e){}
 </script>
+<script>
+/* La page est gardée par Vercel, la liste jamais : on la demande dès la première ligne, le script du bas n'a plus qu'à la lire. */
+if (!window.__DEMO__ && window.fetch) window.__ETAT__ = fetch("/api/etat", { cache: "no-store" })
+  .then(function (r) { return r.json().then(function (c) { return { statut: r.status, corps: c }; }); })
+  .catch(function () { return null; });
+</script>
 <!-- Signature du réseau Orbit : le bandeau et le fond animé partagés par tous les sites du hub. -->
 <script src="https://orbit-umber-sigma.vercel.app/orbit-header.js" defer></script>
 <script src="https://orbit-umber-sigma.vercel.app/orbit-ambient.js" defer></script>
@@ -127,7 +133,6 @@ button,input,textarea{font:inherit;color:inherit}
   background:radial-gradient(ellipse at 50% 45%,var(--nuit-2),var(--nuit) 72%);color:var(--givre);cursor:pointer;text-align:center}
 .intro-active .intro,.intro.sortie{display:grid}
 .intro-active body{overflow:hidden}
-.intro-active .site *,.intro-active .site *::before,.intro-active .site *::after{animation-play-state:paused!important}
 .intro.sortie{animation:intro-sortie .8s ease forwards;pointer-events:none}
 @keyframes intro-sortie{to{opacity:0;transform:scale(1.08)}}
 .intro-guirlande{position:relative;width:min(360px,86vw);height:72px}
@@ -170,20 +175,27 @@ orbit-header:not(:defined){height:calc(47px + env(safe-area-inset-top,0px))}
 .ampoule:nth-child(4n+1){--duree:2.9s}
 .ampoule::before{content:"";position:absolute;left:50%;top:-5px;width:7px;height:6px;translate:-50% 0;background:var(--fil);border-radius:2px}
 .ampoule.flash{scale:1.6}
-@keyframes allume{from{opacity:.12;box-shadow:none}}
-@keyframes scintille{to{opacity:.5;box-shadow:0 1px 5px 0 var(--c)}}
+/* Tout est pris : la guirlande passe au doré, d'un bout à l'autre. */
+.ampoule{transition:scale .2s cubic-bezier(.3,1.6,.5,1),background-color .6s calc(var(--i)*60ms),box-shadow .6s calc(var(--i)*60ms)}
+.tout-pris .ampoule{--c:#ffc640!important}
+.tout-pris .fil path.cable{stroke:#9a7a2c}
+.tout-pris .piste-rempli{background:linear-gradient(90deg,var(--bougie),var(--bougie-clair))}
+/* Ce qui sort de l'écran s'arrête. */
+.loin,.loin *,.loin *::before,.loin *::after{animation-play-state:paused!important}
+@keyframes allume{from{opacity:.12}}
+@keyframes scintille{to{opacity:.5}}
 
 /* ---------- En-tête et ciel ---------- */
-.hero{position:relative;padding-block:14px 170px}
+.hero{position:relative;padding-block:14px 170px;overflow-x:clip}
 .ciel{position:absolute;left:0;right:0;top:-56px;bottom:150px;z-index:0;pointer-events:none;overflow:hidden;will-change:transform}
-.etoile-ciel{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:.25;animation:etoile-brille var(--d) ease-in-out var(--r) infinite alternate}
-@keyframes etoile-brille{to{opacity:.95;transform:scale(1.35)}}
 .filante{position:absolute;width:140px;height:2px;margin-left:-140px;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,250,235,.95));transform-origin:100% 50%;opacity:0}
 .filante::after{content:"";position:absolute;right:-3px;top:-2px;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 10px 3px rgba(255,241,204,.75)}
 .lune{position:absolute;z-index:1;top:34px;right:max(22px,7vw);width:64px;height:64px;border-radius:50%;will-change:transform;
   background:radial-gradient(circle at 36% 34%,#fffaf0,#ebe3d0 58%,#d4c9b0);
-  box-shadow:0 0 40px 10px rgba(255,241,204,.16),0 0 120px 50px rgba(255,241,204,.06);animation:lune-halo 6s ease-in-out infinite alternate}
-@keyframes lune-halo{to{box-shadow:0 0 54px 16px rgba(255,241,204,.22),0 0 150px 60px rgba(255,241,204,.08)}}
+  box-shadow:0 0 34px 8px rgba(255,241,204,.16)}
+.lune::before{content:"";position:absolute;inset:-130px;border-radius:50%;opacity:.55;animation:lune-halo 6s ease-in-out infinite alternate;
+  background:radial-gradient(closest-side,transparent 19%,rgba(255,241,204,.2) 20%,rgba(255,241,204,.07) 48%,transparent)}
+@keyframes lune-halo{to{opacity:1}}
 .lune::after{content:"";position:absolute;left:22%;top:52%;width:16%;height:16%;border-radius:50%;background:rgba(160,145,115,.25);box-shadow:18px -14px 0 -2px rgba(160,145,115,.18)}
 .hero-in{position:relative;z-index:2;display:grid;gap:44px;align-items:center}
 @media (min-width:860px){.hero-in{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
@@ -192,8 +204,8 @@ h1{margin:0;font-family:var(--f-titre);font-weight:400;font-size:clamp(3rem,10vw
 h1 em{font-style:normal;color:var(--bougie);
   background:linear-gradient(100deg,var(--bougie) 30%,var(--bougie-clair) 45%,var(--bougie) 60%) 0 0/250% 100%;
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  animation:dore 6s 1s linear infinite}
-@keyframes dore{0%{background-position:100% 0}55%,100%{background-position:0% 0}}
+  animation:dore 3.3s 1s linear}
+@keyframes dore{from{background-position:100% 0}}
 @keyframes monte{from{opacity:0;transform:translateY(18px)}}
 .sous-titre{margin:16px 0 0;font-family:var(--f-main);font-size:clamp(1.55rem,4.6vw,1.95rem);line-height:1.2;color:var(--givre-doux);animation:monte .8s .35s cubic-bezier(.2,.8,.2,1) both}
 
@@ -236,8 +248,9 @@ h1 em{font-style:normal;color:var(--bougie);
   transition:scale .35s,opacity .3s}
 .ouverte .cachet{scale:.3;opacity:0}
 .env-badge{z-index:6;top:-12px;right:-12px;width:30px;height:30px;border-radius:50%;display:grid!important;place-items:center;
-  background:var(--airelle);color:#fff;font:700 .95rem/1 var(--f-texte);box-shadow:0 0 0 3px var(--nuit);animation:badge 1.8s ease-out infinite}
-@keyframes badge{0%{box-shadow:0 0 0 3px var(--nuit),0 0 0 3px rgba(200,52,76,.75)}75%,100%{box-shadow:0 0 0 3px var(--nuit),0 0 0 18px rgba(200,52,76,0)}}
+  background:var(--airelle);color:#fff;font:700 .95rem/1 var(--f-texte);box-shadow:0 0 0 3px var(--nuit)}
+.env-badge::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:3px solid rgba(200,52,76,.8);animation:badge 1.8s ease-out infinite}
+@keyframes badge{0%{transform:none;opacity:1}75%,100%{transform:scale(1.9);opacity:0}}
 .lettre-lue .astuce-lettre,.lettre-lue .env-badge{display:none!important}
 .env-label{display:block;margin-top:16px;text-align:center;font-family:var(--f-main);font-size:1.5rem;font-weight:700;color:var(--bougie)}
 .lettre{display:grid;grid-template-rows:0fr;width:min(460px,100%);transition:grid-template-rows .7s cubic-bezier(.2,.8,.2,1)}
@@ -270,10 +283,9 @@ h1 em{font-style:normal;color:var(--bougie);
 .traineau-titre{margin:0;font-family:var(--f-titre);font-weight:400;font-size:1.45rem;line-height:1.2}
 .traineau-titre .gros{color:var(--bougie)}
 .synchro{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;color:var(--givre-doux)}
-.synchro::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--menthe);animation:pouls 2s infinite}
-.synchro.hs::before{background:var(--airelle);animation:none}
-.synchro.attente::before{background:var(--bougie);animation:none}
-@keyframes pouls{0%{box-shadow:0 0 0 0 rgba(116,205,181,.6)}70%,100%{box-shadow:0 0 0 8px rgba(116,205,181,0)}}
+.synchro::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--menthe)}
+.synchro.hs::before{background:var(--airelle)}
+.synchro.attente::before{background:var(--bougie)}
 .piste{position:relative;height:86px;margin-top:4px}
 .piste::before{content:"";position:absolute;left:0;right:0;bottom:6px;height:6px;border-radius:6px;background:repeating-linear-gradient(90deg,var(--ligne) 0 10px,transparent 10px 18px)}
 .piste-rempli{position:absolute;left:0;bottom:6px;height:6px;width:calc(var(--p,0) * (100% - 104px) + 52px);border-radius:6px;background:linear-gradient(90deg,var(--airelle),var(--bougie));transition:width .9s cubic-bezier(.3,1.3,.5,1)}
@@ -381,9 +393,20 @@ h1 em{font-style:normal;color:var(--bougie);
 .pris .cadeau>.pris-avant{display:flex;align-items:center;gap:.35em;left:50%;top:60%;z-index:8;max-width:122%;translate:-50% -50%;rotate:-8deg;padding:.22em .65em .22em .25em;border-radius:999px;
   font:700 8cqi/1.1 var(--f-texte);white-space:nowrap;color:#fff;background:var(--pc,var(--airelle));box-shadow:0 0 0 2px rgba(255,255,255,.85),0 6px 12px rgba(0,0,0,.4);
   animation:tamponne .5s cubic-bezier(.3,1.6,.5,1) both}
+.partage .cadeau>.pris-avant{display:flex;align-items:center;gap:.35em;left:50%;top:60%;z-index:8;translate:-50% -50%;rotate:-6deg;padding:.34em .7em;border-radius:999px;
+  font:700 8cqi/1.1 var(--f-texte);white-space:nowrap;color:var(--encre);background:var(--postit);box-shadow:0 0 0 2px rgba(255,255,255,.85),0 6px 12px rgba(0,0,0,.4)}
+.partage.pris .cadeau>.pris-avant{color:#fff;background:var(--pc,var(--airelle))}
 .pris-avant .pastille{background:#fff;color:var(--pc,var(--airelle));box-shadow:none;font-size:.95em}
 .pris-avant span:last-child{overflow:hidden;text-overflow:ellipsis}
 @keyframes tamponne{from{opacity:0;scale:1.9}}
+/* le ruban prend la teinte de la personne, avec un liseré clair pour rester lisible sur tous les papiers */
+.pris .ruban-v,.pris .ruban-h,.pris .couvercle::before{outline:1.5px solid rgba(255,255,255,.55);outline-offset:-1.5px}
+.noue .ruban-v{animation:noue-v .4s cubic-bezier(.3,1.2,.5,1) both}
+.noue .ruban-h{animation:noue-h .4s cubic-bezier(.3,1.2,.5,1) both}
+.noue .noeud{animation:noue-n .4s .12s cubic-bezier(.3,1.7,.5,1) both}
+@keyframes noue-v{from{clip-path:inset(50% 0)}to{clip-path:inset(0)}}
+@keyframes noue-h{from{clip-path:inset(0 50%)}to{clip-path:inset(0)}}
+@keyframes noue-n{from{transform:scale(.2) rotate(-25deg)}}
 .nom-avant{display:none}
 .indice{font-family:var(--f-main);font-size:1.35rem;line-height:1.1;color:var(--givre-doux);text-align:center}
 .pris .indice{color:var(--bougie)}
@@ -457,6 +480,14 @@ h1 em{font-style:normal;color:var(--bougie);
 .resa-autre strong{color:var(--pc,var(--airelle))}
 .resa-msg{margin:0;font-family:var(--f-main);font-size:1.3rem;line-height:1.15;overflow-wrap:anywhere}
 .resa-info{margin:0;font-size:.86rem;color:var(--encre-douce)}
+.parts{display:grid;gap:7px;width:100%;justify-items:center}
+.parts-jauge{display:flex;gap:4px;width:min(230px,100%)}
+.parts-jauge i{flex:1;height:10px;border-radius:5px;background:rgba(43,30,21,.13);transition:background .4s}
+.parts-jauge i.prise{background:var(--pc)}
+.parts-texte{margin:0;font-size:.86rem;font-weight:600;color:var(--encre-douce)}
+.parts-qui{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:5px 12px;font-size:.88rem}
+.parts-qui li{display:inline-flex;align-items:center;gap:6px}
+.parts-qui .pastille{font-size:.85rem;box-shadow:none}
 .btn-prendre{appearance:none;border:0;cursor:pointer;font:600 .95rem/1 var(--f-texte);padding:13px 20px;border-radius:999px;background:var(--airelle);color:var(--papier);
   box-shadow:0 6px 14px -6px rgba(200,52,76,.8);transition:background .25s,transform .15s}
 .btn-prendre:active{transform:scale(.95)}
@@ -499,6 +530,8 @@ h1 em{font-style:normal;color:var(--bougie);
 .reglage:hover{border-color:rgba(244,239,228,.35)}
 .reglage svg{flex:none}
 #btn-son[aria-pressed="true"] .barre{display:none}
+.reglages-liste{display:flex;gap:8px}
+#btn-reglages{display:none}
 
 /* ---------- Fenêtre « je m'en occupe » ---------- */
 .dialogue{border:0;padding:0;border-radius:18px;width:min(440px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;background:var(--papier);color:var(--encre);color-scheme:light;box-shadow:0 30px 80px rgba(0,0,0,.6)}
@@ -625,12 +658,32 @@ h1.long{font-size:clamp(2.4rem,8vw,5rem)}
 .theme-choix b{font-size:1.6rem;line-height:1;font-weight:400}
 .theme-choix input:checked+span{border-color:var(--airelle);box-shadow:0 0 0 3px rgba(200,52,76,.15);background:#fff8f1}
 .theme-choix input:focus-visible+span{outline:2px solid var(--airelle);outline-offset:2px}
+.champ select{width:100%;min-width:0;padding:10px 12px;border:1px solid rgba(43,30,21,.22);border-radius:10px;background:#fff;color:var(--encre);font:400 1rem/1.4 var(--f-texte)}
+.champ select:focus-visible{outline:2px solid var(--airelle);outline-offset:1px}
+.champ.invalide select{border-color:var(--airelle)}
+/* la liste des mercis (admin) */
+.mercis{display:grid;gap:14px;padding:24px 22px 20px}
+.mercis ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-height:min(56vh,460px);overflow-y:auto}
+.mercis label{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;border:1px solid rgba(43,30,21,.16);background:#fff;cursor:pointer}
+.mercis label:has(:checked){background:rgba(31,75,64,.1);border-color:rgba(31,75,64,.35)}
+.mercis label .pastille{font-size:1rem;box-shadow:none}
+.mercis b{display:block;font-weight:700}
+.mercis small{display:block;font-size:.86rem;color:var(--encre-douce);overflow-wrap:anywhere}
+.mercis input{width:22px;height:22px;accent-color:var(--sapin)}
 .champ input[type="date"]{width:100%;min-width:0;padding:9px 12px;border:1px solid rgba(43,30,21,.22);border-radius:10px;background:#fff;color:var(--encre);font:400 1rem/1.4 var(--f-texte)}
 .nouvelle-occasion{display:grid;gap:8px;padding:12px 14px;border-radius:12px;background:rgba(43,30,21,.05)}
 .nouvelle-occasion .btn-pn{justify-self:start}
 
 @media (max-width:560px){
-  .reglage.icone .reglage-texte{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .reglages{flex-direction:column-reverse;align-items:flex-end}
+  #btn-reglages{display:inline-flex;padding:12px}
+  .reglages-liste{display:none;flex-direction:column;align-items:flex-end}
+  .reglages.ouvert .reglages-liste{display:flex;animation:monte .2s ease-out}
+  .reglages-liste .reglage{padding:13px 16px;font-size:.88rem;background:rgba(12,29,26,.94)}
+  /* La lune, plus petite, se range à droite sous la guirlande, au-dessus du titre. */
+  .lune{top:-5px;right:16px;width:38px;height:38px}
+  .lune::before{inset:-80px}
+  .surtitre{padding-right:58px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}
@@ -758,6 +811,7 @@ h1.long{font-size:clamp(2.4rem,8vw,5rem)}
           <p id="admin-texte">Toi seul vois ces boutons. Tes changements apparaissent pour toute la famille dès que tu enregistres.</p>
           <div class="actions-admin">
             <button class="btn-secondaire plein" id="btn-modifier" type="button">Modifier la liste</button>
+            <button class="btn-secondaire" id="btn-mercis" type="button" hidden>Les mercis</button>
             <button class="btn-secondaire" id="btn-quitter-admin" type="button">Quitter le mode admin</button>
           </div>
         </div>
@@ -772,7 +826,9 @@ h1.long{font-size:clamp(2.4rem,8vw,5rem)}
           <button class="filtre" type="button" data-filtre="tout" aria-pressed="true">Tout<span class="n" data-n="tout"></span></button>
           <button class="filtre" type="button" data-filtre="libres" aria-pressed="false">Encore libres<span class="n" data-n="libres"></span></button>
           <button class="filtre" type="button" data-filtre="coeur" aria-pressed="false">Coups de cœur<span class="n" data-n="coeur"></span></button>
-          <button class="filtre" type="button" data-filtre="petits" aria-pressed="false">Moins de 25&nbsp;€<span class="n" data-n="petits"></span></button>
+          <button class="filtre" type="button" data-filtre="moins20" aria-pressed="false">Moins de 20&nbsp;€<span class="n" data-n="moins20"></span></button>
+          <button class="filtre" type="button" data-filtre="de20a50" aria-pressed="false">20 à 50&nbsp;€<span class="n" data-n="de20a50"></span></button>
+          <button class="filtre" type="button" data-filtre="plus50" aria-pressed="false">Plus de 50&nbsp;€<span class="n" data-n="plus50"></span></button>
           <button class="filtre" type="button" data-filtre="mes" aria-pressed="false" hidden>Ceux dont je m'occupe<span class="n" data-n="mes"></span></button>
         </div>
         <div class="grille" id="grille"><p class="chargement">On sort les paquets du grenier…</p></div>
@@ -790,6 +846,10 @@ h1.long{font-size:clamp(2.4rem,8vw,5rem)}
 </div>
 
 <div class="reglages" id="reglages">
+  <button class="reglage" id="btn-reglages" type="button" aria-expanded="false" aria-controls="reglages-liste" aria-label="Neige et son">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></g></svg>
+  </button>
+  <div class="reglages-liste" id="reglages-liste">
   <button class="reglage icone" id="btn-neige" type="button">
     <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10"/><path d="M9.5 3.8 12 6l2.5-2.2M9.5 20.2 12 18l2.5 2.2"/></g></svg>
     <span class="reglage-texte">Neige douce</span>
@@ -798,6 +858,7 @@ h1.long{font-size:clamp(2.4rem,8vw,5rem)}
     <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/><path class="barre" d="M4 3.5l16 17"/></g></svg>
     <span class="reglage-texte">Activer le son</span>
   </button>
+  </div>
 </div>
 
 <dialog class="fiche" id="fiche" aria-labelledby="fiche-titre">
@@ -823,6 +884,16 @@ h1.long{font-size:clamp(2.4rem,8vw,5rem)}
       <button type="submit" class="btn-pn principal" id="dlg-ok">Je m'en occupe</button>
     </div>
   </form>
+</dialog>
+
+<dialog class="dialogue" id="dialogue-mercis" aria-labelledby="mercis-titre">
+  <div class="mercis">
+    <p class="dlg-surtitre">Pour toi seul</p>
+    <h2 id="mercis-titre">Les mercis</h2>
+    <p class="dlg-aide" id="mercis-etat" role="status"></p>
+    <ul id="mercis-liste"></ul>
+    <div class="dlg-boutons"><button type="button" class="btn-pn principal" id="mercis-fermer">Fermer</button></div>
+  </div>
 </dialog>
 
 <aside class="panneau" id="panneau" aria-labelledby="pn-titre" inert>
@@ -943,6 +1014,11 @@ function prixMax(c) {
   const m = String(c.prix || "").match(/\d+(?:[.,]\d+)?/g);
   return m ? Math.max(...m.map(x => parseFloat(x.replace(",", ".")))) : null;
 }
+/* Cadeau à plusieurs : chacun en prend une part. Une seule part = un cadeau ordinaire. */
+const PARTS_MAX = 12;
+const nbParts = c => { const n = Math.round(Number(c && c.parts)); return n >= 2 ? Math.min(n, PARTS_MAX) : 1; };
+/** Ce que la personne paierait : le prix, ou sa part. */
+function prixAPayer(c) { const m = prixMax(c); return m === null ? null : m / nbParts(c); }
 function lienSur(s) {
   s = txt(s);
   if (!s) return "";
@@ -967,7 +1043,7 @@ function teinteDeBase(cle) {
 let couleursAttribuees = new Map();
 function attribuerCouleurs() {
   const parPersonne = new Map();
-  for (const r of Object.values(RESA)) {
+  for (const r of [...Object.keys(RESA).filter(id => !PARTS[id]).map(id => RESA[id]), ...Object.values(PARTS).flat()]) {
     const k = clePersonne(r.nom);
     if (k && (!parPersonne.has(k) || r.quand < parPersonne.get(k))) parPersonne.set(k, Number(r.quand) || 0);
   }
@@ -1051,12 +1127,14 @@ const sauverOuverts = () => memo.ecrire("ouverts", [...ouverts]);
 
 let SAUVE = null;      // la liste enregistrée sur le serveur
 let D = null;          // la liste affichée (SAUVE, ou le brouillon pendant l'édition)
-let RESA = {};         // id du cadeau -> { nom, message, quand, cle }
+let RESA = {};         // id du cadeau -> { nom, message, quand, cle } ; un cadeau à plusieurs n'y est qu'une fois complet
+let PARTS = {};        // id d'un cadeau à plusieurs -> [{ nom, message, quand, cle }, …]
 let VERSION = null;
 let horsLigne = false;
 let brouillon = null;
 let filtre = "tout";
 let dernierPris = -1;
+let envolVu = false;   // le traîneau plein ne s'envole qu'une fois par visite
 const admin = { cle: null, actif: false };
 
 const dest = () => (D && txt(D.config.destinataires)) || "la famille";
@@ -1087,7 +1165,7 @@ function normaliserListe(l) {
         id: String(g.id), emoji: txt(g.emoji) || "🎁", nom: txt(g.nom), note: txt(g.note), prix: txt(g.prix),
         ou: txt(g.ou), details: txt(g.details), lien: txt(g.lien), coeur: g.coeur === true,
         papier: [1, 2, 3, 4, 5, 6].includes(Number(g.papier)) ? Number(g.papier) : 1,
-        suggestion: txt(g.suggestion), mot: txt(g.mot)
+        parts: nbParts(g), suggestion: txt(g.suggestion), mot: txt(g.mot)
       }))
   };
 }
@@ -1142,14 +1220,15 @@ const son = {
 /* ============================ Confettis ============================ */
 const confettis = (() => {
   const cv = $("#confettis"), ctx = cv.getContext("2d");
-  let parts = [], tourne = false;
+  let parts = [], tourne = false, prete = false;
+  // Dimensionnée au premier lancer seulement : le faire au départ coûtait un calcul de mise en page.
   function taille() {
+    prete = true;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
-  taille();
-  addEventListener("resize", taille);
+  addEventListener("resize", () => { if (tourne) taille(); else prete = false; });
   const COULEURS = ["#f3b950", "#c8344c", "#74cdb5", "#f4efe4", "#92b6ff", "#fff1cc"];
   function etoile(s) {
     ctx.beginPath(); ctx.moveTo(0, -s);
@@ -1178,6 +1257,7 @@ const confettis = (() => {
   }
   function eclat(x, y, n = 60, o = {}) {
     if (reduit) return;
+    if (!prete) taille();
     // Au-dessus d'une fenêtre ouverte, la toile doit vivre dans cette fenêtre pour rester visible.
     const hote = $$("dialog[open]").pop() || document.body;
     if (cv.parentNode !== hote) hote.appendChild(cv);
@@ -1206,7 +1286,8 @@ const neige = (() => {
   const TEINTES = { anniversaire: ["#ffc857", "#ff5d8f", "#5fd8c4", "#9aa6ff", "#f7f0f6"], fete: ["#f6c453", "#fff3cf", "#ffe08a"] };
   let mode = memo.lire("neige", "douce");
   if (!MODES.includes(mode)) mode = "douce";
-  let W = 0, H = 0, flocons = [], raf = 0, t = 0;
+  let W = 0, H = 0, flocons = [], raf = 0, t = 0, dernier = 0;
+  let etoiles = [], cielVu = true, haut = 0;   // les étoiles du ciel, dessinées ici : une toile au lieu de 80 animations
   function flocon(enHaut) {
     const z = Math.random(), teintes = TEINTES[themeActif] || ["#f4efe4"];
     return { x: Math.random() * W, y: enHaut ? -10 - Math.random() * 40 : Math.random() * H, r: 0.7 + z * z * 2.8,
@@ -1225,14 +1306,28 @@ const neige = (() => {
     ctx.quadraticCurveTo(0, 0, -s, 0); ctx.quadraticCurveTo(0, 0, 0, -s);
     ctx.fill();
   }
-  function dessiner(bouger) {
+  function dessinerCiel() {
+    if (!cielVu) return;
+    const glisse = Math.min(haut, 1000) * 0.22 - haut;
+    ctx.fillStyle = "#fff";
+    for (const e of etoiles) {
+      const y = e.y + glisse;
+      if (y < -4 || y > H + 4) continue;
+      const eclat = reduit ? 0.4 : 0.5 + 0.5 * Math.sin(t * e.v + e.p);
+      ctx.globalAlpha = 0.25 + 0.7 * eclat;
+      ctx.beginPath(); ctx.arc(e.x, y, e.r * (1 + 0.35 * eclat), 0, 6.283); ctx.fill();
+    }
+  }
+  /** `pas` : temps écoulé, en soixantièmes de seconde (0 = image fixe). */
+  function dessiner(pas) {
     ctx.clearRect(0, 0, W, H);
+    dessinerCiel();
     const lent = themeActif === "noel" ? 1 : 0.7;
     const vite = (mode === "tempete" ? 2.3 : 1) * lent, vent = mode === "tempete" ? 1.6 + Math.sin(t / 180) * 0.8 : 0.15;
     for (const f of flocons) {
-      if (bouger) {
-        f.a += f.va; f.y += f.vy * vite; f.x += Math.sin(f.a) * f.amp + vent * (0.4 + f.r / 3);
-        f.rot += f.vr; f.tilt += 0.05;
+      if (pas) {
+        f.a += f.va * pas; f.y += f.vy * vite * pas; f.x += (Math.sin(f.a) * f.amp + vent * (0.4 + f.r / 3)) * pas;
+        f.rot += f.vr * pas; f.tilt += 0.05 * pas;
         if (f.y > H + 10) Object.assign(f, flocon(true));
         if (f.x > W + 10) f.x = -10; else if (f.x < -10) f.x = W + 10;
       }
@@ -1255,27 +1350,38 @@ const neige = (() => {
     }
     ctx.globalAlpha = 1;
   }
-  function boucle() { t++; dessiner(true); raf = requestAnimationFrame(boucle); }
+  // Le pas suit le temps, pas l'écran : même allure à 60 et à 144 Hz, et jamais plus de 60 dessins par seconde.
+  // Sans neige, il ne reste que les étoiles, qui se contentent de 12.
+  function boucle(ms) {
+    raf = requestAnimationFrame(boucle);
+    const ecoule = ms - dernier;
+    if (ecoule < (mode === "off" ? 80 : 15)) return;
+    dernier = ms;
+    const pas = Math.min(mode === "off" ? 6 : 3, ecoule / 16.67);
+    t += pas; dessiner(pas);
+  }
   function lancer() {
     cancelAnimationFrame(raf); ajuster();
-    if (mode === "off") { ctx.clearRect(0, 0, W, H); return; }
-    if (reduit) { dessiner(false); return; }
+    if (reduit || (mode === "off" && !cielVu)) { dessiner(0); return; }
     raf = requestAnimationFrame(boucle);
   }
   function taille() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);   // des flocons flous : plus fin ne se voit pas
     W = innerWidth; H = innerHeight;
     cv.width = W * dpr; cv.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ajuster();
-    if (reduit || mode === "off") dessiner(false);
+    dessiner(0);
   }
   taille(); lancer();
   addEventListener("resize", taille);
+  addEventListener("scroll", () => { haut = scrollY; if (reduit) dessiner(0); }, { passive: true });
   return {
     suivant() { mode = MODES[(MODES.indexOf(mode) + 1) % MODES.length]; memo.ecrire("neige", mode); lancer(); return this.libelle(); },
     libelle() { return T().particules[MODES.indexOf(mode)]; },
-    changerTheme() { flocons = []; ajuster(); if (reduit || mode === "off") dessiner(false); }
+    changerTheme() { flocons = []; ajuster(); dessiner(0); },
+    ciel(liste) { etoiles = liste; haut = scrollY; if (reduit) dessiner(0); },
+    cielVisible(oui) { if (oui !== cielVu) { cielVu = oui; lancer(); } }
   };
 })();
 function majLibelleNeige() {
@@ -1382,18 +1488,28 @@ function construireForet() {
     `<path class="pres" d="${pres}M0 ${H - 6}H${W}V${H}H0Z"/>`;
 }
 function construireCiel() {
-  const ciel = $("#ciel");
-  const W = ciel.clientWidth;
+  const ciel = $("#ciel"), W = ciel.clientWidth, H = ciel.clientHeight;
   if (!W || Number(ciel.dataset.w) === W) return;
   ciel.dataset.w = W;
+  let haut = 0;
+  for (let e = ciel; e; e = e.offsetParent) haut += e.offsetTop;
   let graine = 4242;
   const alea = () => { graine = (graine * 16807) % 2147483647; return graine / 2147483647; };
-  const n = Math.min(80, Math.round(W / 15));
-  let html = "";
-  for (let i = 0; i < n; i++) {
-    html += `<span class="etoile-ciel" style="left:${(alea() * 100).toFixed(2)}%;top:${(alea() * 72).toFixed(2)}%;--s:${(0.8 + alea() * 1.9).toFixed(1)}px;--d:${(1.8 + alea() * 3.4).toFixed(1)}s;--r:${(-alea() * 5).toFixed(1)}s"></span>`;
-  }
-  ciel.innerHTML = html;
+  neige.ciel(Array.from({ length: Math.min(80, Math.round(W / 15)) }, () => ({
+    x: alea() * W, y: haut + alea() * 0.72 * H, r: (0.8 + alea() * 1.9) / 2, v: Math.PI / (60 * (1.8 + alea() * 3.4)), p: alea() * 6.28
+  })));
+}
+/* Ce qui sort de l'écran s'arrête : guirlande, en-tête et traîneau. */
+function surveillerEcran() {
+  if (!("IntersectionObserver" in window)) return;
+  const veille = new IntersectionObserver(entrees => {
+    for (const e of entrees) {
+      e.target.classList.toggle("loin", !e.isIntersecting);
+      if (e.target.classList.contains("hero")) neige.cielVisible(e.isIntersecting);
+      if (e.isIntersecting && e.target.classList.contains("traineau")) feterSiPlein();
+    }
+  }, { rootMargin: "60px" });
+  for (const el of $$(".guirlande,.hero,.traineau")) veille.observe(el);
 }
 /* Ciel vivant : étoiles filantes (Noël), ballons qui s'envolent (anniversaire), feux d'artifice (fête). */
 function evenementCiel() {
@@ -1506,11 +1622,12 @@ function lancerAccueil() {
     racine.classList.remove("intro-active");
     setTimeout(() => { intro.classList.remove("sortie"); intro.hidden = true; }, 820);
   };
-  ampoules.forEach((a, i) => minuteurs.push(setTimeout(() => a.classList.add("on"), 450 + i * 140)));
-  minuteurs.push(setTimeout(() => guirlande.classList.add("flash"), 450 + n * 140 + 120));
-  minuteurs.push(setTimeout(terminer, 450 + n * 140 + 520));
-  intro.addEventListener("click", terminer);
-  addEventListener("keydown", terminer, { once: true });
+  ampoules.forEach((a, i) => minuteurs.push(setTimeout(() => a.classList.add("on"), 180 + i * 65)));
+  minuteurs.push(setTimeout(() => guirlande.classList.add("flash"), 180 + n * 65 + 60));
+  minuteurs.push(setTimeout(terminer, 180 + n * 65 + 340));
+  // Le premier geste, quel qu'il soit, la fait passer.
+  for (const g of ["pointerdown", "wheel", "touchmove", "keydown"]) addEventListener(g, terminer, { once: true, passive: true });
+  $("#intro-passer").addEventListener("click", terminer);
 }
 
 /* ============================ Compte à rebours ============================ */
@@ -1552,13 +1669,20 @@ function tic() {
     const el = $("#r-" + k), t = String(v[k]).padStart(2, "0");
     if (el.textContent !== t) {
       el.textContent = t;
-      if (reboursLance && !reduit && el.animate) {
-        el.animate([{ transform: "translateY(-40%)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 340, easing: "cubic-bezier(.3,1.4,.5,1)" });
+      // Le chiffre reste toujours visible ; les secondes, elles, changent sans bouger.
+      if (k !== "s" && reboursLance && !reduit && el.animate) {
+        el.animate([{ transform: "translateY(-22%)" }, { transform: "none" }], { duration: 340, easing: "cubic-bezier(.3,1.4,.5,1)" });
       }
     }
     $("#u-" + k).textContent = pluriel(v[k], unites[k][0], unites[k][1]);
   }
   reboursLance = true;
+}
+/** Un reflet passe sur le mot doré toutes les 20 secondes, au lieu d'une animation sans fin. */
+function dorer() {
+  const em = $("#titre-page em");
+  if (reduit || document.hidden || !em || !em.animate || $(".hero").classList.contains("loin")) return;
+  em.animate([{ backgroundPosition: "100% 0" }, { backgroundPosition: "0% 0" }], { duration: 3300 });
 }
 
 /* ============================ Occasion (thème, titre, textes) ============================ */
@@ -1619,23 +1743,40 @@ function preparerEnveloppe() {
 
 /* ============================ Les paquets ============================ */
 const grille = $("#grille"), vide = $("#vide"), btnTout = $("#tout-deballer");
+/** Qui a pris une part de ce cadeau (liste vide s'il est ordinaire ou intact). */
+const partsDe = id => PARTS[id] || [];
+/** Toutes les personnes d'un cadeau, à une ou à plusieurs. */
+const personnesDe = id => (PARTS[id] ? PARTS[id] : RESA[id] ? [RESA[id]] : []);
+const enumerer = noms => (noms.length > 1 ? `${noms.slice(0, -1).join(", ")} et ${noms[noms.length - 1]}` : noms[0] || "");
+const estAPlusieurs = id => nbParts(trouver(id)) > 1;
 function etatResa(id) {
-  const r = RESA[id];
+  const mienne = maCle && partsDe(id).find(p => p.cle === maCle);
+  if (mienne) return { etat: "moi", r: mienne };
+  const r = RESA[id] && partsDe(id).length ? { ...RESA[id], nom: enumerer(partsDe(id).map(p => p.nom)) } : RESA[id];
   if (!r) return { etat: "libre", r: null };
   return { etat: maCle && r.cle === maCle ? "moi" : "autre", r };
+}
+/* Filtres de prix : sur ce qui reste libre, et sur la part à payer pour un cadeau à plusieurs. */
+function tranche(c) {
+  const p = prixAPayer(c);
+  return p === null ? "" : p < 20 ? "moins20" : p <= 50 ? "de20a50" : "plus50";
 }
 const FILTRES = {
   tout: () => true,
   libres: c => !RESA[c.id],
   coeur: c => c.coeur,
-  petits: c => { const m = prixMax(c); return m !== null && m <= 25; },
+  moins20: c => !RESA[c.id] && tranche(c) === "moins20",
+  de20a50: c => !RESA[c.id] && tranche(c) === "de20a50",
+  plus50: c => !RESA[c.id] && tranche(c) === "plus50",
   mes: c => etatResa(c.id).etat === "moi"
 };
 const VIDES = {
   tout: "La liste est vide pour l'instant.",
   libres: "Tout est déjà pris. Le traîneau est plein !",
   coeur: "Aucun coup de cœur dans la liste.",
-  petits: "Pas d'idée à moins de 25 € pour l'instant.",
+  moins20: "Plus rien de libre à moins de 20 €.",
+  de20a50: "Plus rien de libre entre 20 et 50 €.",
+  plus50: "Plus rien de libre à plus de 50 €.",
   mes: "Tu ne t'occupes d'aucun cadeau pour l'instant."
 };
 
@@ -1693,7 +1834,22 @@ function carteHTML(c, i) {
   </article>`;
 }
 
+const RAPPEL = `<button class="btn-lien" type="button" data-action="rappel">Me le rappeler dans mon agenda</button>`;
+function zonePartsHTML(id) {
+  const c = trouver(id), n = nbParts(c), prises = partsDe(id), k = prises.length, { etat, r } = etatResa(id);
+  const p = prixAPayer(c), prix = p === null ? "" : ` · environ ${Math.ceil(p)} € la part`;
+  const jauge = Array.from({ length: n }, (_, i) => (prises[i] ? `<i class="prise" style="--pc:${couleurPersonne(prises[i].nom)}"></i>` : "<i></i>")).join("");
+  const qui = k ? `<ul class="parts-qui">${prises.map(x => `<li${x.message ? ` title="${esc(x.message)}"` : ""}>${pastilleHTML(x.nom)}${esc(x.nom)}</li>`).join("")}</ul>` : "";
+  const suite = etat === "moi"
+    ? `<p class="resa-moi">${pastilleHTML(r.nom)}Tu as pris une part</p>${rappelPossible() ? RAPPEL : ""}<button class="btn-lien" type="button" data-action="liberer">Je rends ma part</button>`
+    : k >= n ? "" : horsLigne ? `<p class="resa-info">Les réservations seront bientôt ouvertes.</p>`
+    : `<button class="btn-prendre" type="button" data-action="prendre">Je prends une part</button>`;
+  return `<div class="parts"><div class="parts-jauge" aria-hidden="true">${jauge}</div>
+    <p class="parts-texte">${k >= n ? "Complet, merci à vous !" : `${k} ${pluriel(k, "part prise", "parts prises")} sur ${n}${prix}`}</p>${qui}</div>${suite}` +
+    (admin.actif && k ? `<button class="btn-lien" type="button" data-action="admin-liberer">Libérer toutes les parts (admin)</button>` : "");
+}
 function zoneResaHTML(id) {
+  if (estAPlusieurs(id)) return zonePartsHTML(id);
   const { etat, r } = etatResa(id);
   const msg = r && r.message ? `<p class="resa-msg">« ${esc(r.message)} »</p>` : "";
   if (etat === "libre") {
@@ -1702,36 +1858,47 @@ function zoneResaHTML(id) {
       : `<button class="btn-prendre" type="button" data-action="prendre">Je m'en occupe</button>`;
   }
   if (etat === "moi") {
-    return `<p class="resa-moi">${pastilleHTML(r.nom)}Tu t'en occupes</p>${msg}<button class="btn-lien" type="button" data-action="liberer">Je ne peux plus m'en occuper</button>`;
+    return `<p class="resa-moi">${pastilleHTML(r.nom)}Tu t'en occupes</p>${msg}${rappelPossible() ? RAPPEL : ""}<button class="btn-lien" type="button" data-action="liberer">Je ne peux plus m'en occuper</button>`;
   }
   return `<p class="resa-autre" style="--pc:${couleurPersonne(r.nom)}">${pastilleHTML(r.nom)}<span><strong>${esc(r.nom)}</strong> s'en occupe</span></p>${msg}` +
     (admin.actif ? `<button class="btn-lien" type="button" data-action="admin-liberer">Libérer ce cadeau (admin)</button>` : "");
 }
-const signatureResa = id => { const { etat, r } = etatResa(id); return [etat, r ? r.nom : "", r ? r.message : "", r ? couleurPersonne(r.nom) : "", horsLigne, admin.actif].join("|"); };
+const signatureResa = id => { const { etat, r } = etatResa(id); return [nbParts(trouver(id)), partsDe(id).map(p => p.nom + couleurPersonne(p.nom)).join(), rappelPossible(), etat, r ? r.nom : "", r ? r.message : "", r ? couleurPersonne(r.nom) : "", horsLigne, admin.actif].join("|"); };
 
+/** La couleur de la personne sur le paquet : étiquette, tampon et ruban. */
+function teindre(el, couleur) {
+  for (const v of ["--pc", "--ruban"]) if (couleur) el.style.setProperty(v, couleur); else el.style.removeProperty(v);
+}
 function majCarte(carte) {
   const id = carte.dataset.id, num = carte.dataset.num;
   const { etat, r } = etatResa(id);
   const nom = r ? r.nom : "";
   const avant = carte.dataset.etat;
   const deballe = carte.classList.contains("deballe");
+  const n = nbParts(trouver(id)), k = partsDe(id).length, partage = n > 1 && k < n;
   carte.dataset.etat = etat;
   carte.classList.toggle("pris", etat !== "libre");
-  if (r) carte.style.setProperty("--pc", couleurPersonne(nom)); else carte.style.removeProperty("--pc");
-  $(".pris-avant", carte).innerHTML = r ? `${pastilleHTML(nom)}<span>${etat === "moi" ? "Pour toi" : esc(nom)}</span>` : "";
+  carte.classList.toggle("partage", partage);
+  teindre(carte, r ? couleurPersonne(k ? (etat === "moi" ? nom : partsDe(id)[0].nom) : nom) : "");
+  $(".pris-avant", carte).innerHTML = partage ? `<span>${k} / ${n} parts</span>` : r ? `${pastilleHTML(nom)}<span>${etat === "moi" ? "Pour toi" : esc(nom)}</span>` : "";
   $(".indice", carte).textContent =
     estCompact() && deballe
-      ? (etat === "libre" ? "Voir la fiche" : etat === "moi" ? "Tu t'en occupes" : `${nom} s'en occupe`)
-      : (etat === "libre" ? "Touche pour déballer" : etat === "moi" ? "Tu t'en occupes · touche pour revoir" : `${nom} s'en occupe · touche pour voir`);
+      ? (etat === "libre" ? "Voir la fiche" : etat === "moi" ? "Tu t'en occupes" : `${nom} s'en ${k > 1 ? "occupent" : "occupe"}`)
+      : (etat === "libre" ? (partage && k ? "Il reste des parts" : "Touche pour déballer") : etat === "moi" ? "Tu t'en occupes · touche pour revoir" : `${nom} s'en ${k > 1 ? "occupent" : "occupe"} · touche pour voir`);
   $(".face-avant", carte).setAttribute("aria-label",
     (deballe && estCompact() ? `Voir la fiche du paquet n°${num}` : etat === "libre" ? `Déballer le paquet n°${num}` : `Paquet n°${num}`) +
-    (etat === "moi" ? ", tu t'en occupes" : etat === "autre" ? `, ${nom} s'en occupe` : ""));
+    (partage ? `, ${k} ${pluriel(k, "part prise", "parts prises")} sur ${n}` : "") +
+    (etat === "moi" ? ", tu t'en occupes" : etat === "autre" ? `, ${nom} s'en ${k > 1 ? "occupent" : "occupe"}` : ""));
   $(".tampon", carte).textContent = etat === "moi" ? "Pour toi" : "Pris !";
 
   const sig = signatureResa(id);
   if (carte.dataset.sig !== sig) {
     carte.dataset.sig = sig;
     $(".resa-zone", carte).innerHTML = zoneResaHTML(id);
+  }
+  if (avant === "libre" && etat !== "libre" && !reduit) {
+    carte.classList.add("noue");
+    setTimeout(() => carte.classList.remove("noue"), 700);
   }
   if (avant === "libre" && etat === "autre" && !reduit && !carte.classList.contains("retourne")) {
     carte.classList.add("saute");
@@ -1804,22 +1971,45 @@ function remballer(carte, opts = {}) {
   majToutDeballer();
 }
 
-function rendreListe() {
+function sousListe() {
   const n = D.cadeaux.length;
-  $("#liste-sous").textContent = n === 0 ? "Aucun paquet pour l'instant" : `${n} ${pluriel(n, "paquet emballé", "paquets emballés")} pour ${dest()}`;
+  return n === 0 ? "Aucun paquet pour l'instant" : `${n} ${pluriel(n, "paquet emballé", "paquets emballés")} pour ${dest()}`;
+}
+function rendreListe() {
+  $("#liste-sous").textContent = sousListe();
   grille.innerHTML = D.cadeaux.map(carteHTML).join("");
-  for (const carte of $$(".carte", grille)) {
-    if (ouverts.has(carte.dataset.id)) {
-      carte.classList.add("deballe");
-      if (!estCompact()) {
-        carte.classList.add("retourne", "sans-anim");
-        $(".face-avant", carte).inert = true;
-        $(".face-arriere", carte).inert = false;
-      }
+  $$(".carte", grille).forEach(poserCarte);
+  finPose();
+}
+/** Une carte neuve reprend son état : déballée, retournée, prise. */
+function poserCarte(carte) {
+  if (ouverts.has(carte.dataset.id)) {
+    carte.classList.add("deballe");
+    if (!estCompact()) {
+      carte.classList.add("retourne", "sans-anim");
+      $(".face-avant", carte).inert = true;
+      $(".face-arriere", carte).inert = false;
     }
-    majCarte(carte);
   }
-  requestAnimationFrame(() => requestAnimationFrame(() => $$(".sans-anim", grille).forEach(c => c.classList.remove("sans-anim"))));
+  majCarte(carte);
+}
+const finPose = () => requestAnimationFrame(() => requestAnimationFrame(() => $$(".sans-anim", grille).forEach(c => c.classList.remove("sans-anim"))));
+/** L'éditeur a touché quelques cadeaux : seules leurs cartes sont refaites, les autres restent en place. */
+function rendreCartes(ids) {
+  for (const id of ids) {
+    const i = D.cadeaux.findIndex(c => c.id === id), vieille = carteDe(id);
+    if (i < 0 || !vieille) continue;
+    const boite = document.createElement("div");
+    boite.innerHTML = carteHTML(D.cadeaux[i], i);
+    const carte = $(".carte", boite);
+    vieille.replaceWith(carte);
+    poserCarte(carte);
+  }
+  finPose();
+  majCompteurs();
+  majProgression(false);
+  appliquerFiltre();
+  rendreQui();
 }
 
 function majCompteurs() {
@@ -1829,6 +2019,8 @@ function majCompteurs() {
   }
   const mes = D.cadeaux.filter(FILTRES.mes).length;
   $('[data-filtre="mes"]').hidden = mes === 0 && filtre !== "mes";
+  // Une tranche de prix sans aucune idée ne sert à rien ; une tranche épuisée reste, avec son 0.
+  for (const k of ["moins20", "de20a50", "plus50"]) $(`[data-filtre="${k}"]`).hidden = filtre !== k && !D.cadeaux.some(c => tranche(c) === k);
 }
 
 function appliquerFiltre() {
@@ -1855,11 +2047,12 @@ function majTraineau(observer) {
   let html = "";
   for (let i = 0; i < visibles; i++) {
     const c = prisListe[Math.min(prisListe.length - 1, Math.floor((i * k) / Math.max(visibles, 1)))];
-    const [fond, ruban] = TEINTES_PAPIER[c.papier] || TEINTES_PAPIER[1];
+    const [fond] = TEINTES_PAPIER[c.papier] || TEINTES_PAPIER[1], ruban = couleurPersonne(personnesDe(c.id)[0].nom);
     const [x, y] = PLACES[i];
     const neuf = observer && i >= colisAffiches;
     html += `<g class="colis${neuf ? " tombe" : ""}" style="--d:${neuf ? (i - colisAffiches) * 110 : 0}ms">` +
       `<rect x="${x}" y="${y}" width="16" height="14" rx="1.5" fill="${fond}"/>` +
+      `<rect x="${x + 6}" y="${y}" width="4" height="14" fill="#fff" opacity=".6"/>` +
       `<rect x="${x + 6.5}" y="${y}" width="3" height="14" fill="${ruban}"/>` +
       `<rect x="${x}" y="${y + 5.5}" width="16" height="3" fill="${ruban}"/>` +
       `<circle cx="${x + 5.5}" cy="${y - 1.2}" r="2.3" fill="${ruban}"/><circle cx="${x + 10.5}" cy="${y - 1.2}" r="2.3" fill="${ruban}"/></g>`;
@@ -1885,11 +2078,22 @@ function envolTraineau() {
   }, 2600);
 }
 
+/** Tout est pris : le traîneau s'envole la première fois qu'on le voit plein. La guirlande, elle, reste dorée. */
+function feterSiPlein() {
+  if (envolVu || reduit || !document.documentElement.classList.contains("tout-pris") || document.documentElement.classList.contains("intro-active")) return;
+  if ($(".traineau").classList.contains("loin")) return;
+  envolVu = true;
+  setTimeout(envolTraineau, 700);
+}
 function majProgression(observer) {
   const n = D.cadeaux.length, k = D.cadeaux.filter(c => RESA[c.id]).length, reste = n - k;
   $("#nb-pris").textContent = k;
   $("#nb-total").textContent = n;
-  $("#piste").style.setProperty("--p", n ? k / n : 0);
+  // Un cadeau à plusieurs avance la jauge part par part.
+  const avance = D.cadeaux.reduce((s, c) => s + (RESA[c.id] ? 1 : partsDe(c.id).length / nbParts(c)), 0);
+  $("#piste").style.setProperty("--p", n ? (avance / n).toFixed(3) : 0);
+  document.documentElement.classList.toggle("tout-pris", n > 0 && k === n);
+  if (k < n) envolVu = false;
   const vehicule = T().vehicule;
   $("#traineau-phrase").textContent =
     n === 0 ? "La liste arrive bientôt." :
@@ -1901,9 +2105,11 @@ function majProgression(observer) {
     $("#luge").animate([{ transform: "none" }, { transform: "translateY(-10px) rotate(-6deg)" }, { transform: "none" }], { duration: 600, easing: "ease-out" });
   }
   if (observer && dernierPris >= 0 && n > 0 && k === n && dernierPris < n) {
+    envolVu = true;
     setTimeout(() => { confettis.fete(); envolTraineau(); son.carillon(); setTimeout(() => son.ding(), 420); }, 500);
   }
   dernierPris = k;
+  feterSiPlein();
 }
 
 /* « Qui s'occupe de quoi » : le nom d'un cadeau n'apparaît que si ce visiteur l'a déjà déballé,
@@ -1911,13 +2117,13 @@ function majProgression(observer) {
 function rendreQui() {
   const parNom = new Map();
   D.cadeaux.forEach((c, i) => {
-    const r = RESA[c.id];
-    if (!r) return;
-    const nom = txt(r.nom) || "Quelqu'un";
-    if (!parNom.has(nom)) parNom.set(nom, []);
-    parNom.get(nom).push(ouverts.has(c.id)
-      ? esc(txt(c.nom) || "Cadeau sans nom")
-      : `<span class="qui-emballe">paquet n°${i + 1}</span>`);
+    for (const r of personnesDe(c.id)) {
+      const nom = txt(r.nom) || "Quelqu'un", part = nbParts(c) > 1 ? "une part : " : "";
+      if (!parNom.has(nom)) parNom.set(nom, []);
+      parNom.get(nom).push(ouverts.has(c.id)
+        ? part + esc(txt(c.nom) || "Cadeau sans nom")
+        : `<span class="qui-emballe">${part}paquet n°${i + 1}</span>`);
+    }
   });
   $("#qui").hidden = parNom.size === 0;
   $("#qui-liste").innerHTML = [...parNom].map(([nom, liste]) =>
@@ -1999,6 +2205,7 @@ function agir(b, id) {
     if (carte) remballer(carte, { focus: true });
   }
   else if (a === "prendre") ouvrirDialogue(id);
+  else if (a === "rappel") telechargerRappel(id);
   else if (a === "liberer") armer(b, "Confirmer : je me retire", () => liberer(id, b));
   else if (a === "admin-liberer") armer(b, "Confirmer la libération", () => adminLiberer(id, b));
 }
@@ -2012,7 +2219,7 @@ function majFiche() {
   if (!c) { fermerFiche(true); return; }
   const { etat, r } = etatResa(ficheId);
   ficheCarte.classList.toggle("pris", etat !== "libre");
-  if (r) ficheCarte.style.setProperty("--pc", couleurPersonne(r.nom)); else ficheCarte.style.removeProperty("--pc");
+  teindre(ficheCarte, r ? couleurPersonne(etat !== "moi" && partsDe(ficheId).length ? partsDe(ficheId)[0].nom : r.nom) : "");
   $(".tampon", ficheCarte).textContent = etat === "moi" ? "Pour toi" : "Pris !";
   const sig = signatureResa(ficheId);
   if (ficheCarte.dataset.sig !== sig) {
@@ -2065,9 +2272,62 @@ function preparerFiche() {
   fiche.addEventListener("cancel", e => { e.preventDefault(); fermerFiche(); });
 }
 
+/* ============================ Rappel dans l'agenda ============================ */
+/** Le jour du rappel : une semaine avant la fête, ou demain si elle est plus proche ; rien si elle est trop près ou passée. */
+function jourRappel(now = new Date()) {
+  const ev = D && cibleEvenement(now);
+  if (!ev) return null;
+  const demain = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  const semaine = new Date(ev.cible.getFullYear(), ev.cible.getMonth(), ev.cible.getDate() - 7);
+  const jour = semaine > demain ? semaine : demain;
+  return jour < ev.cible ? jour : null;
+}
+const rappelPossible = () => jourRappel() !== null;
+/** Fichier d'agenda (.ics) d'une journée entière, avec une alerte à 10 h. */
+function fichierRappel(c, jour, now = new Date()) {
+  const j = d => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
+  const net = s => txt(s).replace(/\\/g, "\\\\").replace(/([,;])/g, "\\$1").replace(/\r?\n/g, "\\n");
+  const suite = new Date(jour.getFullYear(), jour.getMonth(), jour.getDate() + 1);
+  const details = [c.prix && `Prix : ${c.prix}`, c.ou && `Où : ${c.ou}`, c.details, lienSur(c.lien), location.origin].filter(Boolean).join("\n");
+  const lignes = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Mes souhaits//FR", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "BEGIN:VEVENT",
+    `UID:${c.id}-${j(jour)}@mes-souhaits`, `DTSTAMP:${now.toISOString().replace(/[-:]|\.\d+/g, "")}`,
+    `DTSTART;VALUE=DATE:${j(jour)}`, `DTEND;VALUE=DATE:${j(suite)}`, `SUMMARY:${net(`Acheter : ${txt(c.nom) || "un cadeau"}`)}`, `DESCRIPTION:${net(details)}`,
+    "TRANSP:TRANSPARENT", "BEGIN:VALARM", "ACTION:DISPLAY", "TRIGGER:PT10H", `DESCRIPTION:${net(`Acheter : ${txt(c.nom) || "un cadeau"}`)}`, "END:VALARM", "END:VEVENT", "END:VCALENDAR"];
+  // La norme coupe les lignes à 75 octets ; un accent en prend deux, un emoji quatre.
+  const plier = l => {
+    const oct = new TextEncoder();
+    let sortie = "", n = 0;
+    for (const ch of l) {
+      const k = oct.encode(ch).length;
+      if (n + k > 74) { sortie += "\r\n "; n = 1; }
+      sortie += ch; n += k;
+    }
+    return sortie;
+  };
+  return lignes.map(plier).join("\r\n") + "\r\n";
+}
+function telechargerRappel(id) {
+  const c = trouver(id), jour = jourRappel();
+  if (!c || !jour) return;
+  const url = URL.createObjectURL(new Blob([fichierRappel(c, jour)], { type: "text/calendar;charset=utf-8" }));
+  const a = document.createElement("a");
+  a.href = url; a.download = "acheter-ce-cadeau.ics";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 20000);
+  toast(`Ouvre le fichier pour l'ajouter à ton agenda : rappel le ${jour.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })}.`);
+}
+
 /* ============================ Réserver ============================ */
 const dlg = $("#dialogue-resa");
 let idDlg = null;
+const texteOk = id => (estAPlusieurs(id) ? "Je prends une part" : "Je m'en occupe");
+/** Après une réponse du serveur : le cadeau simple, ou toutes les parts du cadeau à plusieurs. */
+function noterResa(id, corps) {
+  if (corps.parts) {
+    PARTS[id] = corps.parts;
+    if (corps.parts.length >= nbParts(trouver(id))) RESA[id] = corps.parts[0]; else delete RESA[id];
+  } else if (corps.reservation) RESA[id] = corps.reservation;
+}
 function erreurDlg(m) { const e = $("#dlg-erreur"); e.textContent = m; e.hidden = !m; }
 function ouvrirDialogue(id) {
   const c = trouver(id);
@@ -2079,7 +2339,7 @@ function ouvrirDialogue(id) {
   erreurDlg("");
   const ok = $("#dlg-ok");
   ok.disabled = false;
-  ok.textContent = "Je m'en occupe";
+  ok.textContent = texteOk(id);
   if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
   (prenom ? $("#dlg-message") : $("#dlg-prenom")).focus();
 }
@@ -2099,7 +2359,7 @@ function preparerDialogue() {
     const { statut, corps } = await api("/api/reserver", { method: "POST", body: JSON.stringify({ action: "prendre", id, nom, message, jeton }) });
     if (statut === 200 && corps.reservation) {
       fermerDialogue();
-      RESA[id] = corps.reservation;
+      noterResa(id, corps);
       if (!maCle) maCle = corps.reservation.cle;
       majReservations();
       const cible = fiche.open ? ficheCarte : carteDe(id);
@@ -2108,16 +2368,18 @@ function preparerDialogue() {
         confettis.eclat(r.left + r.width / 2, r.top + Math.min(r.height * 0.75, innerHeight * 0.7), 80, { vitesse: 11, couleurs: [couleurPersonne(nom), "#f3b950", "#fff1cc", "#f4efe4"] });
       }
       son.ding();
-      toast(`Merci ${nom} ! Toute la famille voit maintenant que tu t'en occupes.`);
+      const reste = nbParts(trouver(id)) - partsDe(id).length;
+      toast(!estAPlusieurs(id) ? `Merci ${nom} ! Toute la famille voit maintenant que tu t'en occupes.`
+        : reste > 0 ? `Merci ${nom} ! Ta part est prise, il en reste ${reste}.` : `Merci ${nom} ! C'était la dernière part, le cadeau est complet.`);
     } else if (statut === 409) {
       fermerDialogue();
-      if (corps.reservation) RESA[id] = corps.reservation;
+      noterResa(id, corps);
       majReservations();
-      toast(`Trop tard : ${(corps.reservation && corps.reservation.nom) || "quelqu'un"} vient de le prendre.`, true);
+      toast(corps.parts ? "Trop tard : toutes les parts viennent d'être prises." : `Trop tard : ${(corps.reservation && corps.reservation.nom) || "quelqu'un"} vient de le prendre.`, true);
       charger({ force: true });
     } else {
       ok.disabled = false;
-      ok.textContent = "Je m'en occupe";
+      ok.textContent = texteOk(id);
       erreurDlg(corps.message || "L'envoi n'a pas marché. Vérifie ta connexion et réessaie.");
       if (statut === 404) charger({ force: true });
     }
@@ -2129,8 +2391,10 @@ async function liberer(id, bouton) {
   const { statut, corps } = await api("/api/reserver", { method: "POST", body: JSON.stringify({ action: "liberer", id, jeton }) });
   if (statut === 200) {
     delete RESA[id];
+    if (PARTS[id]) PARTS[id] = PARTS[id].filter(p => p.cle !== maCle);
     majReservations();
-    toast("C'est noté : ce cadeau est de nouveau libre.");
+    toast(estAPlusieurs(id) ? "C'est noté : ta part est de nouveau libre." : "C'est noté : ce cadeau est de nouveau libre.");
+    if (!maCle) charger({ force: true });
   } else {
     bouton.disabled = false;
     toast(corps.message || "Impossible pour le moment. Réessaie dans un instant.", true);
@@ -2142,6 +2406,7 @@ async function adminLiberer(id, bouton) {
   const { statut, corps } = await api("/api/admin", { method: "POST", headers: { "x-cle-admin": admin.cle || "" }, body: JSON.stringify({ action: "liberer", id }) });
   if (statut === 200) {
     delete RESA[id];
+    delete PARTS[id];
     majReservations();
     toast("Le cadeau est de nouveau libre.");
   } else {
@@ -2151,13 +2416,32 @@ async function adminLiberer(id, bouton) {
 }
 
 /* ============================ Synchronisation ============================ */
-let enChargement = false;
+let enChargement = false, derniereDemande = 0, dernierGeste = Date.now();
+/* Toutes les 6 s tant que quelqu'un regarde ; toutes les 30 s après deux minutes sans geste, et de nouveau 6 s au premier mouvement. */
+const RYTHME = 6000, RYTHME_LENT = 30000, SANS_GESTE = 120000;
+function surveillerListe() {
+  const geste = () => {
+    const dormait = Date.now() - dernierGeste > SANS_GESTE;
+    dernierGeste = Date.now();
+    if (dormait && dernierGeste - derniereDemande > RYTHME) charger();
+  };
+  for (const g of ["pointermove", "pointerdown", "keydown", "wheel", "scroll", "touchmove"]) addEventListener(g, geste, { passive: true });
+  setInterval(() => {
+    if (document.hidden) return;
+    const rythme = Date.now() - dernierGeste > SANS_GESTE ? RYTHME_LENT : RYTHME;
+    if (Date.now() - derniereDemande >= rythme - 500) charger();
+  }, 2000);
+}
 function signalerConnexion(ok) {
   const s = $("#synchro");
   if (!ok) { s.className = "synchro hs"; s.textContent = "Connexion perdue · nouvel essai…"; return; }
   if (horsLigne) { s.className = "synchro attente"; s.textContent = "Réservations bientôt ouvertes"; return; }
   s.className = "synchro";
   s.textContent = "Mis à jour en direct";
+  // Le point ne bat qu'à chaque vraie mise à jour.
+  if (!reduit && !document.hidden && s.animate && !$(".traineau").classList.contains("loin")) {
+    try { s.animate([{ boxShadow: "0 0 0 0 rgba(116,205,181,.6)" }, { boxShadow: "0 0 0 8px rgba(116,205,181,0)" }], { duration: 1200, pseudoElement: "::before" }); } catch (e) { /* ancien navigateur */ }
+  }
 }
 function appliquerEtat(e) {
   const premiere = SAUVE === null;
@@ -2165,6 +2449,7 @@ function appliquerEtat(e) {
   const etaitHorsLigne = horsLigne;
   horsLigne = e.horsLigne === true;
   RESA = e.reservations && typeof e.reservations === "object" ? e.reservations : {};
+  PARTS = e.parts && typeof e.parts === "object" ? e.parts : {};
   const nouvelle = normaliserListe(e.liste);
   const changee = premiere || signature(nouvelle) !== signature(SAUVE) || nouvelle.exemple !== SAUVE.exemple;
   SAUVE = nouvelle;
@@ -2179,7 +2464,11 @@ async function charger({ force = false } = {}) {
   enChargement = true;
   try {
     const q = !force && VERSION !== null ? `?v=${VERSION}` : "";
-    const { statut, corps } = await api("/api/etat" + q);
+    // Au premier appel, la réponse demandée en tête de page est déjà en route.
+    const enRoute = window.__ETAT__;
+    window.__ETAT__ = null;
+    const { statut, corps } = (enRoute && await enRoute) || await api("/api/etat" + q);
+    derniereDemande = Date.now();
     if (statut !== 200) {
       signalerConnexion(false);
       if (!SAUVE) grille.innerHTML = `<p class="chargement">Impossible de charger la liste pour l'instant. Nouvel essai automatique…</p>`;
@@ -2196,7 +2485,7 @@ async function charger({ force = false } = {}) {
 /* Réplique en mémoire des trois routes du serveur, avec les mêmes réponses et les mêmes codes. */
 let demoEtat = null;
 function demoApi(chemin, options = {}) {
-  if (!demoEtat) demoEtat = { liste: normaliserListe(DEMO.liste), resa: { ...(DEMO.reservations || {}) }, version: 1 };
+  if (!demoEtat) demoEtat = { liste: normaliserListe(DEMO.liste), resa: { ...(DEMO.reservations || {}) }, parts: { ...(DEMO.parts || {}) }, mercis: new Set(), version: 1 };
   const d = demoEtat;
   const rep = (statut, corps) => Promise.resolve({ statut, corps: JSON.parse(JSON.stringify(corps)) });
   let corps = {};
@@ -2204,23 +2493,38 @@ function demoApi(chemin, options = {}) {
   const url = new URL(chemin, location.href);
   if (url.pathname === "/api/etat") {
     if (url.searchParams.get("v") === String(d.version)) return rep(200, { inchange: true, version: d.version });
-    return rep(200, { version: d.version, liste: d.liste, reservations: d.resa });
+    return rep(200, { version: d.version, liste: d.liste, reservations: d.resa, parts: d.parts });
   }
   if (url.pathname === "/api/reserver") {
     const id = String(corps.id || "");
     if (!d.liste.cadeaux.some(c => c.id === id)) return rep(404, { message: "Ce cadeau n'est plus dans la liste." });
-    const actuel = d.resa[id];
+    const actuel = d.resa[id], n = nbParts(d.liste.cadeaux.find(c => c.id === id));
+    const cle = maCle || "demo-moi", nom = txt(corps.nom).slice(0, 40);
+    if (corps.action === "prendre" && !nom) return rep(400, { message: "Indique ton prénom." });
+    if (n > 1) {
+      let parts = d.parts[id] || [];
+      const mienne = parts.find(p => p.cle === cle);
+      if (corps.action === "prendre" && !mienne) {
+        if (parts.length >= n) return rep(409, { message: "Toutes les parts sont déjà prises.", parts });
+        parts = [...parts, { nom, message: txt(corps.message).slice(0, 140), quand: Date.now(), cle }];
+      }
+      if (corps.action === "liberer") {
+        if (parts.length && !mienne) return rep(403, { message: "Seule la personne qui s'en occupe peut se retirer." });
+        parts = parts.filter(p => p.cle !== cle);
+      }
+      d.parts[id] = parts;
+      if (parts.length >= n) d.resa[id] = parts[0]; else delete d.resa[id];
+      d.version++;
+      return rep(200, corps.action === "prendre" ? { ok: true, reservation: parts.find(p => p.cle === cle), parts } : { ok: true });
+    }
     if (corps.action === "prendre") {
-      const nom = txt(corps.nom).slice(0, 40);
-      if (!nom) return rep(400, { message: "Indique ton prénom." });
-      const cle = maCle || "demo-moi";
       if (actuel && actuel.cle !== cle) return rep(409, { message: `${actuel.nom} s'en occupe déjà.`, reservation: actuel });
       d.resa[id] = { nom, message: txt(corps.message).slice(0, 140), quand: Date.now(), cle };
       d.version++;
       return rep(200, { ok: true, reservation: d.resa[id] });
     }
     if (corps.action === "liberer") {
-      if (actuel && actuel.cle !== (maCle || "demo-moi")) return rep(403, { message: "Seule la personne qui s'en occupe peut se retirer." });
+      if (actuel && actuel.cle !== cle) return rep(403, { message: "Seule la personne qui s'en occupe peut se retirer." });
       delete d.resa[id];
       d.version++;
       return rep(200, { ok: true });
@@ -2233,13 +2537,23 @@ function demoApi(chemin, options = {}) {
       liste.exemple = false;
       liste.maj = Date.now();
       const ids = new Set(liste.cadeaux.map(c => c.id));
-      for (const k of Object.keys(d.resa)) if (!ids.has(k)) delete d.resa[k];
+      for (const table of [d.resa, d.parts]) for (const k of Object.keys(table)) if (!ids.has(k)) delete table[k];
+      for (const c of liste.cadeaux) {
+        // Un cadeau passe de une à plusieurs personnes, ou l'inverse : qui l'avait pris garde sa place.
+        const qui = d.parts[c.id] || (d.resa[c.id] ? [d.resa[c.id]] : []);
+        if (qui.length > c.parts) return rep(400, { erreurs: [{ id: c.id, champ: "parts", message: `${qui.length} personnes ont déjà pris une part : garde au moins ${qui.length} parts, ou libère ce cadeau.` }] });
+        delete d.parts[c.id]; delete d.resa[c.id];
+        if (c.parts > 1 && qui.length) d.parts[c.id] = qui;
+        if (qui.length >= c.parts) d.resa[c.id] = qui[0];
+      }
       d.liste = liste;
       d.version++;
       return rep(200, { ok: true, liste });
     }
-    if (corps.action === "liberer") { delete d.resa[corps.id]; d.version++; return rep(200, { ok: true }); }
-    if (corps.action === "vider") { d.resa = {}; d.version++; return rep(200, { ok: true }); }
+    if (corps.action === "liberer") { delete d.resa[corps.id]; delete d.parts[corps.id]; d.version++; return rep(200, { ok: true }); }
+    if (corps.action === "vider") { d.resa = {}; d.parts = {}; d.mercis.clear(); d.version++; return rep(200, { ok: true }); }
+    if (corps.action === "mercis") return rep(200, { ok: true, mercis: [...d.mercis] });
+    if (corps.action === "remercier") { d.mercis[corps.fait ? "add" : "delete"](`${corps.id}:${corps.cle}`); return rep(200, { ok: true }); }
   }
   return rep(400, { message: "Action inconnue." });
 }
@@ -2249,7 +2563,7 @@ function animerDemo() {
   for (const [delai, nom, message] of scenario) {
     setTimeout(() => {
       if (!demoEtat) return;
-      const libres = demoEtat.liste.cadeaux.filter(c => !demoEtat.resa[c.id]);
+      const libres = demoEtat.liste.cadeaux.filter(c => !demoEtat.resa[c.id] && nbParts(c) === 1);
       if (!libres.length) return;
       const c = libres[(Math.random() * libres.length) | 0];
       demoEtat.resa[c.id] = { nom, message, quand: Date.now(), cle: `demo-${clePersonne(nom)}` };
@@ -2262,6 +2576,7 @@ function animerDemo() {
 /* ============================ Mode admin ============================ */
 function majBarreAdmin() {
   if (!admin.actif) return;
+  $("#btn-mercis").hidden = !SAUVE || !SAUVE.cadeaux.some(c => personnesDe(c.id).length);
   const t = $("#admin-texte");
   if (DEMO) t.textContent = "Démo : l'éditeur est ouvert à tous. Change d'occasion, ajoute un cadeau, libère les réservations : rien n'est enregistré.";
   else if (horsLigne) t.textContent = "La base de données n'est pas encore branchée : les réservations et l'enregistrement ne marchent pas encore.";
@@ -2303,6 +2618,37 @@ async function initAdmin() {
   }
 }
 
+/* ---------- Les mercis : qui a offert quoi, avec une case à cocher. Vu et gardé côté admin seulement. ---------- */
+const dlgMercis = $("#dialogue-mercis");
+let mercisFaits = new Set();
+const demanderAdmin = corps => api("/api/admin", { method: "POST", headers: { "x-cle-admin": admin.cle || "" }, body: JSON.stringify(corps) });
+function majEtatMercis() {
+  const cases = $$("input", $("#mercis-liste")), faits = cases.filter(x => x.checked).length;
+  $("#mercis-etat").textContent = cases.length && faits === cases.length ? "Tout le monde est remercié. Bravo !" : `${faits} ${pluriel(faits, "merci dit", "mercis dits")} sur ${cases.length}.`;
+}
+async function ouvrirMercis() {
+  if (!admin.actif || !SAUVE) return;
+  const { statut, corps } = await demanderAdmin({ action: "mercis" });
+  if (statut !== 200) { toast(corps.message || "Impossible pour le moment. Réessaie dans un instant.", true); return; }
+  mercisFaits = new Set(corps.mercis || []);
+  $("#mercis-liste").innerHTML = SAUVE.cadeaux.flatMap(c => personnesDe(c.id).map(p => `<li><label>${pastilleHTML(p.nom)}
+    <span><b>${esc(p.nom)}</b><small>${nbParts(c) > 1 ? "une part de " : ""}${esc(txt(c.nom) || "Cadeau sans nom")}</small></span>
+    <input type="checkbox" data-id="${esc(c.id)}" data-cle="${esc(p.cle)}" aria-label="${esc(p.nom)} est remercié"${mercisFaits.has(`${c.id}:${p.cle}`) ? " checked" : ""}></label></li>`)).join("");
+  majEtatMercis();
+  if (typeof dlgMercis.showModal === "function") dlgMercis.showModal(); else dlgMercis.setAttribute("open", "");
+}
+function preparerMercis() {
+  $("#btn-mercis").addEventListener("click", ouvrirMercis);
+  $("#mercis-fermer").addEventListener("click", () => dlgMercis.close());
+  dlgMercis.addEventListener("click", e => { if (e.target === dlgMercis) dlgMercis.close(); });
+  $("#mercis-liste").addEventListener("change", async e => {
+    const b = e.target, fait = b.checked;
+    majEtatMercis();
+    const { statut } = await demanderAdmin({ action: "remercier", id: b.dataset.id, cle: b.dataset.cle, fait });
+    if (statut !== 200) { b.checked = !fait; majEtatMercis(); toast("Ce merci n'a pas pu être gardé. Réessaie.", true); }
+  });
+}
+
 /* ---------- Éditeur ---------- */
 const panneau = $("#panneau"), edListe = $("#ed-liste");
 const ouvertsEd = new Set();
@@ -2321,13 +2667,28 @@ function majEtatEditeur() {
   return sale;
 }
 
-let tApercu = 0;
-function modifie() {
+let tApercu = 0, aRefaire = new Set();
+/** `quoi` : l'id du cadeau touché, "textes" (occasion, lettre), ou rien quand l'ordre ou le nombre de cadeaux change. */
+function modifie(quoi = "tout") {
   D = brouillon;
   document.body.classList.add("edition-active");
   majEtatEditeur();
+  aRefaire.add(quoi);
   clearTimeout(tApercu);
-  tApercu = setTimeout(rendreTout, 180);
+  tApercu = setTimeout(() => {
+    const lot = aRefaire;
+    aRefaire = new Set();
+    // Un autre aperçu était en attente, ou l'éditeur s'est refermé : la page entière est déjà à jour ou à refaire.
+    if (lot.has("tout") || !brouillon) { rendreTout(); return; }
+    if (lot.delete("textes")) {
+      appliquerTheme();
+      rendreLettre();
+      $("#liste-sous").textContent = sousListe();
+      majProgression(false);
+      appliquerFiltre();
+    }
+    if (lot.size) rendreCartes(lot);
+  }, 180);
 }
 
 function majChampsTheme() {
@@ -2356,13 +2717,14 @@ function remplirConfig() {
 }
 
 function resaResumeHTML(id) {
+  if (partsDe(id).length) return `${pastilleHTML(partsDe(id)[0].nom)}<span>${partsDe(id).length} ${pluriel(partsDe(id).length, "part", "parts")}</span>`;
   const r = RESA[id];
   return r ? `${pastilleHTML(r.nom)}<span>${esc(r.nom)}</span>` : "";
 }
 
 function edCadeauHTML(g, i, n) {
   const b = `ed-${g.id}`;
-  const r = RESA[g.id];
+  const r = personnesDe(g.id)[0];
   return `
   <details class="ed-cadeau" data-id="${esc(g.id)}"${ouvertsEd.has(g.id) ? " open" : ""}>
     <summary>
@@ -2385,6 +2747,8 @@ function edCadeauHTML(g, i, n) {
         <div class="champ"><label for="${b}-prix">Prix</label><input type="text" id="${b}-prix" data-champ="prix" value="${esc(g.prix)}" maxlength="60" autocomplete="off" placeholder="Ex. Environ 30 €"></div>
         <div class="champ"><label for="${b}-ou">Où le trouver</label><input type="text" id="${b}-ou" data-champ="ou" value="${esc(g.ou)}" maxlength="80" autocomplete="off" placeholder="Ex. Fnac, Decathlon"></div>
       </div>
+      <div class="champ"><label for="${b}-parts">Qui l'offre</label><select id="${b}-parts" data-champ="parts">${Array.from({ length: PARTS_MAX }, (_, k) =>
+        `<option value="${k + 1}"${nbParts(g) === k + 1 ? " selected" : ""}>${k ? `À plusieurs, en ${k + 1} parts` : "Une seule personne"}</option>`).join("")}</select><p class="aide">À plusieurs, chacun prend une part et la jauge du paquet se remplit.</p><p class="msg-erreur" hidden></p></div>
       <div class="champ"><label for="${b}-details">Détails</label><input type="text" id="${b}-details" data-champ="details" value="${esc(g.details)}" maxlength="120" autocomplete="off" placeholder="Taille, couleur, modèle…"></div>
       <div class="champ"><label for="${b}-lien">Lien (facultatif)</label><input type="url" id="${b}-lien" data-champ="lien" value="${esc(g.lien)}" maxlength="500" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://…"><p class="aide">Colle l'adresse d'une page produit. Elle s'ouvrira dans un nouvel onglet.</p><p class="msg-erreur" hidden></p></div>
       <div class="ed-postit">
@@ -2421,7 +2785,7 @@ function majResume(bloc, g) {
 function majResumesEditeur() {
   for (const bloc of $$(".ed-cadeau", edListe)) {
     const el = $(".ed-resa", bloc);
-    el.hidden = !RESA[bloc.dataset.id];
+    el.hidden = !personnesDe(bloc.dataset.id).length;
     el.innerHTML = resaResumeHTML(bloc.dataset.id);
   }
 }
@@ -2531,6 +2895,8 @@ async function enregistrer() {
     toast(DEMO ? "C'est appliqué à la démo. Sur ta vraie liste, toute la famille le verrait aussitôt." : "Liste enregistrée. Toute la famille la voit maintenant.");
     VERSION = null;
     charger({ force: true });
+    // Le titre et l'aperçu de partage gardés par Vercel : on les fait refaire tout de suite, puis une fois la minute passée.
+    if (!DEMO) for (const d of [0, 62000]) setTimeout(() => fetch("/", { cache: "no-store" }).catch(() => {}), d);
   } else if (statut === 400 && Array.isArray(corps.erreurs)) {
     montrerErreurs(corps.erreurs);
   } else if (statut === 409 && corps.liste) {
@@ -2580,7 +2946,7 @@ function preparerEditeur() {
     toast("Mode admin quitté sur cet appareil. Ton lien admin le réactive.");
   }));
   $("#btn-ajouter").addEventListener("click", () => {
-    const g = { id: nouvelId(), emoji: "🎁", nom: "", note: "", prix: "", ou: "", details: "", lien: "", coeur: false, papier: (brouillon.cadeaux.length % 6) + 1, suggestion: "", mot: "" };
+    const g = { id: nouvelId(), emoji: "🎁", nom: "", note: "", prix: "", ou: "", details: "", lien: "", coeur: false, papier: (brouillon.cadeaux.length % 6) + 1, parts: 1, suggestion: "", mot: "" };
     brouillon.cadeaux.push(g);
     ouvertsEd.add(g.id);
     rendreEditeur();
@@ -2601,7 +2967,7 @@ function preparerEditeur() {
       } else {
         brouillon.config[k] = k === "lettre" ? decouperParagraphes(el.value) : el.value;
       }
-      modifie();
+      modifie("textes");
     };
     el.addEventListener("input", surConfig);
     el.addEventListener("change", surConfig);
@@ -2614,7 +2980,9 @@ function preparerEditeur() {
     b.disabled = false;
     if (statut === 200) {
       RESA = {};
+      PARTS = {};
       majReservations(false);
+      majBarreAdmin();
       toast("Toutes les réservations sont libérées. La liste est prête pour la nouvelle occasion.");
     } else {
       toast(corps.message || "Impossible pour le moment. Réessaie dans un instant.", true);
@@ -2628,11 +2996,11 @@ function preparerEditeur() {
     const g = bloc && brouillon.cadeaux.find(x => x.id === bloc.dataset.id);
     if (!g) return;
     if (champ === "coeur") g.coeur = e.target.checked;
-    else if (champ === "papier") g.papier = Number(e.target.value);
+    else if (champ === "papier" || champ === "parts") g[champ] = Number(e.target.value);
     else g[champ] = e.target.value;
-    if (champ === "nom" || champ === "lien") effacerErreur(e.target);
+    if (champ === "nom" || champ === "lien" || champ === "parts") effacerErreur(e.target);
     majResume(bloc, g);
-    modifie();
+    modifie(g.id);
   };
   edListe.addEventListener("input", surChamp);
   edListe.addEventListener("change", surChamp);
@@ -2651,7 +3019,7 @@ function preparerEditeur() {
       g.emoji = emoji.dataset.emoji;
       $('[data-champ="emoji"]', bloc).value = g.emoji;
       majResume(bloc, g);
-      modifie();
+      modifie(g.id);
       return;
     }
     const b = e.target.closest("[data-action]");
@@ -2659,8 +3027,8 @@ function preparerEditeur() {
     if (b.dataset.action === "monter") deplacer(g.id, -1, "monter");
     else if (b.dataset.action === "descendre") deplacer(g.id, 1, "descendre");
     else if (b.dataset.action === "supprimer") {
-      const r = RESA[g.id];
-      armer(b, r ? `Supprimer (pris par ${r.nom}) ?` : "Confirmer la suppression", () => {
+      const qui = personnesDe(g.id);
+      armer(b, qui.length ? `Supprimer (pris par ${qui.map(p => p.nom).join(", ")}) ?` : "Confirmer la suppression", () => {
         brouillon.cadeaux = brouillon.cadeaux.filter(x => x.id !== g.id);
         ouvertsEd.delete(g.id);
         rendreEditeur();
@@ -2680,7 +3048,12 @@ function preparerEditeur() {
 
 /* ============================ Réglages ============================ */
 function preparerReglages() {
-  const bNeige = $("#btn-neige"), bSon = $("#btn-son");
+  const bNeige = $("#btn-neige"), bSon = $("#btn-son"), boite = $("#reglages"), bTout = $("#btn-reglages");
+  // Sur téléphone, les deux réglages se rangent dans un seul bouton.
+  const ouvrir = oui => { boite.classList.toggle("ouvert", oui); bTout.setAttribute("aria-expanded", String(oui)); };
+  bTout.addEventListener("click", () => ouvrir(!boite.classList.contains("ouvert")));
+  document.addEventListener("pointerdown", e => { if (!e.target.closest("#reglages")) ouvrir(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") ouvrir(false); });
   majLibelleNeige();
   bNeige.addEventListener("click", () => { neige.suivant(); majLibelleNeige(); });
   const majSon = () => {
@@ -2716,12 +3089,15 @@ brancherParallaxe();
 planifierCiel();
 tic();
 setInterval(tic, 1000);
+setInterval(dorer, 20000);
 preparerEnveloppe();
 brancherListe();
 preparerFiche();
 preparerDialogue();
 preparerEditeur();
 preparerReglages();
+preparerMercis();
+surveillerEcran();
 
 (crypto.subtle ? crypto.subtle.digest("SHA-256", new TextEncoder().encode(jeton)) : Promise.reject(new Error("crypto indisponible")))
   .then(buf => { maCle = Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, "0")).join("").slice(0, 16); })
@@ -2729,7 +3105,7 @@ preparerReglages();
   .then(() => { if (D) majReservations(false); });
 
 charger({ force: true });
-setInterval(() => { if (!document.hidden) charger(); }, 6000);
+surveillerListe();
 document.addEventListener("visibilitychange", () => { if (!document.hidden) charger(); });
 addEventListener("focus", () => charger());
 addEventListener("hashchange", () => { if (/(?:^#|&)admin=/.test(location.hash)) initAdmin(); });

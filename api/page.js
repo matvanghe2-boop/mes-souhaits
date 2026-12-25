@@ -33,7 +33,7 @@ export async function GET(request) {
   if (!gabarit) gabarit = await readFile(path.join(process.cwd(), "page.html"), "utf8");
   const adresse = new URL(request.url);
   const demo = adresse.pathname === "/demo" || adresse.searchParams.has("demo");
-  let config = {};
+  let config = {}, lue = true;
   let donneesDemo = null;
   if (demo) {
     const liste = listeInitiale();
@@ -42,7 +42,11 @@ export async function GET(request) {
     const maintenant = Date.now();
     const reservations = Object.fromEntries(Object.entries(DEMO_RESERVATIONS)
       .map(([id, r], i) => [id, { ...r, quand: maintenant - (i + 1) * 3600000 }]));
-    donneesDemo = { liste, reservations };
+    // Un cadeau à plusieurs, à moitié rempli.
+    liste.cadeaux.find(c => c.id === "ecouteurs").parts = 4;
+    const { ecouteurs, ...simples } = reservations;
+    const parts = { ecouteurs: [{ ...ecouteurs, message: "Bonne idée !" }, { ...ecouteurs, nom: "Paul", message: "", cle: "demo-paul" }] };
+    donneesDemo = { liste, reservations: simples, parts };
     config = liste.config;
   } else if (baseDisponible()) {
     try {
@@ -50,6 +54,7 @@ export async function GET(request) {
       config = lireListe(brut).config || {};
     } catch (e) {
       console.error(e);
+      lue = false;   // page de secours : à ne pas garder
     }
   }
   const theme = THEMES.includes(config.theme) ? config.theme : "noel";
@@ -99,7 +104,10 @@ export async function GET(request) {
     etapes.push(h => h.replace("<head>", () => `<head>\n<script>window.__DEMO__=${json}</script>`));
   }
   const html = etapes.reduce((h, f) => f(h), gabarit);
+  // La page est la même pour tous (ni cadeau, ni prénom : la liste arrive par /api/etat, jamais gardé) : Vercel la
+  // garde une minute, puis sert la dernière en refaisant la suivante derrière. Le navigateur, lui, redemande toujours.
+  const garder = lue ? "public, max-age=0, s-maxage=60, stale-while-revalidate=86400" : "no-store";
   return new Response(html, {
-    headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" }
+    headers: { "content-type": "text/html; charset=utf-8", "cache-control": garder }
   });
 }
