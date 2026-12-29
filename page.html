@@ -45,362 +45,270 @@ if (!window.__DEMO__ && window.fetch) window.__ETAT__ = fetch("/api/etat", { cac
 <meta name="description" content="Déballe les paquets et dis à la famille de quel cadeau tu t'occupes.">
 <meta property="og:title" content="Ma liste de souhaits 🎁">
 <meta property="og:image" content="/partage-noel.jpg">
-<meta name="theme-color" content="#0c1d1a">
+<meta name="theme-color" content="#fffaf0">
 <!--meta:fin-->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%8E%81%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
 /* Polices servies par le site, pas par Google : aucune attente avant le premier affichage, et elles marchent hors connexion. */
-@font-face{font-family:"Caveat";font-style:normal;font-weight:500 700;font-display:swap;src:url(/polices/caveat-latin-ext-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:"Caveat";font-style:normal;font-weight:500 700;font-display:swap;src:url(/polices/caveat-latin-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Figtree";font-style:normal;font-weight:400 700;font-display:swap;src:url(/polices/figtree-latin-ext-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:"Figtree";font-style:normal;font-weight:400 700;font-display:swap;src:url(/polices/figtree-latin-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Gloock";font-style:normal;font-weight:400;font-display:swap;src:url(/polices/gloock-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:"Gloock";font-style:normal;font-weight:400;font-display:swap;src:url(/polices/gloock-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-/* Concept : une nuit de Noël. Guirlande lumineuse en haut, ciel étoilé et forêt de sapins,
-   puis les paquets posés au pied du sapin ; chaque paquet se déchire, l'objet en sort, et sa fiche s'ouvre. */
+@font-face{font-family:"Rubik";font-style:normal;font-weight:400 600;font-display:swap;src:url(/polices/rubik-latin-ext-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Rubik";font-style:normal;font-weight:400 600;font-display:swap;src:url(/polices/rubik-latin-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* Tout est en pâte à modeler, sur papier crème : un pingouin en 3D en ouverture (un par occasion), une bande verte pour l'avancement,
+   puis des cartes de couleur ; sur chacune, un paquet qui se déchire, l'objet en sort, et sa fiche s'ouvre. */
 :root{
-  --nuit:#0c1d1a;
-  --nuit-2:#133129;
-  --sapin:#1f4b40;
-  --givre:#f4efe4;
-  --givre-doux:#b8c8c0;
-  --bougie:#f3b950;
-  --bougie-clair:#fff1cc;
-  --airelle:#c8344c;
-  --menthe:#74cdb5;
-  --glacier:#92b6ff;
-  --kraft:#c9a16a;
-  --carton:#c99f66;
-  --papier:#fbf6ec;
-  --encre:#2b1e15;
-  --encre-douce:#7a6250;
-  --postit:#fff3b8;
-  --halo-a:rgba(243,185,80,.13);
-  --halo-b:rgba(31,75,64,.75);
-  --fil:#2f5d50;
-  --silhouette-loin:#173a31;
-  --colline:rgba(244,239,228,.06);
-  --ligne:rgba(244,239,228,.14);
-  --voile:rgba(244,239,228,.06);
-  --f-titre:"Gloock","Playfair Display",Georgia,"Times New Roman",serif;
-  --f-main:"Caveat","Segoe Print","Bradley Hand","Comic Sans MS",cursive;
-  --f-texte:"Figtree","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
-  color-scheme:dark;
+  --creme:#fffaf0;--creme-2:#f5f0e0;--sable:#ebe6d6;--sable-2:#ddd6c1;--trait:#8b8570;
+  --encre:#0a0a0a;--texte:#3a3a3a;--doux:#5a574c;--rouge:#b3261e;
+  --rose:#ff7fab;--vert:#1a3a3a;--lavande:#b8a4ed;--peche:#ffb084;--ocre:#e8b94a;--menthe:#a4d4c5;--corail:#ff6b5a;
+  --accent:#ff6b5a;            /* la couleur de l'occasion : mot souligné, véhicule */
+  --f:"Rubik",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --relief:inset -.35em -.45em .7em rgba(0,0,0,.16),inset .3em .35em .6em rgba(255,255,255,.35);   /* l'arrondi de la pâte */
+  color-scheme:light;
   -webkit-text-size-adjust:100%;
 }
-/* Anniversaire : une soirée prune, des fanions, des confettis et des ballons. */
-:root[data-theme="anniversaire"]{
-  --nuit:#160f26;--nuit-2:#241640;--sapin:#3b2668;--givre:#f7f0f6;--givre-doux:#c6b8d6;
-  --bougie:#ffc857;--bougie-clair:#fff0c7;--airelle:#ff5d8f;--menthe:#5fd8c4;--glacier:#9aa6ff;
-  --halo-a:rgba(255,93,143,.16);--halo-b:rgba(59,38,104,.85);--fil:#4a3a6e;--silhouette-loin:#2a1d4a;--colline:rgba(247,240,246,.06);
-  --ligne:rgba(247,240,246,.14);--voile:rgba(247,240,246,.06);
-}
-/* Fête : une nuit bleue, des lampions de guinguette, des paillettes et des feux d'artifice. */
-:root[data-theme="fete"]{
-  --nuit:#0b1229;--nuit-2:#141f44;--sapin:#23336e;--givre:#f3f1ea;--givre-doux:#b9c2d8;
-  --bougie:#f6c453;--bougie-clair:#fff3cf;--airelle:#e5485f;--menthe:#6fd3c0;--glacier:#8fb0ff;
-  --halo-a:rgba(246,196,83,.16);--halo-b:rgba(35,51,110,.85);--fil:#3a4a7a;--silhouette-loin:#18244d;--colline:rgba(243,241,234,.05);
-  --ligne:rgba(243,241,234,.14);--voile:rgba(243,241,234,.06);
-}
+:root[data-theme="anniversaire"]{--accent:#ff7fab}
+:root[data-theme="fete"]{--accent:#b8a4ed}
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
 img{max-width:100%}
-body{
-  margin:0;
-  background:
-    radial-gradient(ellipse 55% 420px at 82% 0,var(--halo-a),transparent 70%),
-    radial-gradient(ellipse 60% 520px at 5% 120px,var(--halo-b),transparent 72%),
-    var(--nuit);
-  background-repeat:no-repeat;
-  color:var(--givre);
-  font-family:var(--f-texte);
-  font-size:16px;
-  line-height:1.55;
-  overflow-x:clip;
-  -webkit-font-smoothing:antialiased;
-}
+body{margin:0;background:var(--creme);color:var(--encre);font:400 17px/1.45 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
 #neige,#confettis{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;display:block}
 #neige{z-index:0}
 #confettis{z-index:90}
 .site{position:relative;z-index:1}
-.bande{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.largeur{max-width:1120px;margin-inline:auto}
-button,input,textarea{font:inherit;color:inherit}
+.bande{padding-left:max(48px,env(safe-area-inset-left,0px));padding-right:max(48px,env(safe-area-inset-right,0px))}
+.largeur{max-width:1344px;margin-inline:auto}
+button,input,textarea,select{font:inherit;color:inherit}
+h1,h2,h3{font-weight:500;text-wrap:balance}
+:focus-visible{outline:3px solid var(--encre);outline-offset:3px}
+dialog:focus-visible,.fiche-carte:focus-visible{outline:none}
+
+/* ---------- Boutons ---------- */
+.btn,.btn-secondaire,.btn-pn,.btn-prendre,.filtre,.ed-actions button,.barre-brouillon button{
+  appearance:none;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 22px;border-radius:12px;
+  background:var(--sable);color:var(--encre);font:500 16px/1.2 var(--f);text-align:center;text-decoration:none;transition:background .2s,transform .15s}
+.btn:hover,.btn-secondaire:hover,.btn-pn:hover,.filtre:hover,.ed-actions button:hover{background:var(--sable-2)}
+.btn:active,.btn-secondaire:active,.btn-pn:active,.btn-prendre:active,.filtre:active{transform:scale(.97)}
+.btn.principal,.btn-secondaire.plein,.btn-pn.principal,.btn-pn.arme,.btn-secondaire.arme{background:var(--encre);color:#fff}
+.btn.principal:hover,.btn-secondaire.plein:hover,.btn-pn.principal:hover{background:#2b2b2b}
+button:disabled{opacity:.45;cursor:default}
 
 /* ---------- Accueil (première visite) ---------- */
-.intro{position:fixed;inset:0;z-index:100;display:none;place-items:center;align-content:center;gap:28px;padding:24px;
-  background:radial-gradient(ellipse at 50% 45%,var(--nuit-2),var(--nuit) 72%);color:var(--givre);cursor:pointer;text-align:center}
+.intro{position:fixed;inset:0;z-index:100;display:none;place-items:center;align-content:center;gap:34px;padding:24px;background:var(--creme);cursor:pointer;text-align:center}
 .intro-active .intro,.intro.sortie{display:grid}
 .intro-active body{overflow:hidden}
-.intro.sortie{animation:intro-sortie .8s ease forwards;pointer-events:none}
-@keyframes intro-sortie{to{opacity:0;transform:scale(1.08)}}
-.intro-guirlande{position:relative;width:min(360px,86vw);height:72px}
+.intro.sortie{animation:intro-sortie .6s ease forwards;pointer-events:none}
+@keyframes intro-sortie{to{opacity:0;transform:scale(1.05)}}
+.intro-guirlande{position:relative;width:min(440px,86vw);height:84px}
 .intro-guirlande svg{position:absolute;left:0;top:0;width:100%;height:46px;overflow:visible}
-.intro-guirlande path{fill:none;stroke:#2f5d50;stroke-width:2.5}
-.intro-ampoule{position:absolute;top:21px;width:16px;height:24px;margin-left:-8px;border-radius:50% 50% 50% 50%/42% 42% 58% 58%;background:#33433f;
-  transition:background .3s,box-shadow .3s,scale .25s cubic-bezier(.3,1.6,.5,1)}
-.intro-ampoule::before{content:"";position:absolute;left:50%;top:-6px;width:8px;height:7px;translate:-50% 0;background:#2f5d50;border-radius:2px}
-.intro-ampoule.on{background:radial-gradient(circle at 40% 32%,rgba(255,255,255,.85) 0 10%,transparent 38%),var(--c);box-shadow:0 2px 24px 6px var(--c);scale:1.15}
-.intro-guirlande.flash .intro-ampoule{scale:1.4;box-shadow:0 2px 40px 14px var(--c)}
-.intro-texte{margin:0;font-family:var(--f-main);font-size:clamp(1.9rem,6.5vw,2.6rem);font-weight:700;color:var(--givre-doux);animation:monte .9s .15s cubic-bezier(.2,.8,.2,1) both}
-.intro-passer{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));appearance:none;cursor:pointer;
-  border:1px solid var(--ligne);background:transparent;color:var(--givre-doux);border-radius:999px;padding:9px 15px;font:600 .82rem/1 var(--f-texte)}
-.intro-passer:focus-visible{outline:2px solid var(--bougie);outline-offset:3px}
+.intro-guirlande path{fill:none;stroke:var(--vert);stroke-width:3}
+.intro-ampoule{position:absolute;top:20px;width:28px;height:36px;margin-left:-14px;border-radius:50% 50% 50% 50%/42% 42% 58% 58%;background:var(--sable);box-shadow:var(--relief);
+  transition:background .25s,scale .3s cubic-bezier(.3,1.6,.5,1)}
+.intro-ampoule.on{background:var(--c);scale:1.12}
+.intro-guirlande.flash .intro-ampoule{scale:1.28}
+.intro-texte{margin:0;font-weight:500;font-size:clamp(30px,6vw,48px);line-height:1.05;letter-spacing:-.03em;animation:monte .5s cubic-bezier(.2,.8,.2,1) both}
+.intro-passer{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));appearance:none;border:0;cursor:pointer;
+  min-height:44px;padding:10px 18px;border-radius:12px;background:var(--sable);font:500 16px/1 var(--f)}
+@keyframes monte{from{opacity:0;transform:translateY(16px)}}
 
-/* ---------- Guirlande ---------- */
+/* ---------- Haut de page ---------- */
 /* Bandeau du réseau Orbit, en haut : il prend la marge de l'encoche du téléphone et garde sa place avant d'être chargé. */
 orbit-header{display:block;position:relative;z-index:2;padding-top:env(safe-area-inset-top,0px)}
 orbit-header:not(:defined){height:calc(47px + env(safe-area-inset-top,0px))}
-.bandeau-demo{position:relative;margin:0;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));
-  text-align:center;font-size:.86rem;font-weight:600;line-height:1.4;color:var(--nuit);background:var(--bougie)}
-.guirlande{position:relative;height:56px;pointer-events:none}
+.bandeau-demo{margin:0;padding:11px max(18px,env(safe-area-inset-right,0px)) 11px max(18px,env(safe-area-inset-left,0px));text-align:center;font-size:15px;font-weight:500;line-height:1.4;background:var(--lavande)}
+.guirlande{position:relative;z-index:1;height:60px;pointer-events:none}
 .fil{position:absolute;left:0;top:0;width:100%;height:40px;overflow:visible;display:block}
-.fil path.cable{fill:none;stroke:var(--fil);stroke-width:2;stroke-linecap:round}
-.fanion{transform-box:fill-box;transform-origin:50% 0;animation:fanion var(--duree,2.6s) ease-in-out var(--retard,0s) infinite alternate;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
+.fil path.cable{fill:none;stroke:var(--vert);stroke-width:2.5;stroke-linecap:round}
+.fanion{transform-box:fill-box;transform-origin:50% 0;stroke-width:4;stroke-linejoin:round;animation:fanion var(--duree,2.6s) ease-in-out var(--retard,0s) infinite alternate}
 @keyframes fanion{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
-.ampoule.ronde{width:14px;height:14px;margin-left:-7px;border-radius:50%;transform-origin:50% -10px}
-.ampoule.ronde::before{top:-11px;width:2px;height:10px;border-radius:0}
 .ampoules{position:absolute;inset:0}
-.ampoule{
-  position:absolute;width:13px;height:19px;margin-left:-6.5px;pointer-events:auto;cursor:pointer;
-  border-radius:50% 50% 50% 50%/42% 42% 58% 58%;
-  background:radial-gradient(circle at 40% 32%,rgba(255,255,255,.85) 0 10%,transparent 38%),var(--c);
-  box-shadow:0 2px 16px 3px var(--c);
-  transform-origin:50% -4px;rotate:var(--r);
-  transition:scale .2s cubic-bezier(.3,1.6,.5,1);
-  animation:allume .5s calc(var(--i)*80ms) both,scintille var(--duree,2.2s) calc(var(--i)*80ms + .5s) ease-in-out infinite alternate;
-}
-.ampoule:nth-child(3n){--duree:1.6s}
-.ampoule:nth-child(4n+1){--duree:2.9s}
-.ampoule::before{content:"";position:absolute;left:50%;top:-5px;width:7px;height:6px;translate:-50% 0;background:var(--fil);border-radius:2px}
-.ampoule.flash{scale:1.6}
+.ampoule{position:absolute;width:19px;height:26px;margin-left:-9.5px;pointer-events:auto;cursor:pointer;border-radius:50% 50% 50% 50%/42% 42% 58% 58%;
+  background-color:var(--c);box-shadow:var(--relief);transform-origin:50% -4px;rotate:var(--r);
+  transition:scale .2s cubic-bezier(.3,1.6,.5,1),background-color .6s calc(var(--i)*60ms);animation:allume .5s calc(var(--i)*40ms) cubic-bezier(.3,1.6,.5,1) both}
+.ampoule::before{content:"";position:absolute;left:50%;top:-5px;width:9px;height:8px;translate:-50% 0;background:var(--vert);border-radius:3px}
+.ampoule.ronde{width:30px;height:27px;margin-left:-15px;border-radius:48%;transform-origin:50% -10px;
+  background-image:linear-gradient(90deg,transparent 30%,rgba(0,0,0,.09) 30% 34%,transparent 34% 66%,rgba(0,0,0,.09) 66% 70%,transparent 70%)}
+.ampoule.ronde::before{width:13px;height:6px;top:-4px}
+.ampoule.flash{scale:1.45}
+@keyframes allume{from{scale:0}}
 /* Tout est pris : la guirlande passe au doré, d'un bout à l'autre. */
-.ampoule{transition:scale .2s cubic-bezier(.3,1.6,.5,1),background-color .6s calc(var(--i)*60ms),box-shadow .6s calc(var(--i)*60ms)}
 .tout-pris .ampoule{--c:#ffc640!important}
-.tout-pris .fil path.cable{stroke:#9a7a2c}
-.tout-pris .piste-rempli{background:linear-gradient(90deg,var(--bougie),var(--bougie-clair))}
 /* Ce qui sort de l'écran s'arrête. */
 .loin,.loin *,.loin *::before,.loin *::after{animation-play-state:paused!important}
-@keyframes allume{from{opacity:.12}}
-@keyframes scintille{to{opacity:.5}}
 
-/* ---------- En-tête et ciel ---------- */
-.hero{position:relative;padding-block:14px 170px;overflow-x:clip}
-.ciel{position:absolute;left:0;right:0;top:-56px;bottom:150px;z-index:0;pointer-events:none;overflow:hidden;will-change:transform}
-.filante{position:absolute;width:140px;height:2px;margin-left:-140px;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,250,235,.95));transform-origin:100% 50%;opacity:0}
-.filante::after{content:"";position:absolute;right:-3px;top:-2px;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 10px 3px rgba(255,241,204,.75)}
-.lune{position:absolute;z-index:1;top:34px;right:max(22px,7vw);width:64px;height:64px;border-radius:50%;will-change:transform;
-  background:radial-gradient(circle at 36% 34%,#fffaf0,#ebe3d0 58%,#d4c9b0);
-  box-shadow:0 0 34px 8px rgba(255,241,204,.16)}
-.lune::before{content:"";position:absolute;inset:-130px;border-radius:50%;opacity:.55;animation:lune-halo 6s ease-in-out infinite alternate;
-  background:radial-gradient(closest-side,transparent 19%,rgba(255,241,204,.2) 20%,rgba(255,241,204,.07) 48%,transparent)}
-@keyframes lune-halo{to{opacity:1}}
-.lune::after{content:"";position:absolute;left:22%;top:52%;width:16%;height:16%;border-radius:50%;background:rgba(160,145,115,.25);box-shadow:18px -14px 0 -2px rgba(160,145,115,.18)}
-.hero-in{position:relative;z-index:2;display:grid;gap:44px;align-items:center}
-@media (min-width:860px){.hero-in{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
-.surtitre{margin:0 0 14px;font-size:.78rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--bougie)}
-h1{margin:0;font-family:var(--f-titre);font-weight:400;font-size:clamp(3rem,10vw,6.2rem);line-height:.95;letter-spacing:-.01em;text-wrap:balance;animation:monte .8s .15s cubic-bezier(.2,.8,.2,1) both}
-h1 em{font-style:normal;color:var(--bougie);
-  background:linear-gradient(100deg,var(--bougie) 30%,var(--bougie-clair) 45%,var(--bougie) 60%) 0 0/250% 100%;
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  animation:dore 3.3s 1s linear}
-@keyframes dore{from{background-position:100% 0}}
-@keyframes monte{from{opacity:0;transform:translateY(18px)}}
-.sous-titre{margin:16px 0 0;font-family:var(--f-main);font-size:clamp(1.55rem,4.6vw,1.95rem);line-height:1.2;color:var(--givre-doux);animation:monte .8s .35s cubic-bezier(.2,.8,.2,1) both}
+/* ---------- Ouverture ---------- */
+.hero{position:relative;overflow-x:clip;padding-bottom:36px}
+.ciel{position:absolute;left:0;right:0;top:-60px;bottom:0;z-index:0;pointer-events:none;overflow:hidden}
+.hero-in{position:relative;z-index:2;display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;column-gap:24px}
+.surtitre{margin:0 0 16px;font-size:17px;font-weight:500;color:var(--texte)}
+h1{margin:0;font-size:clamp(48px,6vw,86px);line-height:1;letter-spacing:-.04em;overflow-wrap:break-word;animation:monte .6s cubic-bezier(.2,.8,.2,1) both}
+h1.long{font-size:clamp(40px,5vw,70px)}
+/* le mot mis en valeur, sur un boudin de pâte */
+h1 em{font-style:normal;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:.11em;text-underline-offset:.1em;text-decoration-skip-ink:auto}
+.sous-titre{margin:24px 0 0;max-width:36ch;font-size:19px;color:var(--texte)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.pingouin{display:block;width:106%;max-width:none;height:auto;margin-right:-6%;animation:monte .7s .05s cubic-bezier(.2,.8,.2,1) both}
 
-.rebours{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px;animation:monte .8s .5s cubic-bezier(.2,.8,.2,1) both}
-.case{min-width:74px;padding:10px 10px 8px;border:1px solid var(--ligne);border-radius:12px;background:var(--voile);display:grid;justify-items:center;gap:2px}
-.case .nb{display:inline-block;font-family:var(--f-titre);font-size:2rem;line-height:1.05;font-variant-numeric:tabular-nums}
-.case .unite{font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--givre-doux)}
-.rebours-legende{margin:10px 0 0;font-size:.92rem;color:var(--givre-doux)}
-.rebours.jour-j .case{border-color:rgba(243,185,80,.6)}
-@media (max-width:440px){.case{min-width:0;flex:1}}
-
-/* ---------- Enveloppe + lettre ---------- */
-.hero-lettre{display:grid;justify-items:center;gap:20px;padding-top:56px}
-.env-zone{position:relative;display:grid;justify-items:center;width:100%}
-.astuce-lettre{position:absolute;z-index:3;left:max(0px,calc(50% - 215px));top:-44px;margin:0;display:flex;align-items:flex-start;gap:0;
-  font-family:var(--f-main);font-size:1.7rem;font-weight:700;line-height:1;color:var(--bougie);rotate:-8deg;pointer-events:none;
-  animation:astuce 2.2s ease-in-out infinite;text-shadow:0 2px 10px rgba(0,0,0,.4)}
-.astuce-lettre svg{width:58px;height:50px;margin-top:12px;overflow:visible}
-.astuce-lettre path{fill:none;stroke:var(--bougie);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-@keyframes astuce{50%{translate:5px 6px}}
-.enveloppe{appearance:none;border:0;background:none;padding:0;cursor:pointer;display:block;width:min(310px,86%);-webkit-tap-highlight-color:transparent}
-.enveloppe:focus-visible{outline:2px solid var(--bougie);outline-offset:8px;border-radius:8px}
-.env-corps{position:relative;display:block;aspect-ratio:16/10.5;perspective:900px;animation:flotte 4.5s ease-in-out infinite}
-.hero-lettre:not(.lettre-lue) .env-corps{animation:flotte 4.5s ease-in-out infinite,appel 5s 2.5s ease-in-out infinite}
-.ouverte .env-corps{animation:none!important}
-@keyframes flotte{50%{translate:0 -7px;rotate:-1deg}}
-@keyframes appel{0%,82%,100%{transform:none}86%{transform:rotate(-5deg) scale(1.03)}90%{transform:rotate(5deg) scale(1.03)}94%{transform:rotate(-3deg)}97%{transform:rotate(2deg)}}
-.env-corps>span{position:absolute;display:block}
-.env-dos{inset:0;z-index:1;background:#9c774a;border-radius:6px;box-shadow:0 22px 36px -16px rgba(0,0,0,.7)}
-.env-papier{z-index:2;left:7%;right:7%;top:7%;bottom:8%;background:var(--papier);border-radius:4px;padding:9% 10% 0;
-  font-family:var(--f-main);font-weight:700;font-size:1.4rem;line-height:1;color:var(--encre);text-align:left;overflow:hidden;
-  transition:transform .7s .25s cubic-bezier(.3,1.4,.5,1)}
-.ouverte .env-papier{transform:translateY(-44%)}
-.env-face{inset:0;z-index:3;border-radius:6px;background:linear-gradient(160deg,#dcb985,#c79c63);clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%)}
-.env-rabat{left:0;right:0;top:0;height:57%;z-index:4;background:linear-gradient(180deg,#e3c28f,#cda56c);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;
-  transition:transform .55s cubic-bezier(.4,0,.2,1),z-index 0s .27s}
-.ouverte .env-rabat{transform:rotateX(180deg);z-index:1}
-.cachet{z-index:5;left:50%;top:54%;width:46px;height:46px;translate:-50% -50%;border-radius:50%;display:grid!important;place-items:center;
-  background:radial-gradient(circle at 35% 30%,#e0566b,var(--airelle) 55%,#8f1f33);box-shadow:0 3px 7px rgba(0,0,0,.45),inset 0 0 0 4px rgba(0,0,0,.08);
-  transition:scale .35s,opacity .3s}
-.ouverte .cachet{scale:.3;opacity:0}
-.env-badge{z-index:6;top:-12px;right:-12px;width:30px;height:30px;border-radius:50%;display:grid!important;place-items:center;
-  background:var(--airelle);color:#fff;font:700 .95rem/1 var(--f-texte);box-shadow:0 0 0 3px var(--nuit)}
-.env-badge::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:3px solid rgba(200,52,76,.8);animation:badge 1.8s ease-out infinite}
-@keyframes badge{0%{transform:none;opacity:1}75%,100%{transform:scale(1.9);opacity:0}}
-.lettre-lue .astuce-lettre,.lettre-lue .env-badge{display:none!important}
-.env-label{display:block;margin-top:16px;text-align:center;font-family:var(--f-main);font-size:1.5rem;font-weight:700;color:var(--bougie)}
-.lettre{display:grid;grid-template-rows:0fr;width:min(460px,100%);transition:grid-template-rows .7s cubic-bezier(.2,.8,.2,1)}
-.ouverte .lettre{grid-template-rows:1fr}
+/* ---------- Petit mot : une enveloppe en pâte dans le bouton, la lettre se déplie dessous ---------- */
+.enveloppe{position:relative;padding-left:16px}
+.env-corps{position:relative;flex:none;width:36px;height:25px}
+.env-corps>span{position:absolute}
+.env-dos{inset:0;border-radius:6px;background:#d9583f}
+.env-papier{left:4px;right:4px;top:3px;height:18px;border-radius:3px;background:#fff;transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+.env-face{inset:0;border-radius:6px;background:var(--corail);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
+.env-rabat{left:0;right:0;top:0;height:60%;border-radius:6px 6px 0 0;background:#ff9384;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transition:transform .35s}
+.ouverte .env-papier{transform:translateY(-9px)}
+.ouverte .env-rabat{transform:scaleY(-.8)}
+.env-badge{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--encre);color:#fff;font-size:13px;font-weight:500;line-height:1}
+.lettre-lue .env-badge{display:none}
+.hero-in:not(.lettre-lue) .env-corps{animation:appel 5s 2.5s ease-in-out infinite}
+@keyframes appel{0%,82%,100%{transform:none}86%{transform:rotate(-9deg) scale(1.08)}90%{transform:rotate(8deg) scale(1.08)}95%{transform:rotate(-4deg)}}
+.lettre{grid-column:1/-1;display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .55s cubic-bezier(.2,.8,.2,1),visibility 0s .55s}
+.ouverte .lettre{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .55s cubic-bezier(.2,.8,.2,1),visibility 0s}
 .lettre-in{min-height:0;overflow:hidden}
-.lettre-papier{margin:4px 6px 14px;rotate:-1deg;padding:22px 26px 26px;border-radius:6px;color:var(--encre);font-family:var(--f-main);font-size:1.42rem;line-height:32px;
-  background:repeating-linear-gradient(180deg,transparent 0 31px,rgba(43,30,21,.11) 31px 32px) 0 22px,var(--papier);
-  box-shadow:0 18px 30px -14px rgba(0,0,0,.7)}
-.lettre-papier p{margin:0 0 32px}
+.lettre-papier{margin-top:26px;padding:40px 44px 42px;border-radius:24px;background:var(--creme-2);font-size:21px;line-height:1.5}
+.lettre-papier p{max-width:58ch;margin:0 0 .8em}
 .lettre-papier p:last-child{margin-bottom:0}
-.lettre-papier .l-salut{font-weight:700}
-.lettre-papier .l-fin{margin-bottom:0}
-.lettre-papier .l-signature{text-align:right;font-weight:700;color:var(--airelle)}
-
-/* ---------- Forêt ---------- */
-.foret{position:absolute;left:0;bottom:0;width:100%;height:160px;z-index:1;pointer-events:none;display:block}
-.foret .loin{fill:var(--silhouette-loin);will-change:transform}
-.foret .colline{fill:var(--colline)}
-.foret .pres{fill:var(--nuit)}
-.foret .fenetres{fill:var(--bougie);opacity:.55}
+.lettre-papier .l-salut{font-weight:500;font-size:31px;line-height:1.1;letter-spacing:-.03em}
+.lettre-papier .l-fin,.lettre-papier .l-signature{font-weight:500}
 
 /* ---------- Pastilles des personnes ---------- */
-.pastille{display:inline-grid;place-items:center;flex:none;width:1.75em;height:1.75em;border-radius:50%;background:var(--pc,#c8344c);color:#fff;
-  font:700 .74em/1 var(--f-texte);letter-spacing:.02em;box-shadow:0 0 0 2px rgba(255,255,255,.9);vertical-align:middle}
+.pastille{display:inline-grid;place-items:center;flex:none;width:1.9em;height:1.9em;border-radius:50%;background:var(--pc,#c8344c);color:#fff;font:500 .8em/1 var(--f);vertical-align:middle}
 
-/* ---------- Traîneau (progression) + qui fait quoi ---------- */
-.traineau{padding-block:4px 30px}
-.traineau-in{display:grid;gap:10px;padding:20px 22px;border:1px solid var(--ligne);border-radius:18px;background:linear-gradient(180deg,rgba(244,239,228,.05),rgba(244,239,228,.015))}
-.traineau-haut{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px}
-.traineau-titre{margin:0;font-family:var(--f-titre);font-weight:400;font-size:1.45rem;line-height:1.2}
-.traineau-titre .gros{color:var(--bougie)}
-.synchro{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;color:var(--givre-doux)}
-.synchro::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--menthe)}
-.synchro.hs::before{background:var(--airelle)}
-.synchro.attente::before{background:var(--bougie)}
-.piste{position:relative;height:86px;margin-top:4px}
-.piste::before{content:"";position:absolute;left:0;right:0;bottom:6px;height:6px;border-radius:6px;background:repeating-linear-gradient(90deg,var(--ligne) 0 10px,transparent 10px 18px)}
-.piste-rempli{position:absolute;left:0;bottom:6px;height:6px;width:calc(var(--p,0) * (100% - 104px) + 52px);border-radius:6px;background:linear-gradient(90deg,var(--airelle),var(--bougie));transition:width .9s cubic-bezier(.3,1.3,.5,1)}
-.luge{position:absolute;bottom:2px;left:calc(var(--p,0) * (100% - 104px));width:104px;transition:left .9s cubic-bezier(.3,1.3,.5,1);filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))}
-.luge svg{display:block;width:104px;height:auto;overflow:visible}
+/* ---------- Bande verte : l'avancement, le compte à rebours, qui fait quoi ---------- */
+.traineau{background:var(--vert);color:#fff;padding-block:24px 26px}
+.traineau :focus-visible{outline-color:#fff}
+.traineau-in{display:grid;grid-template-columns:auto minmax(240px,1fr) auto;align-items:center;gap:16px 44px}
+.traineau-titre{margin:0;font-size:22px;font-weight:500;line-height:1.2;letter-spacing:-.01em}
+.traineau-phrase{margin:4px 0 0;font-size:16px;color:#d5e2de}
+.piste{position:relative;height:72px}
+.piste::before,.piste-rempli{content:"";position:absolute;left:0;bottom:0;height:14px;border-radius:9px}
+.piste::before{right:0;background:rgba(255,255,255,.17)}
+.piste-rempli{width:calc(var(--p,0) * (100% - 84px) + 42px);background:var(--ocre);box-shadow:inset 0 -3px 4px rgba(0,0,0,.16),inset 0 3px 3px rgba(255,255,255,.35);transition:width .9s cubic-bezier(.3,1.3,.5,1)}
+.tout-pris .piste-rempli{width:100%}
+.luge{position:absolute;bottom:10px;left:calc(var(--p,0) * (100% - 84px));width:84px;transition:left .9s cubic-bezier(.3,1.3,.5,1)}
+.luge svg{display:block;width:84px;height:auto;overflow:visible}
 .luge.envol{animation:envol 2.3s cubic-bezier(.45,0,.7,.35) forwards}
 @keyframes envol{0%{transform:none}14%{transform:translate(14px,-8px) rotate(-7deg)}100%{transform:translate(115vw,-340px) rotate(-16deg)}}
 .luge.retour{animation:retour .9s cubic-bezier(.3,1.3,.5,1) both}
 @keyframes retour{from{opacity:0;transform:translateY(-40px) rotate(-6deg)}}
 .colis.tombe{transform-box:fill-box;transform-origin:50% 100%;animation:tombe .6s var(--d,0ms) cubic-bezier(.3,1.5,.5,1) both}
 @keyframes tombe{from{opacity:0;transform:translateY(-42px) rotate(-14deg)}}
-.traineau-phrase{margin:0;color:var(--givre);font-size:.98rem}
-.discret{margin:0;font-size:.8rem;color:var(--givre-doux)}
-.qui{display:grid;gap:8px;padding-top:6px}
-.qui h3{margin:0;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--givre-doux)}
+/* véhicule : un traîneau pour Noël, un chariot (qui s'envole avec des ballons) sinon */
+.v-chariot,.v-ballons{display:none}
+:root[data-theme="anniversaire"] .v-traineau,:root[data-theme="fete"] .v-traineau{display:none}
+:root[data-theme="anniversaire"] .v-chariot,:root[data-theme="fete"] .v-chariot{display:inline}
+:root[data-theme="anniversaire"] .luge.envol .v-ballons,:root[data-theme="fete"] .luge.envol .v-ballons{display:inline}
+.v-corps{fill:var(--accent)}
+.v-dossier{fill:#d9483a}
+.v-trait{fill:none;stroke:var(--ocre);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.v-roue{fill:var(--creme);stroke:var(--ocre);stroke-width:4}
+.v-ficelle{fill:none;stroke:rgba(255,255,255,.7);stroke-width:1.4}
+.compte{display:grid;gap:4px}
+.rebours{display:flex;gap:16px}
+.case{display:grid;min-width:2.6em}
+.case .nb{font-size:30px;font-weight:500;line-height:1.05;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.case .unite{font-size:14px;color:#d5e2de}
+.rebours-legende{margin:0;font-size:16px;color:#d5e2de}
+.traineau-bas{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 32px;padding-top:4px}
+.qui{display:grid;gap:9px;min-width:0;flex:1 1 420px}
+.qui h3{margin:0;font-size:16px}
 .qui ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.qui li{display:flex;align-items:center;gap:10px;max-width:100%;padding:7px 12px 7px 7px;border-radius:999px;background:var(--voile);border:1px solid var(--ligne);font-size:.88rem;animation:apparait .4s cubic-bezier(.3,1.3,.5,1) both}
-.qui li .pastille{font-size:1rem;box-shadow:none}
+.qui li{display:flex;align-items:center;gap:10px;max-width:100%;padding:8px 14px 8px 8px;border-radius:12px;background:#fff;color:var(--encre);font-size:15px;line-height:1.3;animation:apparait .4s cubic-bezier(.3,1.3,.5,1) both}
+.qui li .pastille{font-size:14px}
 @keyframes apparait{from{opacity:0;transform:scale(.9)}}
-.qui-texte{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;min-width:0}
-.qui-nom{font-weight:700;color:var(--givre)}
-.qui-cadeaux{min-width:0;color:var(--givre-doux);overflow-wrap:anywhere}
-.qui-emballe{font-style:italic;opacity:.8}
+.qui-texte{display:flex;flex-wrap:wrap;gap:0 8px;min-width:0}
+.qui-nom{font-weight:500}
+.qui-cadeaux{min-width:0;color:var(--texte);overflow-wrap:anywhere}
+.suivi{display:grid;gap:4px;flex:0 1 340px;font-size:14px;color:#d5e2de}
+.suivi p{margin:0}
+.synchro{display:inline-flex;align-items:center;gap:9px;font-size:15px;font-weight:500;color:#fff}
+.synchro::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--menthe)}
+.synchro.hs::before{background:var(--corail)}
+.synchro.attente::before{background:var(--ocre)}
 
 /* ---------- Liste ---------- */
-.liste{padding-block:24px 60px}
-.liste-tete{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px}
-.liste h2{margin:0;font-family:var(--f-titre);font-weight:400;font-size:clamp(2.1rem,6vw,3.1rem);line-height:1}
-.liste-sous{margin:6px 0 0;font-family:var(--f-main);font-size:1.45rem;color:var(--givre-doux)}
-.btn-secondaire{appearance:none;cursor:pointer;font:600 .9rem/1 var(--f-texte);padding:12px 18px;border-radius:999px;border:1px solid rgba(243,185,80,.5);background:rgba(243,185,80,.08);color:var(--bougie);transition:background .2s}
-.btn-secondaire:hover{background:rgba(243,185,80,.17)}
-.btn-secondaire.plein{background:var(--bougie);color:var(--nuit);border-color:var(--bougie)}
-.btn-secondaire.plein:hover{background:var(--bougie-clair)}
-.btn-secondaire:focus-visible,.filtre:focus-visible,.reglage:focus-visible{outline:2px solid var(--bougie);outline-offset:3px}
-.barre-admin{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 20px;padding:12px 16px;border-radius:14px;background:rgba(243,185,80,.08);border:1px solid rgba(243,185,80,.45)}
-.badge-admin{flex:none;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--nuit);background:var(--bougie);padding:5px 9px;border-radius:999px}
-.barre-admin p{margin:0;flex:1 1 220px;font-size:.88rem;color:var(--bougie-clair)}
+.liste{padding-block:56px 72px}
+.liste-tete{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.liste h2{margin:0;font-size:clamp(36px,4.2vw,56px);line-height:1.05;letter-spacing:-.04em;scroll-margin-top:24px}
+.liste-sous{margin:8px 0 0;font-size:19px;color:var(--texte)}
+.barre-admin{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:0 0 34px;padding:20px 24px;border-radius:24px;background:var(--creme-2)}
+.badge-admin{flex:none;font-size:15px;font-weight:500;background:var(--ocre);padding:7px 12px;border-radius:12px}
+.barre-admin p{margin:0;flex:1 1 260px;font-size:16px;color:var(--texte)}
 .actions-admin{display:flex;flex-wrap:wrap;gap:8px}
-.filtres{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
-.filtre{appearance:none;cursor:pointer;font:500 .88rem/1 var(--f-texte);padding:10px 14px;border-radius:999px;border:1px solid var(--ligne);background:transparent;color:var(--givre);transition:background .2s,color .2s}
-.filtre:hover{background:var(--voile)}
-.filtre .n{margin-left:5px;opacity:.6;font-variant-numeric:tabular-nums}
-.filtre[aria-pressed="true"]{background:var(--givre);border-color:var(--givre);color:var(--nuit)}
-.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:34px 22px}
-.vide,.chargement{margin:0;padding:40px 0;text-align:center;font-family:var(--f-main);font-size:1.7rem;color:var(--givre-doux);grid-column:1/-1}
+.filtres{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.filtre{min-height:44px;padding:8px 16px;font-size:15px;gap:0}
+.filtre .n{margin-left:7px;font-weight:400;font-variant-numeric:tabular-nums}
+.filtre[aria-pressed="true"]{background:var(--encre);color:#fff}
+.grille{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+.grille>.carte{grid-column:span var(--l,4)}
+#vide,.chargement{grid-column:1/-1;margin:0;padding:52px 30px;border-radius:24px;background:var(--creme-2);text-align:center;font-weight:500;font-size:clamp(21px,2.4vw,31px);line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
 
-/* ---------- Papiers cadeau ---------- */
-.p1{--emballage:radial-gradient(circle,#f3c45c 0 2.2px,transparent 2.7px) 0 0/16px 16px,radial-gradient(circle,#f3c45c 0 2.2px,transparent 2.7px) 8px 8px/16px 16px,#b8304a;--ruban:#f0c45c}
-.p2{--emballage:repeating-linear-gradient(135deg,#235c4d 0 9px,#1a4b3e 9px 18px);--ruban:#d13a52}
-.p3{--emballage:linear-gradient(90deg,rgba(255,255,255,.22) 1.5px,transparent 1.5px) 0 0/14px 14px,linear-gradient(rgba(255,255,255,.22) 1.5px,transparent 1.5px) 0 0/14px 14px,#c49a62;--ruban:#c8344c}
-.p4{--emballage:radial-gradient(circle,#eef2f8 0 1.6px,transparent 2.1px) 0 0/18px 18px,radial-gradient(circle,rgba(238,242,248,.55) 0 1px,transparent 1.5px) 9px 9px/18px 18px,#24386a;--ruban:#e9e2cf}
-.p5{--emballage:repeating-linear-gradient(45deg,#e2a537 0 7px,#efbd57 7px 14px);--ruban:#1f4b40}
-.p6{--emballage:linear-gradient(90deg,rgba(255,255,255,.16) 50%,transparent 50%) 0 0/18px 18px,linear-gradient(rgba(255,255,255,.16) 50%,transparent 50%) 0 0/18px 18px,#a8293f;--ruban:#f4efe4}
+/* ---------- Papiers cadeau, en pâte ---------- */
+.p1{--emballage:radial-gradient(circle,#ffd76a 0 3px,transparent 3.6px) 0 0/22px 22px,radial-gradient(circle,#ffd76a 0 3px,transparent 3.6px) 11px 11px/22px 22px,#e0453a;--ruban:#ffd76a}
+.p2{--emballage:repeating-linear-gradient(135deg,#1f6b62 0 11px,#2f8176 11px 22px);--ruban:#ff6b5a}
+.p3{--emballage:linear-gradient(90deg,rgba(255,255,255,.3) 2px,transparent 2px) 0 0/19px 19px,linear-gradient(rgba(255,255,255,.3) 2px,transparent 2px) 0 0/19px 19px,#cf9558;--ruban:#ff4d8b}
+.p4{--emballage:radial-gradient(circle,#fff6e6 0 2.4px,transparent 3px) 0 0/24px 24px,radial-gradient(circle,#8fa3d6 0 1.6px,transparent 2.2px) 12px 12px/24px 24px,#24365c;--ruban:#ffb084}
+.p5{--emballage:repeating-linear-gradient(45deg,#e8b94a 0 10px,#f4d27c 10px 20px);--ruban:#1f6b62}
+.p6{--emballage:linear-gradient(90deg,rgba(255,255,255,.24) 50%,transparent 50%) 0 0/24px 24px,linear-gradient(rgba(255,255,255,.24) 50%,transparent 50%) 0 0/24px 24px,#d8364d;--ruban:#fff6e6}
 
-/* ---------- Carte (paquet / fiche) ---------- */
-.carte{perspective:1400px;animation:pose .6s calc(var(--i)*70ms + .2s) cubic-bezier(.3,1.3,.5,1) both}
+/* ---------- Carte de couleur (paquet / fiche) ---------- */
+.c-rose{--fond:var(--rose)}.c-lavande{--fond:var(--lavande)}.c-peche{--fond:var(--peche)}.c-ocre{--fond:var(--ocre)}.c-menthe{--fond:var(--menthe)}
+.carte,.fiche-corps{--sur:var(--encre);--b:var(--encre);--bt:#fff;--voile:rgba(255,255,255,.42);--creux:rgba(0,0,0,.16)}
+.c-vert,.c-vert .fiche-corps{--fond:var(--vert);--sur:#fff;--b:#fff;--bt:var(--encre);--voile:rgba(255,255,255,.13);--creux:rgba(255,255,255,.2)}
+.carte{perspective:1600px;animation:pose .5s calc(var(--i)*45ms) cubic-bezier(.3,1.3,.5,1) both}
 .edition-active .carte{animation:none}
-@keyframes pose{from{opacity:0;transform:translateY(26px) scale(.96)}}
+@keyframes pose{from{opacity:0;transform:translateY(22px) scale(.97)}}
 .carte-in{display:grid;height:100%;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.35,1.25,.45,1)}
 .carte.retourne .carte-in{transform:rotateY(180deg)}
 .sans-anim .carte-in{transition:none}
 .face{grid-area:1/1;min-width:0;-webkit-backface-visibility:hidden;backface-visibility:hidden}
 .face[inert]{pointer-events:none}
-
-.face-avant{appearance:none;border:0;background:none;cursor:pointer;display:grid;align-content:center;justify-items:center;gap:16px;padding:34px 12px 18px;border-radius:20px;-webkit-tap-highlight-color:transparent}
-.face-avant:focus-visible{outline:2px solid var(--bougie);outline-offset:-2px}
-.cadeau{position:relative;display:block;width:min(68%,210px);aspect-ratio:1/1.02;margin-bottom:8px;container-type:inline-size;transition:translate .35s cubic-bezier(.3,1.5,.5,1)}
+.face-avant{appearance:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;min-height:340px;padding:34px 20px 24px;border-radius:24px;
+  background:var(--fond);color:var(--sur);-webkit-tap-highlight-color:transparent}
+.carte :focus-visible{outline-color:var(--sur);outline-offset:-7px}
+.fiche-carte :focus-visible{outline-color:var(--sur)}
+.cadeau{position:relative;display:block;width:min(88%,320px);aspect-ratio:1/1.04;margin-block:auto;font-size:14px;container-type:inline-size;transition:translate .35s cubic-bezier(.3,1.5,.5,1)}
 .cadeau>span{position:absolute;display:block}
 .face-avant:hover .cadeau{translate:0 -6px}
-.ombre{left:-4%;right:-4%;bottom:-8%;height:14%;z-index:0;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent)}
+.ombre{left:2%;right:2%;bottom:-5%;height:11%;z-index:0;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.34),transparent)}
 /* le carton qui apparaît sous le papier */
-.carton{left:7%;right:7%;top:30%;bottom:0;z-index:2;border-radius:3px 3px 6px 6px;
-  background:linear-gradient(180deg,#8a6236 0 7%,var(--carton) 7% 100%);box-shadow:inset 0 -14px 20px -8px rgba(0,0,0,.35),inset 10px 0 14px -10px rgba(255,255,255,.18)}
-.carton::before,.carton::after{content:"";position:absolute;top:-15%;width:50%;height:17%;background:linear-gradient(180deg,#d8b27a,#b98d56);opacity:0;transition:opacity .25s,rotate .5s cubic-bezier(.3,1.6,.5,1)}
-.carton::before{left:-3%;transform-origin:100% 100%;rotate:0deg;clip-path:polygon(10% 0,100% 0,100% 100%,0 100%)}
-.carton::after{right:-3%;transform-origin:0 100%;rotate:0deg;clip-path:polygon(0 0,90% 0,100% 100%,0 100%)}
+.carton{left:7%;right:7%;top:32%;bottom:0;z-index:2;border-radius:5cqi 5cqi 9cqi 9cqi;background:linear-gradient(#a86f3b 0 8%,#d9a066 8%);box-shadow:inset -5cqi -6cqi 9cqi rgba(0,0,0,.16),inset 4cqi 0 7cqi rgba(255,255,255,.3)}
+.carton::before,.carton::after{content:"";position:absolute;top:-13%;width:49%;height:17%;border-radius:4cqi;background:#e6b27c;box-shadow:inset 0 -2cqi 3cqi rgba(0,0,0,.12);opacity:0;transition:opacity .25s,rotate .5s cubic-bezier(.3,1.6,.5,1)}
+.carton::before{left:-5%;transform-origin:100% 100%}
+.carton::after{right:-5%;transform-origin:0 100%}
 .dechire .carton::before,.deballe .carton::before{opacity:1;rotate:-28deg}
 .dechire .carton::after,.deballe .carton::after{opacity:1;rotate:28deg}
-.objet{left:50%;top:36%;z-index:1;translate:-50% 0;font-size:40cqi;line-height:1;opacity:0;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35))}
-.papier{left:7%;right:7%;top:30%;bottom:0;z-index:3;border-radius:3px 3px 6px 6px;background:var(--emballage);
-  box-shadow:inset 0 -18px 26px -8px rgba(0,0,0,.38),inset 12px 0 18px -12px rgba(255,255,255,.14)}
+.objet{left:50%;top:36%;z-index:1;translate:-50% 0;font-size:42cqi;line-height:1;opacity:0;filter:drop-shadow(0 5px 5px rgba(0,0,0,.22))}
+.papier{left:7%;right:7%;top:32%;bottom:0;z-index:3;border-radius:5cqi 5cqi 9cqi 9cqi;background:var(--emballage);box-shadow:inset -5cqi -6cqi 9cqi rgba(0,0,0,.2),inset 4cqi 2cqi 7cqi rgba(255,255,255,.28)}
 .papier.g{clip-path:polygon(0 0,52% 0,47% 9%,55% 19%,46% 30%,54% 41%,45% 52%,53% 63%,46% 74%,54% 85%,48% 100%,0 100%);transform-origin:0 100%}
 .papier.d{clip-path:polygon(52% 0,100% 0,100% 100%,48% 100%,54% 85%,46% 74%,53% 63%,45% 52%,54% 41%,46% 30%,55% 19%,47% 9%);transform-origin:100% 100%}
-.ruban-v{left:43.5%;width:13%;top:30%;bottom:0;z-index:4;background:var(--ruban);box-shadow:inset 3px 0 4px -2px rgba(255,255,255,.4),inset -3px 0 4px -2px rgba(0,0,0,.2)}
-.ruban-h{left:7%;right:7%;top:62%;height:9%;z-index:4;background:var(--ruban);box-shadow:inset 0 3px 4px -2px rgba(255,255,255,.4),inset 0 -3px 4px -2px rgba(0,0,0,.2)}
-.couvercle{left:2%;right:2%;top:17%;height:16%;z-index:5;border-radius:4px;background:var(--emballage);
-  box-shadow:0 8px 10px -6px rgba(0,0,0,.55),inset 0 -5px 8px -3px rgba(0,0,0,.25),inset 0 3px 3px -2px rgba(255,255,255,.3)}
-.couvercle::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:13.4%;translate:-50% 0;background:var(--ruban)}
-.noeud{left:50%;top:1%;width:44%;height:19%;z-index:6;translate:-50% 0;transform-origin:50% 100%}
-.noeud i{position:absolute;bottom:4%;width:52%;height:96%;
-  background:radial-gradient(ellipse 34% 30% at 50% 55%,rgba(0,0,0,.3) 70%,transparent 74%),var(--ruban);
-  border-radius:55% 45% 40% 60%/60% 60% 40% 40%;box-shadow:inset 0 -3px 5px rgba(0,0,0,.2)}
-.noeud i:first-child{left:0;transform-origin:100% 100%;rotate:-16deg}
-.noeud i:last-child{right:0;transform-origin:0 100%;rotate:16deg;border-radius:45% 55% 60% 40%/60% 60% 40% 40%}
-.noeud b{position:absolute;left:50%;bottom:-6%;width:24%;aspect-ratio:1;translate:-50% 0;border-radius:42%;background:var(--ruban);box-shadow:inset 0 -3px 4px rgba(0,0,0,.3),0 2px 3px rgba(0,0,0,.25)}
-.etiquette{right:-8%;top:40%;z-index:7;display:grid!important;justify-items:start;padding:.32em .7em .38em 1.3em;border-radius:4px;
-  background:var(--kraft);color:var(--encre);font-family:var(--f-main);font-weight:700;font-size:10cqi;line-height:1;
-  transform-origin:0 50%;rotate:12deg;box-shadow:0 4px 8px rgba(0,0,0,.35)}
-.etiquette::before{content:"";position:absolute;left:.42em;top:50%;width:.36em;height:.36em;translate:0 -50%;border-radius:50%;background:var(--nuit);box-shadow:inset 0 1px 1px rgba(0,0,0,.6)}
-.etiquette small{margin-top:.22em;font-family:var(--f-texte);font-size:.48em;font-weight:600;letter-spacing:.07em;text-transform:uppercase;opacity:.75}
-.etiquette em{font-style:normal;color:var(--airelle)}
+.ruban-v,.ruban-h,.couvercle::before{background:var(--ruban);box-shadow:inset -1.6cqi -1.6cqi 2.6cqi rgba(0,0,0,.15),inset 1.6cqi 1.6cqi 2.6cqi rgba(255,255,255,.4)}
+.ruban-v{left:42%;width:16%;top:34%;bottom:-1%;z-index:4;border-radius:0 0 3cqi 3cqi}
+.ruban-h{left:5.5%;right:5.5%;top:62%;height:12%;z-index:4;border-radius:3cqi}
+.couvercle{left:1%;right:1%;top:21%;height:18%;z-index:5;border-radius:6cqi;background:var(--emballage);box-shadow:0 2.5cqi 3cqi -1cqi rgba(0,0,0,.28),inset -4cqi -3cqi 5cqi rgba(0,0,0,.16),inset 4cqi 3cqi 5cqi rgba(255,255,255,.35)}
+.couvercle::before{content:"";position:absolute;top:-2%;bottom:-2%;left:50%;width:17%;translate:-50% 0;border-radius:3cqi}
+/* deux anneaux de pâte et une boule, comme sur l'image d'ouverture */
+.noeud{left:50%;top:0;width:58%;height:25%;z-index:6;translate:-50% 0;transform-origin:50% 100%}
+.noeud i{position:absolute;bottom:0;width:27cqi;height:27cqi;border-radius:50%;background:var(--ruban);box-shadow:inset -2.4cqi -2.4cqi 3cqi rgba(0,0,0,.16),inset 2.4cqi 2.4cqi 3cqi rgba(255,255,255,.42);
+  -webkit-mask:radial-gradient(circle,transparent 0 6.6cqi,#000 7.1cqi);mask:radial-gradient(circle,transparent 0 6.6cqi,#000 7.1cqi)}
+.noeud i:first-child{right:49%}
+.noeud i:nth-child(2){left:49%}
+.noeud b{position:absolute;left:50%;bottom:-1cqi;width:13cqi;height:13cqi;translate:-50% 0;border-radius:50%;background:var(--ruban);box-shadow:inset -2cqi -2cqi 3cqi rgba(0,0,0,.2),inset 2cqi 2cqi 3cqi rgba(255,255,255,.4)}
+.etiquette{right:-9%;top:45%;z-index:7;padding:3.6cqi 5.5cqi 3.6cqi 11cqi;border-radius:4.5cqi;background:var(--creme);color:var(--encre);font-weight:500;font-size:max(13px,8.4cqi);line-height:1;transform-origin:0 50%;rotate:8deg;
+  box-shadow:0 2cqi 4cqi rgba(0,0,0,.2),inset -1.6cqi -1.6cqi 2.6cqi rgba(0,0,0,.07)}
+.etiquette::before{content:"";position:absolute;left:4.2cqi;top:50%;width:3.6cqi;height:3.6cqi;translate:0 -50%;border-radius:50%;background:var(--fond)}
+.etiquette em{font-style:normal;color:#c8244a}
 .face-avant:hover .etiquette{animation:balance 1.2s ease-in-out}
-@keyframes balance{25%{rotate:3deg}60%{rotate:17deg}100%{rotate:12deg}}
+@keyframes balance{25%{rotate:0deg}60%{rotate:13deg}100%{rotate:8deg}}
 .cadeau>.pris-avant{display:none}
-.pris .cadeau>.pris-avant{display:flex;align-items:center;gap:.35em;left:50%;top:60%;z-index:8;max-width:122%;translate:-50% -50%;rotate:-8deg;padding:.22em .65em .22em .25em;border-radius:999px;
-  font:700 8cqi/1.1 var(--f-texte);white-space:nowrap;color:#fff;background:var(--pc,var(--airelle));box-shadow:0 0 0 2px rgba(255,255,255,.85),0 6px 12px rgba(0,0,0,.4);
-  animation:tamponne .5s cubic-bezier(.3,1.6,.5,1) both}
-.partage .cadeau>.pris-avant{display:flex;align-items:center;gap:.35em;left:50%;top:60%;z-index:8;translate:-50% -50%;rotate:-6deg;padding:.34em .7em;border-radius:999px;
-  font:700 8cqi/1.1 var(--f-texte);white-space:nowrap;color:var(--encre);background:var(--postit);box-shadow:0 0 0 2px rgba(255,255,255,.85),0 6px 12px rgba(0,0,0,.4)}
-.partage.pris .cadeau>.pris-avant{color:#fff;background:var(--pc,var(--airelle))}
-.pris-avant .pastille{background:#fff;color:var(--pc,var(--airelle));box-shadow:none;font-size:.95em}
-.pris-avant span:last-child{overflow:hidden;text-overflow:ellipsis}
-@keyframes tamponne{from{opacity:0;scale:1.9}}
-/* le ruban prend la teinte de la personne, avec un liseré clair pour rester lisible sur tous les papiers */
-.pris .ruban-v,.pris .ruban-h,.pris .couvercle::before{outline:1.5px solid rgba(255,255,255,.55);outline-offset:-1.5px}
+.pris .cadeau>.pris-avant,.partage .cadeau>.pris-avant{display:flex;align-items:center;gap:.5em;left:50%;top:68%;z-index:8;width:max-content;max-width:128%;translate:-50% -50%;rotate:-4deg;padding:.5em .8em;border-radius:12px;
+  background:#fff;color:var(--encre);font-weight:500;font-size:max(14px,7.4cqi);line-height:1.15;text-align:left;box-shadow:0 5px 12px rgba(0,0,0,.24);animation:tamponne .5s cubic-bezier(.3,1.6,.5,1) both}
+.pris-avant:has(.pastille){padding-left:.45em!important}
+.pris-avant .pastille{font-size:.82em;flex:none}
+.pris-avant span:last-child{min-width:0;overflow-wrap:anywhere}
+.pris .etiquette{display:none!important}
+.partage:not(.pris) .etiquette{top:34%}
+@keyframes tamponne{from{opacity:0;scale:1.7}}
 .noue .ruban-v{animation:noue-v .4s cubic-bezier(.3,1.2,.5,1) both}
 .noue .ruban-h{animation:noue-h .4s cubic-bezier(.3,1.2,.5,1) both}
 .noue .noeud{animation:noue-n .4s .12s cubic-bezier(.3,1.7,.5,1) both}
@@ -408,9 +316,8 @@ h1 em{font-style:normal;color:var(--bougie);
 @keyframes noue-h{from{clip-path:inset(0 50%)}to{clip-path:inset(0)}}
 @keyframes noue-n{from{transform:scale(.2) rotate(-25deg)}}
 .nom-avant{display:none}
-.indice{font-family:var(--f-main);font-size:1.35rem;line-height:1.1;color:var(--givre-doux);text-align:center}
-.pris .indice{color:var(--bougie)}
-.idee-avant{display:block;max-width:100%;padding:5px 12px;border-radius:999px;border:1px dashed rgba(255,243,184,.45);background:rgba(255,243,184,.08);color:var(--postit);font-size:.8rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.indice{max-width:100%;overflow-wrap:anywhere;font-size:17px;font-weight:500;line-height:1.25;text-wrap:balance}
+.idee-avant{max-width:100%;overflow-wrap:anywhere;padding:7px 13px;border-radius:12px;background:var(--voile);font-size:15px;line-height:1.25;text-wrap:balance}
 
 /* animations du déballage : secousse, nœud et couvercle qui s'envolent, papier qui se déchire, objet qui saute */
 .carte.secoue .cadeau{animation:secoue .36s ease-in-out}
@@ -427,12 +334,12 @@ h1 em{font-style:normal;color:var(--bougie);
 .carte.dechire .papier.d{animation:papier-d .7s .04s cubic-bezier(.45,0,.75,.45) forwards}
 @keyframes papier-g{15%{transform:rotate(-6deg) translateX(-4%)}100%{transform:translate(-55%,40%) rotate(-38deg);opacity:0}}
 @keyframes papier-d{15%{transform:rotate(6deg) translateX(4%)}100%{transform:translate(55%,40%) rotate(38deg);opacity:0}}
-.carte.dechire .etiquette{animation:etiquette-tombe .6s ease-in forwards}
+.carte.dechire .etiquette,.carte.dechire .pris-avant{animation:etiquette-tombe .6s ease-in forwards!important}
 @keyframes etiquette-tombe{to{transform:translate(30%,140%) rotate(50deg);opacity:0}}
 .carte.surgit .objet{animation:objet-saute .6s cubic-bezier(.3,1.4,.5,1) forwards}
-@keyframes objet-saute{0%{transform:translateY(25%) scale(.4);opacity:0}45%{transform:translateY(-95%) scale(1.25);opacity:1}72%{transform:translateY(-48%) scale(.95);opacity:1}100%{transform:translateY(-58%) scale(1);opacity:1}}
+@keyframes objet-saute{0%{transform:translateY(25%) scale(.4);opacity:0}45%{transform:translateY(-112%) scale(1.25);opacity:1}72%{transform:translateY(-74%) scale(.95);opacity:1}100%{transform:translateY(-84%) scale(1);opacity:1}}
 .carte.deballe .papier,.carte.deballe .ruban-v,.carte.deballe .ruban-h,.carte.deballe .couvercle,.carte.deballe .noeud,.carte.deballe .etiquette{visibility:hidden}
-.carte.deballe .objet{opacity:1;transform:translateY(-58%)}
+.carte.deballe .objet{opacity:1;transform:translateY(-84%)}
 .carte.referme .papier.g{animation:papier-g-revient .5s .25s cubic-bezier(.3,1.3,.5,1) backwards}
 .carte.referme .papier.d{animation:papier-d-revient .5s .25s cubic-bezier(.3,1.3,.5,1) backwards}
 @keyframes papier-g-revient{from{transform:translate(-40%,25%) rotate(-20deg);opacity:0}}
@@ -447,243 +354,239 @@ h1 em{font-style:normal;color:var(--bougie);
 @keyframes saute{30%{transform:translateY(-14px) rotate(-3deg)}55%{transform:translateY(0) scaleY(.94)}75%{transform:translateY(-4px)}}
 
 /* fiche cadeau : au dos de la carte (ordinateur) ou en grand par-dessus la page (téléphone) */
-.fiche-corps{position:relative;display:flex;flex-direction:column;gap:10px;padding:0 20px 20px;border-radius:18px;overflow:hidden;
-  background:var(--papier);color:var(--encre);box-shadow:0 24px 40px -18px rgba(0,0,0,.75)}
+.fiche-corps{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:26px;border-radius:24px;background:var(--fond);color:var(--sur)}
 .face-arriere{transform:rotateY(180deg)}
-.bandeau{flex:none;height:58px;margin-inline:-20px;position:relative;background:var(--emballage)}
-.bandeau::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:30px;translate:-50% 0;background:var(--ruban)}
-.illu{position:relative;flex:none;width:72px;height:72px;margin:-40px auto 0;display:grid;place-items:center;font-size:38px;line-height:1;
-  border-radius:50%;background:var(--papier);box-shadow:0 0 0 4px var(--ruban),0 8px 16px -6px rgba(0,0,0,.4)}
-.numero{margin:4px 0 0;text-align:center;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--encre-douce)}
-.numero .coeur{color:var(--airelle)}
-.fiche-corps h3{margin:0;text-align:center;font-family:var(--f-titre);font-weight:400;font-size:1.45rem;line-height:1.15;text-wrap:balance;overflow-wrap:anywhere}
+.fiche-tete{display:flex;align-items:center;gap:14px;margin-bottom:4px;max-width:100%}
+/* l'objet, posé sur un reste de son papier */
+.illu{flex:none;display:grid;place-items:center;width:74px;height:74px;border-radius:20px;background:var(--emballage);box-shadow:var(--relief);font-size:35px;line-height:1}
+.illu span{display:grid;place-items:center;width:56px;height:56px;border-radius:14px;background:var(--creme)}
+.numero{margin:0;font-size:15px;font-weight:500;line-height:1.35}
+.numero span{display:block}
+.fiche-corps h3{margin:0;font-size:31px;line-height:1.08;letter-spacing:-.03em;text-wrap:wrap;overflow-wrap:anywhere;hyphens:auto}
 .fiche-corps h3:focus{outline:none}
-.fiche-corps h3:focus-visible{outline:2px solid var(--airelle);outline-offset:4px;border-radius:4px}
-.note{margin:0;text-align:center;font-size:.95rem;line-height:1.5;color:#4a3a2e;overflow-wrap:anywhere}
-.infos{margin:4px 0 0;border-top:1px dashed rgba(43,30,21,.2)}
-.infos div{display:grid;grid-template-columns:6.8rem minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px dashed rgba(43,30,21,.2)}
-.infos dt{padding-top:.2em;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--encre-douce)}
-.infos dd{margin:0;font-size:.92rem;min-width:0;overflow-wrap:anywhere}
-.lien{align-self:center;font-weight:600;color:var(--airelle);text-underline-offset:3px}
-.lien:focus-visible{outline:2px solid var(--airelle);outline-offset:3px;border-radius:3px}
-.post-it{position:relative;margin:8px 6px 2px;padding:14px 14px 12px;display:grid;gap:3px;background:var(--postit);color:#3d3216;border-radius:2px;rotate:-1.2deg;box-shadow:0 8px 14px -8px rgba(0,0,0,.45)}
-.post-it::before{content:"";position:absolute;top:-8px;left:50%;width:58px;height:16px;translate:-50% 0;rotate:3deg;background:rgba(255,255,255,.6);box-shadow:0 1px 2px rgba(0,0,0,.12)}
-.pi-titre{margin:0;font-size:.66rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;opacity:.7}
-.pi-sugg{margin:0;font-family:var(--f-main);font-size:1.45rem;line-height:1.05;font-weight:700;overflow-wrap:anywhere}
-.pi-mot{margin:0;font-size:.9rem;line-height:1.4;overflow-wrap:anywhere}
-.actions{margin-top:auto;padding-top:8px;display:grid;justify-items:center;gap:6px}
-.resa-zone{display:grid;justify-items:center;gap:6px;width:100%;text-align:center}
-.resa-moi,.resa-autre{margin:0;display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:999px;font-size:.95rem}
-.resa-moi{background:rgba(31,75,64,.12);color:var(--sapin);font-weight:700}
-.resa-autre{background:rgba(43,30,21,.06)}
-.resa-moi .pastille,.resa-autre .pastille{font-size:1rem;box-shadow:none}
-.resa-autre strong{color:var(--pc,var(--airelle))}
-.resa-msg{margin:0;font-family:var(--f-main);font-size:1.3rem;line-height:1.15;overflow-wrap:anywhere}
-.resa-info{margin:0;font-size:.86rem;color:var(--encre-douce)}
-.parts{display:grid;gap:7px;width:100%;justify-items:center}
-.parts-jauge{display:flex;gap:4px;width:min(230px,100%)}
-.parts-jauge i{flex:1;height:10px;border-radius:5px;background:rgba(43,30,21,.13);transition:background .4s}
-.parts-jauge i.prise{background:var(--pc)}
-.parts-texte{margin:0;font-size:.86rem;font-weight:600;color:var(--encre-douce)}
-.parts-qui{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:5px 12px;font-size:.88rem}
-.parts-qui li{display:inline-flex;align-items:center;gap:6px}
-.parts-qui .pastille{font-size:.85rem;box-shadow:none}
-.btn-prendre{appearance:none;border:0;cursor:pointer;font:600 .95rem/1 var(--f-texte);padding:13px 20px;border-radius:999px;background:var(--airelle);color:var(--papier);
-  box-shadow:0 6px 14px -6px rgba(200,52,76,.8);transition:background .25s,transform .15s}
-.btn-prendre:active{transform:scale(.95)}
-.btn-prendre:disabled{opacity:.55;cursor:default}
-.btn-remballer,.btn-lien{appearance:none;border:0;background:none;cursor:pointer;padding:8px 4px;font:500 .86rem/1.2 var(--f-texte);color:var(--encre-douce);text-decoration:underline;text-underline-offset:3px}
-.btn-lien.arme{color:var(--airelle);font-weight:700}
-.btn-prendre:focus-visible,.btn-remballer:focus-visible,.btn-lien:focus-visible{outline:2px solid var(--airelle);outline-offset:3px}
-.tampon{position:absolute;top:66px;right:12px;padding:.12em .5em;border:3px double var(--pc,var(--airelle));border-radius:6px;
-  font-family:var(--f-titre);font-size:1.3rem;letter-spacing:.06em;text-transform:uppercase;color:var(--pc,var(--airelle));
-  rotate:14deg;opacity:0;scale:1.8;pointer-events:none;transition:opacity .25s,scale .35s cubic-bezier(.3,1.6,.5,1)}
-.pris .tampon{opacity:.85;scale:1}
+.note{margin:0;overflow-wrap:anywhere}
+.infos{align-self:stretch;margin:4px 0 0;font-size:16px}
+.carte .infos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));column-gap:20px}
+.infos div{padding:7px 0;border-top:1.5px solid var(--creux)}
+.infos dt{font-weight:500}
+.infos dd{margin:0;overflow-wrap:anywhere}
+.lien{font-weight:500;color:inherit;text-underline-offset:4px;text-decoration-thickness:2px}
+.post-it{align-self:stretch;display:grid;gap:3px;margin-top:4px;padding:14px 16px;border-radius:16px;background:var(--voile);font-size:16px;overflow-wrap:anywhere}
+.post-it p{margin:0}
+.pi-titre{font-size:15px}
+.pi-sugg{font-weight:500;font-size:19px;line-height:1.2}
+.actions{align-self:stretch;margin-top:auto;padding-top:18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.prix{margin:0;min-width:0;overflow-wrap:anywhere;font-size:22px;font-weight:500;line-height:1.15;letter-spacing:-.01em;max-width:100%}
+.resa-zone{display:flex;flex-direction:column;align-items:flex-start;gap:6px;max-width:100%}
+.resa-zone:has(.parts,.btn-lien,.resa-msg){flex:1 1 100%}
+.resa-moi,.resa-autre{margin:0;display:inline-flex;align-items:center;gap:10px;max-width:100%;padding:9px 16px 9px 9px;border-radius:12px;background:#fff;color:var(--encre);font-size:16px;font-weight:500;line-height:1.2}
+.resa-moi .pastille,.resa-autre .pastille{font-size:15px}
+.resa-autre strong{font-weight:500}
+.resa-msg{margin:2px 0 0;overflow-wrap:anywhere}
+.resa-info{margin:0;font-size:16px}
+.parts{display:grid;gap:9px;width:100%}
+.parts-jauge{display:flex;gap:5px}
+.parts-jauge i{flex:1;height:14px;border-radius:7px;background:var(--creux);transition:background .4s}
+.parts-jauge i.prise{background:var(--pc);box-shadow:0 0 0 2px #fff}
+.parts-texte{margin:0;font-weight:500}
+.parts-qui{list-style:none;margin:0 0 4px;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:16px}
+.parts-qui li{display:inline-flex;align-items:center;gap:7px}
+.parts-qui .pastille{font-size:13px;box-shadow:0 0 0 2px #fff}
+.btn-prendre{background:var(--b);color:var(--bt)}
+.btn-remballer,.btn-lien{appearance:none;border:0;background:none;cursor:pointer;min-height:36px;padding:6px 0;font:400 16px/1.25 var(--f);color:inherit;text-align:left;text-decoration:underline;text-underline-offset:4px}
+.btn-remballer{margin-top:-4px}
+.btn-lien.arme{padding:6px 12px;border-radius:10px;background:var(--b);color:var(--bt);font-weight:500;text-decoration:none}
+.tampon{position:absolute;top:24px;right:20px;padding:7px 12px;border-radius:12px;background:#fff;color:var(--encre);font-size:15px;font-weight:500;line-height:1.1;rotate:5deg;opacity:0;scale:1.6;pointer-events:none;transition:opacity .25s,scale .35s cubic-bezier(.3,1.6,.5,1)}
+.pris .tampon{opacity:1;scale:1}
 
-.fiche{border:0;padding:0;margin:auto;background:transparent;width:min(440px,calc(100% - 24px));max-width:none;max-height:none;overflow:visible;color-scheme:light}
-.fiche::backdrop{background:rgba(6,14,12,.74)}
-.fiche-carte{max-height:calc(100dvh - 28px);overflow-y:auto;overscroll-behavior:contain;padding-bottom:22px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
-.fiche-fermer{position:absolute;top:10px;right:10px;z-index:3;appearance:none;cursor:pointer;width:38px;height:38px;border-radius:50%;border:0;
-  display:grid;place-items:center;background:rgba(251,246,236,.95);color:var(--encre);font:400 1.6rem/1 var(--f-texte);box-shadow:0 2px 8px rgba(0,0,0,.25)}
-.fiche-fermer:focus-visible{outline:2px solid var(--airelle);outline-offset:2px}
-
-/* ---------- Téléphone : deux paquets par ligne, la fiche s'ouvre en grand ---------- */
-@media (max-width:640px){
-  .grille{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
-  .carte{perspective:none}
-  .carte-in{display:block;transform:none!important;transition:none}
-  .face-arriere{display:none}
-  .face-avant{width:100%;height:100%;padding:16px 4px 6px;gap:10px;border-radius:16px}
-  .cadeau{width:84%;margin-bottom:2px}
-  .indice{font-size:1.08rem}
-  .idee-avant{font-size:.68rem;padding:4px 9px}
-  .deballe .nom-avant{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:100%;font-family:var(--f-titre);font-size:1rem;line-height:1.15;text-align:center;color:var(--givre)}
-}
+.fiche{border:0;padding:0;margin:auto;background:transparent;width:min(460px,calc(100% - 24px));max-width:none;max-height:none;overflow:visible}
+.fiche::backdrop,.dialogue::backdrop{background:rgba(10,10,10,.55)}
+.fiche-carte{max-height:calc(100dvh - 28px);overflow-y:auto;overscroll-behavior:contain;padding:22px 20px 20px}
+.fiche-carte .fiche-tete{padding-right:56px}
+.fiche-carte .tampon{top:80px;right:18px}
+.fiche-carte.pris h3{margin-top:26px}
+.fiche-fermer{position:absolute;top:18px;right:16px;z-index:3;appearance:none;border:0;cursor:pointer;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--b);color:var(--bt);font:400 27px/1 var(--f)}
 
 /* ---------- Pied de page + réglages ---------- */
-.pied{padding-block:30px 120px;text-align:center}
-.pied .signe{margin:0;font-family:var(--f-main);font-size:2.1rem;line-height:1.1;color:var(--givre)}
-.pied p{margin:6px 0 0;color:var(--givre-doux);font-size:.9rem}
-.reglages{position:fixed;z-index:50;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:8px}
-.reglage{appearance:none;cursor:pointer;display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border-radius:999px;border:1px solid var(--ligne);
-  background:rgba(12,29,26,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--givre);font:600 .8rem/1 var(--f-texte)}
-.reglage:hover{border-color:rgba(244,239,228,.35)}
+.pied{padding-bottom:104px}
+.pied .largeur{padding:30px;border-radius:24px;background:var(--creme-2)}
+.pied p{margin:4px 0 0;color:var(--texte)}
+.pied .signe{margin:0;font-size:21px;font-weight:500;letter-spacing:-.01em;color:var(--encre)}
+.reglages{position:fixed;z-index:50;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;gap:8px}
+.reglage{appearance:none;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 14px;border-radius:12px;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.16);font:500 15px/1 var(--f)}
+.reglage:hover{background:var(--creme-2)}
 .reglage svg{flex:none}
 #btn-son[aria-pressed="true"] .barre{display:none}
 .reglages-liste{display:flex;gap:8px}
 #btn-reglages{display:none}
 
-/* ---------- Fenêtre « je m'en occupe » ---------- */
-.dialogue{border:0;padding:0;border-radius:18px;width:min(440px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;background:var(--papier);color:var(--encre);color-scheme:light;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+/* ---------- Fenêtres ---------- */
+.dialogue{border:0;padding:0;border-radius:24px;width:min(480px,calc(100% - 28px));max-height:calc(100% - 28px);overflow:auto;background:var(--creme);color:var(--encre)}
 .dialogue[open]{animation:dlg .35s cubic-bezier(.3,1.3,.5,1)}
 @keyframes dlg{from{opacity:0;transform:translateY(16px) scale(.96)}}
-.dialogue::backdrop{background:rgba(6,14,12,.72)}
-.dialogue form{display:grid;gap:14px;padding:24px 22px 20px}
-.dlg-surtitre{margin:0;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--encre-douce)}
-.dialogue h2{margin:-6px 0 0;font-family:var(--f-titre);font-weight:400;font-size:1.6rem;line-height:1.15;text-wrap:balance;overflow-wrap:anywhere}
-.dlg-aide{margin:0;font-size:.82rem;color:var(--encre-douce)}
+.dialogue form,.mercis{display:grid;gap:18px;padding:30px 28px 26px}
+.dlg-surtitre{margin:0;font-size:16px;font-weight:500;color:var(--texte)}
+.dialogue h2{margin:-12px 0 0;font-size:31px;line-height:1.08;letter-spacing:-.03em;text-wrap:wrap;overflow-wrap:anywhere}
+.dlg-aide{margin:0;font-size:15px;color:var(--texte)}
 .dlg-boutons{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px}
+.mercis ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-height:min(52vh,460px);overflow-y:auto}
+.mercis label{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--creme-2);cursor:pointer}
+.mercis label:has(:checked){background:var(--menthe)}
+.mercis label .pastille{font-size:15px}
+.mercis b{display:block;font-weight:500}
+.mercis small{display:block;font-size:15px;color:#2f2f2f;overflow-wrap:anywhere}
+input[type="checkbox"]{width:24px;height:24px;margin:0;accent-color:var(--encre)}
 
 /* ---------- Champs (fenêtre + éditeur) ---------- */
-.champ{display:grid;gap:6px;min-width:0}
-.champ>label,.etiq{font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--encre-douce)}
-.champ input[type="text"],.champ input[type="url"],.champ textarea{width:100%;min-width:0;padding:10px 12px;border:1px solid rgba(43,30,21,.22);border-radius:10px;background:#fff;color:var(--encre);font:400 1rem/1.4 var(--f-texte)}
-.champ textarea{resize:vertical;min-height:84px}
-.champ input:focus-visible,.champ textarea:focus-visible{outline:2px solid var(--airelle);outline-offset:1px;border-color:transparent}
-.aide{margin:0;font-size:.78rem;line-height:1.4;color:var(--encre-douce)}
-.msg-erreur{margin:0;font-size:.84rem;font-weight:600;color:var(--airelle)}
-.champ.invalide input{border-color:var(--airelle)}
-.deux{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:14px}
-.btn-pn{appearance:none;cursor:pointer;border-radius:999px;padding:12px 18px;font:600 .92rem/1 var(--f-texte);border:1px solid rgba(43,30,21,.25);background:#fff;color:var(--encre)}
-.btn-pn.principal{background:var(--airelle);border-color:var(--airelle);color:var(--papier)}
-.btn-pn.arme{background:var(--encre);border-color:var(--encre);color:var(--papier)}
-.btn-pn:disabled{opacity:.45;cursor:default}
-.btn-pn:focus-visible{outline:2px solid var(--airelle);outline-offset:2px}
+.champ{display:grid;gap:7px;min-width:0;align-content:start}
+.champ>label,.etiq,.papiers legend,.themes legend{font-size:15px;font-weight:500;line-height:1.3}
+.champ :is(input[type="text"],input[type="url"],input[type="date"],textarea,select){width:100%;min-width:0;min-height:48px;padding:11px 14px;border:1.5px solid var(--trait);border-radius:12px;background:#fff;color:var(--encre);font:400 16px/1.4 var(--f)}
+.champ textarea{resize:vertical;min-height:96px}
+.champ ::placeholder{color:#6b6759;opacity:1}
+.champ :is(input,textarea,select):focus-visible{outline:3px solid var(--encre);outline-offset:1px}
+.aide{margin:0;font-size:14px;line-height:1.4;color:var(--doux)}
+.msg-erreur{margin:0;font-size:15px;font-weight:500;color:var(--rouge)}
+.champ.invalide :is(input,select){border-color:var(--rouge);border-width:2px}
+.deux{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:16px}
 
 /* ---------- Éditeur (mode admin) ---------- */
-.panneau{position:fixed;z-index:70;top:0;right:0;bottom:0;width:min(500px,100%);display:flex;flex-direction:column;color-scheme:light;background:var(--papier);color:var(--encre);
-  box-shadow:-30px 0 60px rgba(0,0,0,.5);transform:translateX(105%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}
+.panneau{position:fixed;z-index:70;top:0;right:0;bottom:0;width:min(560px,100%);display:flex;flex-direction:column;background:var(--creme);
+  box-shadow:-20px 0 60px rgba(0,0,0,.22);transform:translateX(105%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}
 .panneau.ouvert{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s}
-.pn-tete{flex:none;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:calc(18px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) 14px 20px;border-bottom:1px solid rgba(43,30,21,.12)}
-.pn-tete h2{margin:0;font-family:var(--f-titre);font-weight:400;font-size:1.7rem;line-height:1.1}
+.pn-tete{flex:none;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:calc(24px + env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-right,0px)) 18px 24px}
+.pn-tete h2{margin:0;font-size:31px;line-height:1.08;letter-spacing:-.03em}
 .pn-tete h2:focus{outline:none}
-.pn-tete p{margin:6px 0 0;font-size:.85rem;line-height:1.4;color:var(--encre-douce)}
-.pn-corps{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:18px max(20px,env(safe-area-inset-right,0px)) 28px 20px;display:grid;align-content:start;gap:28px}
-.pn-section{display:grid;gap:14px}
-.pn-section h3{margin:0;font-family:var(--f-titre);font-weight:400;font-size:1.3rem}
+.pn-tete p{margin:8px 0 0;font-size:15px;line-height:1.4;color:var(--texte)}
+.pn-tete .btn-pn{flex:none}
+.pn-corps{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:6px max(24px,env(safe-area-inset-right,0px)) 32px 24px;display:grid;align-content:start;gap:40px}
+.pn-section{display:grid;gap:18px;min-width:0}
+.pn-section h3{margin:0;font-size:24px;line-height:1.15;letter-spacing:-.02em}
 .pn-section-tete{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-.pn-compte{font-size:.85rem;color:var(--encre-douce)}
-.pn-pied{flex:none;display:grid;gap:10px;padding:12px max(20px,env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) 20px;border-top:1px solid rgba(43,30,21,.12);background:#f4ecdb}
-.pn-etat{margin:0;font-size:.84rem;color:var(--encre-douce)}
-.pn-etat.sale{color:var(--airelle);font-weight:600}
+.pn-compte{font-size:16px;color:var(--texte)}
+.pn-pied{flex:none;display:grid;gap:10px;padding:14px max(24px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) 24px;background:var(--creme-2)}
+.pn-etat{margin:0;font-size:15px;color:var(--texte)}
+.pn-etat.sale{color:var(--rouge);font-weight:500}
 .pn-boutons{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border:0;margin:0;padding:0;min-width:0}
+.themes legend,.papiers legend{padding:0;margin-bottom:9px}
+.theme-choix,.papiers label{position:relative;cursor:pointer}
+.theme-choix input,.papiers input{position:absolute;opacity:0;width:1px;height:1px}
+.theme-choix span{display:grid;justify-items:center;gap:6px;padding:10px 4px 13px;border-radius:16px;background:var(--creme-2);font-weight:500;font-size:16px;text-align:center}
+.theme-choix img{display:block;width:100%;height:78px;object-fit:contain}
+.theme-choix input:checked+span,.papiers input:checked+span{box-shadow:0 0 0 3px var(--creme),0 0 0 6px var(--encre)}
+.theme-choix input:focus-visible+span,.papiers input:focus-visible+span{outline:3px solid var(--encre);outline-offset:9px}
+.nouvelle-occasion{display:grid;gap:12px;padding:18px;border-radius:16px;background:var(--creme-2)}
+.nouvelle-occasion .btn-pn{justify-self:start;background:#fff}
+.nouvelle-occasion .btn-pn.arme{background:var(--encre)}
+.nouvelle-occasion .aide{color:var(--texte);font-size:15px}
 .ed-liste{display:grid;gap:10px}
-.ed-vide{margin:0;padding:16px;text-align:center;color:var(--encre-douce);border:1px dashed rgba(43,30,21,.25);border-radius:14px}
-.ed-cadeau{border:1px solid rgba(43,30,21,.16);border-radius:14px;background:#fff}
-.ed-cadeau[open]{box-shadow:0 10px 24px -14px rgba(43,30,21,.45)}
-.ed-cadeau>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px}
+.ed-vide{margin:0;padding:24px;text-align:center;border-radius:16px;background:var(--creme-2)}
+.ed-cadeau{border-radius:16px;background:var(--creme-2);min-width:0}
+.ed-cadeau>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:11px;min-height:60px;padding:10px 16px 10px 12px;border-radius:16px}
 .ed-cadeau>summary::-webkit-details-marker{display:none}
-.ed-cadeau>summary:focus-visible{outline:2px solid var(--airelle);outline-offset:2px}
-.ed-pastille{flex:none;width:26px;height:26px;border-radius:6px;background:var(--emballage);box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
-.ed-emoji{flex:none;font-size:1.3rem;line-height:1}
-.ed-nom{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ed-nom.vide{color:var(--encre-douce);font-style:italic;font-weight:500}
-.ed-resa{flex:none;display:inline-flex;align-items:center;gap:5px;max-width:9em;overflow:hidden;white-space:nowrap;padding:2px 8px 2px 2px;border-radius:999px;background:rgba(43,30,21,.07);font-size:.74rem;font-weight:700}
-.ed-resa .pastille{box-shadow:none;font-size:.9rem}
-.ed-coeur{flex:none;color:var(--airelle)}
-.ed-chevron{flex:none;width:9px;height:9px;border-right:2px solid var(--encre-douce);border-bottom:2px solid var(--encre-douce);rotate:45deg;translate:0 -2px;transition:rotate .2s,translate .2s}
+.ed-pastille{flex:none;width:34px;height:34px;border-radius:10px;background:var(--emballage);box-shadow:var(--relief)}
+.ed-emoji{flex:none;font-size:23px;line-height:1}
+.ed-nom{flex:1;min-width:0;font-weight:500;font-size:16px;line-height:1.25;overflow-wrap:anywhere}
+.ed-nom.vide{color:var(--doux);font-weight:400}
+.ed-resa{flex:none;display:inline-flex;align-items:center;gap:7px;max-width:8.5em;padding:5px 10px 5px 5px;border-radius:10px;background:#fff;font-size:14px;font-weight:500;line-height:1.15}
+.ed-resa span:last-child{min-width:0;overflow-wrap:anywhere}
+.ed-resa .pastille{font-size:12px}
+.ed-coeur{flex:none;color:#c8244a}
+.ed-coeur:empty{display:none}
+.ed-chevron{flex:none;width:10px;height:10px;border-right:2.5px solid var(--encre);border-bottom:2.5px solid var(--encre);rotate:45deg;translate:0 -2px;transition:rotate .2s,translate .2s}
 .ed-cadeau[open] .ed-chevron{rotate:225deg;translate:0 2px}
-.ed-champs{display:grid;gap:14px;padding:6px 14px 16px}
-.ed-postit{display:grid;gap:12px;padding:14px;border-radius:4px;background:var(--postit);rotate:-.4deg}
-.ed-postit .etiq{color:#6b5a26}
-.ligne-emoji{display:flex;gap:10px;align-items:flex-start}
-.champ .ligne-emoji input{flex:none;width:64px;text-align:center;font-size:1.3rem}
-.emojis{display:flex;flex-wrap:wrap;gap:4px;min-width:0}
-.emojis button{appearance:none;cursor:pointer;width:36px;height:36px;border-radius:8px;border:1px solid transparent;background:#f6efe1;font-size:1.15rem;line-height:1}
-.emojis button:hover{border-color:rgba(43,30,21,.25)}
-.emojis button:focus-visible{outline:2px solid var(--airelle);outline-offset:1px}
-.papiers{display:flex;flex-wrap:wrap;gap:8px;border:0;margin:0;padding:0;min-width:0}
-.papiers legend{padding:0;margin-bottom:8px;font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--encre-douce)}
-.papiers label{position:relative;cursor:pointer}
-.papiers input{position:absolute;opacity:0;width:1px;height:1px}
-.papiers span{display:block;width:40px;height:40px;border-radius:9px;background:var(--emballage);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
-.papiers input:checked+span{box-shadow:0 0 0 3px var(--papier),0 0 0 5px var(--encre)}
-.papiers input:focus-visible+span{outline:2px solid var(--airelle);outline-offset:5px}
-.case-coeur{display:flex;align-items:center;gap:10px;font-weight:600;cursor:pointer}
-.case-coeur input{width:20px;height:20px;accent-color:var(--airelle)}
-.ed-actions{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px;border-top:1px dashed rgba(43,30,21,.18)}
-.ed-actions button{appearance:none;cursor:pointer;border-radius:999px;padding:9px 13px;font:600 .82rem/1 var(--f-texte);border:1px solid rgba(43,30,21,.22);background:#fff;color:var(--encre)}
-.ed-actions .suppr{margin-left:auto;color:var(--airelle);border-color:rgba(200,52,76,.4)}
-.ed-actions .suppr.arme{background:var(--airelle);color:var(--papier)}
-.ed-actions button:disabled{opacity:.4;cursor:default}
-.ed-actions button:focus-visible{outline:2px solid var(--airelle);outline-offset:2px}
-.btn-ajouter{appearance:none;cursor:pointer;width:100%;padding:14px;border-radius:14px;border:2px dashed rgba(200,52,76,.45);background:transparent;color:var(--airelle);font:700 .95rem/1 var(--f-texte)}
-.btn-ajouter:hover{background:rgba(200,52,76,.06)}
-.btn-ajouter:focus-visible{outline:2px solid var(--airelle);outline-offset:2px}
-.barre-brouillon{position:fixed;z-index:65;left:0;right:0;top:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;
-  padding:calc(10px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));
-  background:var(--bougie);color:var(--nuit);font-size:.9rem;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.35)}
-.barre-brouillon button{appearance:none;cursor:pointer;border-radius:999px;padding:8px 14px;font:700 .85rem/1 var(--f-texte);border:1.5px solid var(--nuit);background:transparent;color:var(--nuit)}
-.barre-brouillon .principal{background:var(--nuit);color:var(--bougie-clair)}
-.barre-brouillon button:disabled{opacity:.5}
-.barre-brouillon button:focus-visible{outline:2px solid var(--nuit);outline-offset:2px}
-.toast{position:fixed;z-index:95;left:50%;bottom:calc(74px + env(safe-area-inset-bottom,0px));translate:-50% 0;width:max-content;max-width:min(460px,calc(100% - 32px));padding:12px 16px;border-radius:12px;
-  background:var(--givre);color:var(--nuit);font-size:.92rem;font-weight:600;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.45);animation:monte .3s cubic-bezier(.3,1.3,.5,1)}
-.toast.erreur{background:var(--airelle);color:var(--papier)}
+.ed-champs{display:grid;gap:18px;padding:8px 16px 18px}
+.ed-postit{display:grid;gap:14px;padding:16px;border-radius:16px;background:#fbe3a8}
+.ligne-emoji{display:flex;gap:12px;align-items:flex-start}
+.champ .ligne-emoji input{flex:none;width:68px;text-align:center;font-size:22px;padding-inline:6px}
+.emojis{display:flex;flex-wrap:wrap;gap:5px;min-width:0}
+.emojis button{appearance:none;border:0;cursor:pointer;width:42px;height:42px;border-radius:10px;background:#fff;font-size:20px;line-height:1}
+.emojis button:hover{background:var(--sable-2)}
+.papiers{display:flex;flex-wrap:wrap;gap:12px;border:0;margin:0;padding:0;min-width:0}
+.papiers span{display:block;width:46px;height:46px;border-radius:12px;background:var(--emballage);--creme:var(--creme-2)}
+.case-coeur{display:flex;align-items:center;gap:12px;font-weight:500;cursor:pointer}
+.ed-actions{display:flex;flex-wrap:wrap;gap:8px}
+.ed-actions button{min-height:44px;padding:8px 16px;font-size:15px;background:#fff}
+.ed-actions .suppr{margin-left:auto;color:var(--rouge)}
+.ed-actions .suppr.arme{background:var(--rouge);color:#fff}
+.btn-ajouter{appearance:none;border:0;cursor:pointer;width:100%;min-height:56px;border-radius:16px;background:var(--menthe);font:500 16px/1.2 var(--f)}
+.btn-ajouter:hover{background:#93c7b7}
+.barre-brouillon{position:fixed;z-index:65;left:0;right:0;top:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 16px;
+  padding:calc(12px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) 12px max(18px,env(safe-area-inset-left,0px));background:var(--ocre);font-size:16px;font-weight:500;line-height:1.3}
+.barre-brouillon button{min-height:44px;padding:8px 16px;background:#fff}
+.barre-brouillon .principal{background:var(--encre);color:#fff}
+.toast{position:fixed;z-index:95;left:50%;bottom:calc(78px + env(safe-area-inset-bottom,0px));translate:-50% 0;width:max-content;max-width:min(480px,calc(100% - 32px));margin:0;padding:14px 20px;border-radius:16px;
+  background:var(--encre);color:#fff;font-size:16px;font-weight:500;line-height:1.35;text-align:center;box-shadow:0 8px 28px rgba(0,0,0,.25);animation:monte .3s cubic-bezier(.3,1.3,.5,1)}
+.toast{box-shadow:0 0 0 3px var(--creme),0 8px 28px rgba(0,0,0,.25)}
+.toast.erreur{background:var(--corail);color:var(--encre)}
 
-/* ---------- Décors propres à chaque thème ---------- */
-:root[data-theme="anniversaire"] .lune,:root[data-theme="fete"] .lune{display:none}
-.ballon{position:absolute;bottom:-70px;width:26px;height:32px;border-radius:50% 50% 50% 50%/44% 44% 56% 56%;opacity:.88;
-  background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.7) 0 8%,transparent 32%),var(--c);box-shadow:inset -4px -6px 10px rgba(0,0,0,.2)}
-.ballon::before{content:"";position:absolute;left:50%;bottom:-4px;width:7px;height:5px;translate:-50% 0;background:var(--c);clip-path:polygon(50% 0,100% 100%,0 100%)}
-.ballon::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:48px;margin-top:3px;background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,0))}
-.etincelle{position:absolute;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:var(--c);box-shadow:0 0 8px 2px var(--c)}
-h1.long{font-size:clamp(2.4rem,8vw,5rem)}
-/* véhicule du traîneau : un traîneau pour Noël, un chariot (qui s'envole avec des ballons) sinon */
-.v-chariot,.v-ballons{display:none}
-:root[data-theme="anniversaire"] .v-traineau,:root[data-theme="fete"] .v-traineau{display:none}
-:root[data-theme="anniversaire"] .v-chariot,:root[data-theme="fete"] .v-chariot{display:inline}
-:root[data-theme="anniversaire"] .luge.envol .v-ballons,:root[data-theme="fete"] .luge.envol .v-ballons{display:inline}
-.v-corps{fill:var(--airelle)}
-.v-trait{fill:none;stroke:var(--bougie);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-.v-roue{fill:var(--nuit-2);stroke:var(--bougie);stroke-width:3}
-.v-moyeu{fill:var(--bougie)}
-.v-ficelle{fill:none;stroke:rgba(255,255,255,.65);stroke-width:1}
-/* choix de l'occasion dans l'éditeur */
-.themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border:0;margin:0;padding:0;min-width:0}
-.themes legend{padding:0;margin-bottom:8px;font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--encre-douce)}
-.theme-choix{position:relative;cursor:pointer}
-.theme-choix input{position:absolute;opacity:0;width:1px;height:1px}
-.theme-choix span{display:grid;justify-items:center;gap:4px;padding:12px 6px;border-radius:12px;border:1.5px solid rgba(43,30,21,.18);background:#fff;font-weight:600;font-size:.88rem;text-align:center}
-.theme-choix b{font-size:1.6rem;line-height:1;font-weight:400}
-.theme-choix input:checked+span{border-color:var(--airelle);box-shadow:0 0 0 3px rgba(200,52,76,.15);background:#fff8f1}
-.theme-choix input:focus-visible+span{outline:2px solid var(--airelle);outline-offset:2px}
-.champ select{width:100%;min-width:0;padding:10px 12px;border:1px solid rgba(43,30,21,.22);border-radius:10px;background:#fff;color:var(--encre);font:400 1rem/1.4 var(--f-texte)}
-.champ select:focus-visible{outline:2px solid var(--airelle);outline-offset:1px}
-.champ.invalide select{border-color:var(--airelle)}
-/* la liste des mercis (admin) */
-.mercis{display:grid;gap:14px;padding:24px 22px 20px}
-.mercis ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-height:min(56vh,460px);overflow-y:auto}
-.mercis label{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;border:1px solid rgba(43,30,21,.16);background:#fff;cursor:pointer}
-.mercis label:has(:checked){background:rgba(31,75,64,.1);border-color:rgba(31,75,64,.35)}
-.mercis label .pastille{font-size:1rem;box-shadow:none}
-.mercis b{display:block;font-weight:700}
-.mercis small{display:block;font-size:.86rem;color:var(--encre-douce);overflow-wrap:anywhere}
-.mercis input{width:22px;height:22px;accent-color:var(--sapin)}
-.champ input[type="date"]{width:100%;min-width:0;padding:9px 12px;border:1px solid rgba(43,30,21,.22);border-radius:10px;background:#fff;color:var(--encre);font:400 1rem/1.4 var(--f-texte)}
-.nouvelle-occasion{display:grid;gap:8px;padding:12px 14px;border-radius:12px;background:rgba(43,30,21,.05)}
-.nouvelle-occasion .btn-pn{justify-self:start}
+/* ---------- Ce qui passe derrière le pingouin, selon l'occasion ---------- */
+.ballon{position:absolute;bottom:-90px;width:44px;height:52px;border-radius:50% 50% 50% 50%/46% 46% 54% 54%;background:var(--c);box-shadow:var(--relief)}
+.ballon::before{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:7px;translate:-50% 0;background:var(--c);border-radius:2px;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.ballon::after{content:"";position:absolute;left:50%;top:100%;width:1.5px;height:44px;margin-top:4px;background:var(--vert)}
+.etincelle{position:absolute;width:11px;height:11px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--c);box-shadow:inset -2px -2px 3px rgba(0,0,0,.15)}
+.filante{position:absolute;width:120px;height:7px;margin-left:-120px;border-radius:7px;background:linear-gradient(90deg,rgba(232,185,74,0),var(--ocre));transform-origin:100% 50%;opacity:0}
+.filante::after{content:"";position:absolute;right:-13px;top:-10px;width:27px;height:27px;background:#ffcf4d;clip-path:polygon(50% 0,64% 33%,100% 38%,74% 62%,81% 98%,50% 80%,19% 98%,26% 62%,0 38%,36% 33%)}
 
-@media (max-width:560px){
+/* ---------- Écrans moyens ---------- */
+@media (max-width:1180px){
+  .grille>.carte{grid-column:span 6}
+  .grille>.carte.seule{grid-column:1/-1}
+  .traineau-in{grid-template-columns:1fr auto}
+  .piste{grid-column:1/-1;grid-row:2}
+}
+/* ---------- Téléphone : le pingouin d'abord, deux paquets par ligne, la fiche s'ouvre en grand ---------- */
+@media (max-width:860px){
+  .bande{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+  .hero{padding-bottom:30px}
+  .hero-in{grid-template-columns:minmax(0,1fr)}
+  .pingouin{order:-1;width:106%;max-width:600px;margin:0 -3% 18px;justify-self:center}
+  .surtitre{margin-bottom:10px}
+  .sous-titre{margin-top:18px}
+  .hero-actions{margin-top:22px;gap:8px}
+  .hero-actions .btn{padding-inline:14px;font-size:15px;gap:8px}
+  .lettre-papier{margin-top:20px;padding:26px 22px 28px;font-size:18px}
+  .lettre-papier .l-salut{font-size:26px}
+  .liste{padding-block:40px 40px}
+}
+@media (max-width:640px){
+  .traineau{padding-block:20px 24px}
+  .traineau-in{grid-template-columns:minmax(0,1fr);gap:16px}
+  .piste{grid-row:auto}
+  .compte{grid-row:1}
+  .rebours{gap:8px}
+  .case{flex:1;min-width:0}
+  .barre-admin{padding:18px}
+  .actions-admin,.actions-admin>*{width:100%}
+  .grille{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .grille>.carte,.grille>.carte.seule{grid-column:auto}
+  .carte{perspective:none}
+  .carte-in{display:block;transform:none!important;transition:none}
+  .face-arriere{display:none}
+  .face-avant{width:100%;height:100%;min-height:222px;padding:18px 9px 14px;gap:9px;border-radius:20px}
+  .cadeau{width:84%;font-size:9px}
+  .etiquette{right:-7%}
+  .indice{font-size:15px}
+  body:has(.fiche[open]) .toast{bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+  .idee-avant{font-size:14px;padding:6px 9px;border-radius:10px}
+  .deballe .nom-avant{display:block;max-width:100%;font-weight:500;font-size:17px;line-height:1.12;letter-spacing:-.02em;overflow-wrap:anywhere;hyphens:auto}
+  .deballe .indice{font-weight:400}
+  .fiche-corps h3,.dialogue h2,.pn-tete h2{font-size:27px}
+  .dialogue form,.mercis{padding:24px 20px 20px}
+  .dlg-boutons>*{flex:1 1 auto}
+  .pn-tete,.pn-corps,.pn-pied{padding-left:18px;padding-right:18px}
+  .ed-cadeau>summary{flex-wrap:wrap}
+  .ed-nom{flex:1 1 45%;overflow-wrap:break-word}
+  .ed-resa{order:9;max-width:none;margin-left:45px}
+  .pn-tete{gap:10px}
+  .pn-tete .btn-pn{padding-inline:14px}
+  .pn-boutons>*{flex:1 1 auto;padding-inline:12px}
+  .pied{padding-bottom:88px}
+  .pied .largeur{padding:24px 22px}
   .reglages{flex-direction:column-reverse;align-items:flex-end}
-  #btn-reglages{display:inline-flex;padding:12px}
+  #btn-reglages{display:inline-flex;padding:13px}
   .reglages-liste{display:none;flex-direction:column;align-items:flex-end}
   .reglages.ouvert .reglages-liste{display:flex;animation:monte .2s ease-out}
-  .reglages-liste .reglage{padding:13px 16px;font-size:.88rem;background:rgba(12,29,26,.94)}
-  /* La lune, plus petite, se range à droite sous la guirlande, au-dessus du titre. */
-  .lune{top:-5px;right:16px;width:38px;height:38px}
-  .lune::before{inset:-80px}
-  .surtitre{padding-right:58px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}
@@ -691,9 +594,9 @@ h1.long{font-size:clamp(2.4rem,8vw,5rem)}
 </style>
 </head>
 <body>
-<orbit-header app-name="Mes souhaits" theme="gift" accent-var="--bougie" github="https://github.com/matvanghe2-boop/mes-souhaits" compact static></orbit-header>
+<orbit-header app-name="Mes souhaits" theme="gift" accent-var="--accent" github="https://github.com/matvanghe2-boop/mes-souhaits" compact static></orbit-header>
 <!-- theme="default" : la page a déjà sa propre neige, le fond du réseau n'en ajoute pas une seconde. -->
-<orbit-ambient theme="default" accent-var="--bougie" density="0.6" blend="screen"></orbit-ambient>
+<orbit-ambient theme="default" accent-var="--accent" density="0.6"></orbit-ambient>
 <div class="intro" id="intro">
   <div class="intro-guirlande" id="intro-guirlande">
     <svg viewBox="0 0 360 46" preserveAspectRatio="none"><path d="M0 6 Q20 40 40 6 Q60 40 80 6 Q100 40 120 6 Q140 40 160 6 Q180 40 200 6 Q220 40 240 6 Q260 40 280 6 Q300 40 320 6 Q340 40 360 6"/></svg>
@@ -714,13 +617,79 @@ h1.long{font-size:clamp(2.4rem,8vw,5rem)}
 
   <header class="hero">
     <div class="ciel" id="ciel" aria-hidden="true"></div>
-    <div class="lune" id="lune" aria-hidden="true"></div>
     <div class="bande">
-      <div class="largeur hero-in">
+      <div class="largeur hero-in" id="zone-lettre">
         <div class="hero-texte">
-          <p class="surtitre"><span id="annee">Noël</span> · pour <span data-dest>la famille</span></p>
+          <p class="surtitre"><span id="annee">Noël</span>, pour <span data-dest>la famille</span></p>
           <h1 id="titre-page">Ma liste<br>de <em>Noël</em></h1>
           <p class="sous-titre" id="sous-titre">Quelques idées pour remplir la hotte.</p>
+          <div class="hero-actions">
+            <a class="btn principal" href="#titre-liste">Voir les idées</a>
+            <button class="btn enveloppe" id="enveloppe" type="button" aria-expanded="false" aria-controls="lettre">
+              <span class="env-corps" aria-hidden="true"><span class="env-dos"></span><span class="env-papier"></span><span class="env-face"></span><span class="env-rabat"></span></span>
+              <span id="env-label">Lire le petit mot</span>
+              <span class="env-badge" aria-hidden="true">1</span>
+            </button>
+          </div>
+        </div>
+        <img class="pingouin" id="pingouin" width="1365" height="840" alt="">
+        <script>
+        /* L'image suit l'occasion écrite par le serveur : posée ici, elle se charge avant tout le reste du code. */
+        window.poserPingouin = function (theme) {
+          var i = document.getElementById("pingouin"), f = "/images/pingouin-" + theme;
+          i.sizes = "(max-width: 860px) 62vw, 54vw";
+          i.srcset = f + "-760.webp 760w, " + f + ".webp 1365w";
+          i.src = f + ".webp";
+        };
+        poserPingouin(document.documentElement.dataset.theme || "noel");
+        </script>
+        <div class="lettre" id="lettre" inert aria-hidden="true">
+          <div class="lettre-in">
+            <div class="lettre-papier" id="lettre-texte"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="bande traineau" aria-labelledby="titre-traineau">
+      <div class="largeur traineau-in">
+        <div>
+          <p class="traineau-titre" id="titre-traineau"><span id="nb-pris">0</span> sur <span id="nb-total">0</span> cadeaux pris en charge</p>
+          <p class="traineau-phrase" id="traineau-phrase"></p>
+        </div>
+        <div class="piste" id="piste" aria-hidden="true">
+          <div class="piste-rempli"></div>
+          <div class="luge" id="luge">
+            <svg viewBox="0 -14 140 98">
+              <g class="v-ballons">
+                <path class="v-ficelle" d="M52 -26 L66 38 M70 -38 L68 38 M88 -26 L70 38"/>
+                <ellipse cx="52" cy="-36" rx="9" ry="11" fill="#ff7fab"/>
+                <ellipse cx="70" cy="-48" rx="9" ry="11" fill="#e8b94a"/>
+                <ellipse cx="88" cy="-36" rx="9" ry="11" fill="#a4d4c5"/>
+              </g>
+              <g class="v-traineau">
+                <path d="M12 46 C10 30 12 18 22 16 C28 15 31 20 31 26 V46 Z" class="v-dossier"/>
+              </g>
+              <g id="colis"></g>
+              <g class="v-traineau">
+                <path d="M10 46 H112 C120 46 123 40 123 33 C123 27 128 24 132 28 C135 32 133 44 125 53 C119 60 110 64 100 64 H26 C16 64 10 58 10 46 Z" class="v-corps"/>
+                <path d="M10 46 H112" class="v-trait"/>
+                <path d="M30 64 V76 M68 64 V76 M100 64 V76" class="v-trait"/>
+                <path d="M10 76 H108 C122 76 132 70 134 60 C135 54 131 51 127 53" class="v-trait"/>
+              </g>
+              <g class="v-chariot">
+                <path class="v-trait" d="M28 52 L8 34 M4 31 L12 37"/>
+                <rect class="v-corps" x="26" y="46" width="88" height="20" rx="8"/>
+                <path class="v-trait" d="M26 46 H114 M34 56 H106"/>
+                <circle class="v-roue" cx="44" cy="72" r="9"/>
+                <circle class="v-roue" cx="98" cy="72" r="9"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div class="compte">
           <div class="rebours" id="rebours" role="timer" aria-live="off">
             <div class="case"><span class="nb" id="r-j">00</span><span class="unite" id="u-j">jours</span></div>
             <div class="case"><span class="nb" id="r-h">00</span><span class="unite" id="u-h">heures</span></div>
@@ -729,78 +698,16 @@ h1.long{font-size:clamp(2.4rem,8vw,5rem)}
           </div>
           <p class="rebours-legende" id="rebours-legende">avant Noël</p>
         </div>
-
-        <div class="hero-lettre" id="zone-lettre">
-          <div class="env-zone">
-            <p class="astuce-lettre" aria-hidden="true"><span>Ouvre-moi !</span><svg viewBox="0 0 58 50"><path d="M4 8 C22 2 42 10 47 36"/><path d="M37 30 L47 39 L52 27"/></svg></p>
-            <button class="enveloppe" id="enveloppe" type="button" aria-expanded="false" aria-controls="lettre">
-              <span class="env-corps" aria-hidden="true">
-                <span class="env-dos"></span>
-                <span class="env-papier" id="env-salut">Coucou,</span>
-                <span class="env-face"></span>
-                <span class="env-rabat"></span>
-                <span class="cachet"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z" fill="rgba(255,255,255,.8)"/></svg></span>
-                <span class="env-badge">1</span>
-              </span>
-              <span class="env-label" id="env-label">Un petit mot pour vous</span>
-            </button>
+        <div class="traineau-bas">
+          <div class="qui" id="qui" hidden>
+            <h3>Qui s'occupe de quoi</h3>
+            <ul id="qui-liste"></ul>
           </div>
-          <div class="lettre" id="lettre" inert aria-hidden="true">
-            <div class="lettre-in">
-              <div class="lettre-papier" id="lettre-texte"></div>
-            </div>
+          <div class="suivi">
+            <span class="synchro attente" id="synchro" role="status">Connexion…</span>
+            <p>Tout le monde voit qui s'occupe de quoi. La liste se met à jour toute seule, toutes les quelques secondes.</p>
           </div>
         </div>
-      </div>
-    </div>
-    <svg class="foret" id="foret" aria-hidden="true"></svg>
-  </header>
-
-  <main>
-    <section class="bande traineau" aria-labelledby="titre-traineau">
-      <div class="largeur traineau-in">
-        <div class="traineau-haut">
-          <p class="traineau-titre" id="titre-traineau"><span class="gros" id="nb-pris">0</span> sur <span id="nb-total">0</span> cadeaux pris en charge</p>
-          <span class="synchro attente" id="synchro" role="status">Connexion…</span>
-        </div>
-        <div class="piste" id="piste" aria-hidden="true">
-          <div class="piste-rempli"></div>
-          <div class="luge" id="luge">
-            <svg viewBox="0 -14 140 98">
-              <g class="v-ballons">
-                <path class="v-ficelle" d="M52 -26 L66 38 M70 -38 L68 38 M88 -26 L70 38"/>
-                <ellipse cx="52" cy="-36" rx="9" ry="11" fill="#ff5d8f"/>
-                <ellipse cx="70" cy="-48" rx="9" ry="11" fill="#ffc857"/>
-                <ellipse cx="88" cy="-36" rx="9" ry="11" fill="#5fd8c4"/>
-              </g>
-              <g class="v-traineau">
-                <path d="M12 46 C10 30 12 18 22 16 C28 15 31 20 31 26 V46 Z" fill="#a8293f"/>
-                <path d="M14 22 C16 19 20 18 24 19" fill="none" stroke="#f3b950" stroke-width="2" stroke-linecap="round"/>
-              </g>
-              <g id="colis"></g>
-              <g class="v-traineau">
-                <path d="M10 46 H112 C120 46 123 40 123 33 C123 27 128 24 132 28 C135 32 133 44 125 53 C119 60 110 64 100 64 H26 C16 64 10 58 10 46 Z" fill="#c8344c"/>
-                <path d="M10 46 H112" stroke="#f3b950" stroke-width="2.5" stroke-linecap="round"/>
-                <path d="M30 55 c0-4 6-4 6 0 c0 3-4 3-4 0" fill="none" stroke="#f3b950" stroke-width="1.8" stroke-linecap="round"/>
-                <path d="M30 64 V76 M68 64 V76 M100 64 V76" stroke="#f3b950" stroke-width="3" stroke-linecap="round"/>
-                <path d="M10 76 H108 C122 76 132 70 134 60 C135 54 131 51 127 53" fill="none" stroke="#f3b950" stroke-width="3.5" stroke-linecap="round"/>
-              </g>
-              <g class="v-chariot">
-                <path class="v-trait" d="M28 52 L8 34 M4 31 L12 37"/>
-                <rect class="v-corps" x="26" y="46" width="88" height="20" rx="3"/>
-                <path class="v-trait" d="M26 46 H114 M34 56 H106"/>
-                <circle class="v-roue" cx="44" cy="72" r="9"/><circle class="v-moyeu" cx="44" cy="72" r="2.6"/>
-                <circle class="v-roue" cx="98" cy="72" r="9"/><circle class="v-moyeu" cx="98" cy="72" r="2.6"/>
-              </g>
-            </svg>
-          </div>
-        </div>
-        <p class="traineau-phrase" id="traineau-phrase"></p>
-        <div class="qui" id="qui" hidden>
-          <h3>Qui s'occupe de quoi</h3>
-          <ul id="qui-liste"></ul>
-        </div>
-        <p class="discret">Tout le monde voit qui s'occupe de quoi. La liste se met à jour toute seule, toutes les quelques secondes.</p>
       </div>
     </section>
 
@@ -900,7 +807,7 @@ h1.long{font-size:clamp(2.4rem,8vw,5rem)}
   <div class="pn-tete">
     <div>
       <h2 id="pn-titre" tabindex="-1">Modifier la liste</h2>
-      <p>Tes changements s'affichent en aperçu derrière. La famille ne les voit qu'après « Enregistrer ».</p>
+      <p>Tes changements s'affichent en aperçu derrière. La famille ne les voit qu'après «&nbsp;Enregistrer&nbsp;».</p>
     </div>
     <button class="btn-pn" id="pn-fermer" type="button">Voir l'aperçu</button>
   </div>
@@ -909,13 +816,13 @@ h1.long{font-size:clamp(2.4rem,8vw,5rem)}
       <h3 id="pn-occasion-titre">L'occasion</h3>
       <fieldset class="themes">
         <legend>Thème</legend>
-        <label class="theme-choix"><input type="radio" name="ed-theme" id="ed-theme-noel" value="noel" data-config="theme"><span><b>🎄</b>Noël</span></label>
-        <label class="theme-choix"><input type="radio" name="ed-theme" id="ed-theme-anniversaire" value="anniversaire" data-config="theme"><span><b>🎂</b>Anniversaire</span></label>
-        <label class="theme-choix"><input type="radio" name="ed-theme" id="ed-theme-fete" value="fete" data-config="theme"><span><b>🎉</b>Fête</span></label>
+        <label class="theme-choix"><input type="radio" name="ed-theme" id="ed-theme-noel" value="noel" data-config="theme"><span><img src="/images/pingouin-noel-760.webp" loading="lazy" alt="">Noël</span></label>
+        <label class="theme-choix"><input type="radio" name="ed-theme" id="ed-theme-anniversaire" value="anniversaire" data-config="theme"><span><img src="/images/pingouin-anniversaire-760.webp" loading="lazy" alt="">Anniversaire</span></label>
+        <label class="theme-choix"><input type="radio" name="ed-theme" id="ed-theme-fete" value="fete" data-config="theme"><span><img src="/images/pingouin-fete-760.webp" loading="lazy" alt="">Fête</span></label>
       </fieldset>
       <div class="deux">
         <div class="champ"><label for="ed-titre">Titre</label><input type="text" id="ed-titre" data-config="titre" maxlength="40" autocomplete="off"></div>
-        <div class="champ"><label for="ed-motdore">Mot en doré</label><input type="text" id="ed-motdore" data-config="motDore" maxlength="30" autocomplete="off"></div>
+        <div class="champ"><label for="ed-motdore">Mot souligné</label><input type="text" id="ed-motdore" data-config="motDore" maxlength="30" autocomplete="off"></div>
       </div>
       <div class="champ"><label for="ed-soustitre">Sous-titre</label><input type="text" id="ed-soustitre" data-config="sousTitre" maxlength="120" autocomplete="off"></div>
       <div class="champ"><label for="ed-date">Date de l'événement</label><input type="date" id="ed-date" data-config="date"><p class="aide" id="aide-date">Sert au compte à rebours.</p></div>
@@ -956,7 +863,7 @@ h1.long{font-size:clamp(2.4rem,8vw,5rem)}
 </div>
 <p class="toast" id="toast" role="status" hidden></p>
 
-<noscript><p style="position:fixed;inset:auto 0 0;margin:0;padding:12px;background:#c8344c;color:#fff;text-align:center">Active JavaScript pour voir la liste.</p></noscript>
+<noscript><p style="position:fixed;inset:auto 0 0;margin:0;padding:12px;background:#0a0a0a;color:#fff;text-align:center">Active JavaScript pour voir la liste.</p></noscript>
 
 <script>
 (() => {
@@ -973,24 +880,30 @@ const txt = v => (v == null ? "" : String(v)).trim();
 const pluriel = (n, un, plusieurs) => (n > 1 ? plusieurs : un);
 const ID_OK = /^[a-zA-Z0-9_-]{1,40}$/;
 const NOMS_PAPIER = ["rouge à pois dorés", "vert rayé", "kraft quadrillé", "bleu nuit à flocons", "doré rayé", "vichy rouge"];
-const TEINTES_PAPIER = { 1: ["#b8304a", "#f0c45c"], 2: ["#235c4d", "#d13a52"], 3: ["#c49a62", "#c8344c"], 4: ["#24386a", "#e9e2cf"], 5: ["#e2a537", "#1f4b40"], 6: ["#a8293f", "#f4efe4"] };
+const TEINTES_PAPIER = { 1: "#e0453a", 2: "#2f8176", 3: "#cf9558", 4: "#4a63a3", 5: "#e8b94a", 6: "#d8364d" };
+/* La couleur des cartes : l'ordre part d'une autre teinte à chaque occasion ; un papier ne va pas sur une carte où il se perdrait. */
+const TEINTES_CARTE = { noel: ["rose", "menthe", "ocre", "vert", "lavande", "peche"], anniversaire: ["rose", "vert", "lavande", "peche", "ocre", "menthe"], fete: ["lavande", "ocre", "vert", "rose", "menthe", "peche"] };
+const PAPIER_PERDU = { 1: ["rose"], 2: ["vert"], 3: ["peche", "ocre"], 4: ["vert", "peche"], 5: ["ocre"], 6: ["rose"] };
 const EMOJIS = ["🎁", "📖", "🎧", "🧣", "🧦", "☕", "🍫", "🎲", "🪴", "🎟️", "👟", "👕", "🧴", "🕯️", "📷", "🎮", "⌚", "🎨", "🧸", "🍷", "🎒", "🧩", "🎵", "✈️"];
-const COULEURS_PERSONNES = ["#c8344c", "#1f7a5c", "#2f5fb3", "#b5651d", "#7b3fa0", "#0e7c86", "#a8471f", "#4a5bd1", "#8a5a12", "#c2185b"];
+const COULEURS_PERSONNES = ["#c8344c", "#1f7a5c", "#2f5fb3", "#a85a16", "#7b3fa0", "#0e7c86", "#a8471f", "#4a5bd1", "#8a5a12", "#c2185b"];
 
 /* Les occasions. Les textes par défaut existent aussi dans api/page.js (titre et aperçu servis sans JavaScript). */
 const THEMES = {
-  noel: { nom: "Noël", titre: "Ma liste de", motDore: "Noël", sousTitre: "Quelques idées pour remplir la hotte.",
+  noel: { pingouin: "Un pingouin en pâte à modeler avec un bonnet et une écharpe rouges, un sapin et des cadeaux",
+    nom: "Noël", titre: "Ma liste de", motDore: "Noël", sousTitre: "Quelques idées pour remplir la hotte.",
     avant: "avant Noël", presque: "C'est presque Noël !", jourJ: "Joyeux Noël à tous !", apres: "Merci à tous, et joyeux Noël !",
     rubrique: "Sous le sapin", vehicule: "traîneau", intro: "Chut… on allume les lumières", pied: "Joyeux Noël à tous.",
-    particules: ["Neige douce", "Tempête de neige", "Sans neige"], couleur: "#0c1d1a" },
-  anniversaire: { nom: "Anniversaire", titre: "Ma liste d'", motDore: "anniversaire", sousTitre: "Quelques idées pour souffler les bougies en beauté.",
+    particules: ["Neige douce", "Tempête de neige", "Sans neige"], couleur: "#fffaf0" },
+  anniversaire: { pingouin: "Un pingouin en pâte à modeler avec une couronne, un gâteau, des ballons et des cadeaux",
+    nom: "Anniversaire", titre: "Ma liste d'", motDore: "anniversaire", sousTitre: "Quelques idées pour souffler les bougies en beauté.",
     avant: "avant le grand jour", presque: "C'est presque le grand jour !", jourJ: "C'est le grand jour !", apres: "Merci à tous pour cette belle fête !",
     rubrique: "La pile de cadeaux", vehicule: "chariot", intro: "Chut… on allume les bougies", pied: "Merci d'avance, et vive la fête !",
-    particules: ["Confettis doux", "Pluie de confettis", "Sans confettis"], couleur: "#160f26" },
-  fete: { nom: "Fête", titre: "Ma liste pour la", motDore: "fête", sousTitre: "Quelques idées pour faire plaisir.",
+    particules: ["Confettis doux", "Pluie de confettis", "Sans confettis"], couleur: "#fffaf0" },
+  fete: { pingouin: "Un pingouin en pâte à modeler avec un chapeau de fête, entouré de cadeaux",
+    nom: "Fête", titre: "Ma liste pour la", motDore: "fête", sousTitre: "Quelques idées pour faire plaisir.",
     avant: "avant la fête", presque: "C'est presque l'heure !", jourJ: "C'est la fête !", apres: "Merci à tous, c'était une belle fête !",
     rubrique: "La table des cadeaux", vehicule: "chariot", intro: "Chut… on allume les lampions", pied: "Merci d'avance, et à très vite !",
-    particules: ["Paillettes", "Pluie de paillettes", "Sans paillettes"], couleur: "#0b1229" }
+    particules: ["Paillettes", "Pluie de paillettes", "Sans paillettes"], couleur: "#fffaf0" }
 };
 let themeActif = THEMES[document.documentElement.dataset.theme] ? document.documentElement.dataset.theme : "noel";
 const T = () => THEMES[themeActif];
@@ -1229,7 +1142,7 @@ const confettis = (() => {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   addEventListener("resize", () => { if (tourne) taille(); else prete = false; });
-  const COULEURS = ["#f3b950", "#c8344c", "#74cdb5", "#f4efe4", "#92b6ff", "#fff1cc"];
+  const COULEURS = ["#e8b94a", "#ff6b5a", "#a4d4c5", "#ff7fab", "#b8a4ed", "#ffb084"];
   function etoile(s) {
     ctx.beginPath(); ctx.moveTo(0, -s);
     ctx.quadraticCurveTo(0, 0, s, 0); ctx.quadraticCurveTo(0, 0, 0, s);
@@ -1283,13 +1196,12 @@ const confettis = (() => {
 const neige = (() => {
   const cv = $("#neige"), ctx = cv.getContext("2d");
   const MODES = ["douce", "tempete", "off"];
-  const TEINTES = { anniversaire: ["#ffc857", "#ff5d8f", "#5fd8c4", "#9aa6ff", "#f7f0f6"], fete: ["#f6c453", "#fff3cf", "#ffe08a"] };
+  const TEINTES = { noel: ["#c3dbe6", "#d3e4eb", "#b5d2df"], anniversaire: ["#e8b94a", "#ff7fab", "#a4d4c5", "#b8a4ed", "#ffb084"], fete: ["#e8b94a", "#f3d48c", "#b8a4ed"] };
   let mode = memo.lire("neige", "douce");
   if (!MODES.includes(mode)) mode = "douce";
   let W = 0, H = 0, flocons = [], raf = 0, t = 0, dernier = 0;
-  let etoiles = [], cielVu = true, haut = 0;   // les étoiles du ciel, dessinées ici : une toile au lieu de 80 animations
   function flocon(enHaut) {
-    const z = Math.random(), teintes = TEINTES[themeActif] || ["#f4efe4"];
+    const z = Math.random(), teintes = TEINTES[themeActif];
     return { x: Math.random() * W, y: enHaut ? -10 - Math.random() * 40 : Math.random() * H, r: 0.7 + z * z * 2.8,
       vy: 0.25 + z * 1.05, a: Math.random() * 6.28, va: 0.006 + Math.random() * 0.018, amp: 0.25 + Math.random() * 0.7, o: 0.3 + z * 0.6,
       c: teintes[(Math.random() * teintes.length) | 0], rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.08, tilt: Math.random() * 6.28 };
@@ -1306,22 +1218,9 @@ const neige = (() => {
     ctx.quadraticCurveTo(0, 0, -s, 0); ctx.quadraticCurveTo(0, 0, 0, -s);
     ctx.fill();
   }
-  function dessinerCiel() {
-    if (!cielVu) return;
-    const glisse = Math.min(haut, 1000) * 0.22 - haut;
-    ctx.fillStyle = "#fff";
-    for (const e of etoiles) {
-      const y = e.y + glisse;
-      if (y < -4 || y > H + 4) continue;
-      const eclat = reduit ? 0.4 : 0.5 + 0.5 * Math.sin(t * e.v + e.p);
-      ctx.globalAlpha = 0.25 + 0.7 * eclat;
-      ctx.beginPath(); ctx.arc(e.x, y, e.r * (1 + 0.35 * eclat), 0, 6.283); ctx.fill();
-    }
-  }
   /** `pas` : temps écoulé, en soixantièmes de seconde (0 = image fixe). */
   function dessiner(pas) {
     ctx.clearRect(0, 0, W, H);
-    dessinerCiel();
     const lent = themeActif === "noel" ? 1 : 0.7;
     const vite = (mode === "tempete" ? 2.3 : 1) * lent, vent = mode === "tempete" ? 1.6 + Math.sin(t / 180) * 0.8 : 0.15;
     for (const f of flocons) {
@@ -1344,25 +1243,24 @@ const neige = (() => {
         ctx.save(); ctx.translate(f.x, f.y); etoile4(1.2 + f.r * 1.3); ctx.restore();
       } else {
         ctx.globalAlpha = f.o;
-        ctx.fillStyle = "#f4efe4";
-        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill();
+        ctx.fillStyle = f.c;
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r * 1.5, 0, 6.283); ctx.fill();
       }
     }
     ctx.globalAlpha = 1;
   }
   // Le pas suit le temps, pas l'écran : même allure à 60 et à 144 Hz, et jamais plus de 60 dessins par seconde.
-  // Sans neige, il ne reste que les étoiles, qui se contentent de 12.
   function boucle(ms) {
     raf = requestAnimationFrame(boucle);
     const ecoule = ms - dernier;
-    if (ecoule < (mode === "off" ? 80 : 15)) return;
+    if (ecoule < 15) return;
     dernier = ms;
-    const pas = Math.min(mode === "off" ? 6 : 3, ecoule / 16.67);
+    const pas = Math.min(3, ecoule / 16.67);
     t += pas; dessiner(pas);
   }
   function lancer() {
     cancelAnimationFrame(raf); ajuster();
-    if (reduit || (mode === "off" && !cielVu)) { dessiner(0); return; }
+    if (reduit || mode === "off") { dessiner(0); return; }
     raf = requestAnimationFrame(boucle);
   }
   function taille() {
@@ -1375,13 +1273,10 @@ const neige = (() => {
   }
   taille(); lancer();
   addEventListener("resize", taille);
-  addEventListener("scroll", () => { haut = scrollY; if (reduit) dessiner(0); }, { passive: true });
   return {
     suivant() { mode = MODES[(MODES.indexOf(mode) + 1) % MODES.length]; memo.ecrire("neige", mode); lancer(); return this.libelle(); },
     libelle() { return T().particules[MODES.indexOf(mode)]; },
-    changerTheme() { flocons = []; ajuster(); dessiner(0); },
-    ciel(liste) { etoiles = liste; haut = scrollY; if (reduit) dessiner(0); },
-    cielVisible(oui) { if (oui !== cielVu) { cielVu = oui; lancer(); } }
+    changerTheme() { flocons = []; ajuster(); dessiner(0); }
   };
 })();
 function majLibelleNeige() {
@@ -1390,9 +1285,9 @@ function majLibelleNeige() {
   b.setAttribute("aria-label", l);
 }
 
-/* ============================ Guirlande, forêt et ciel ============================ */
+/* ============================ Guirlande et ciel ============================ */
 const NOTES = [784, 880, 1046.5, 1174.7, 1318.5, 1568, 1760];
-const COULEURS_AMPOULES = ["var(--bougie)", "var(--airelle)", "var(--menthe)", "var(--givre)", "var(--glacier)"];
+const COULEURS_AMPOULES = ["var(--corail)", "var(--ocre)", "var(--menthe)", "var(--rose)", "var(--lavande)"];
 /* En haut de la page : guirlande d'ampoules (Noël), fanions (anniversaire) ou lampions ronds (fête). */
 function construireGuirlande() {
   const box = $(".guirlande"), svg = $("#fil"), cont = $("#ampoules");
@@ -1413,7 +1308,7 @@ function construireGuirlande() {
   svg.setAttribute("viewBox", `0 0 ${W} 40`);
   let fanions = "";
   if (anniv) {
-    const C = ["var(--bougie)", "var(--airelle)", "var(--menthe)", "var(--glacier)", "var(--givre)"];
+    const C = COULEURS_AMPOULES;
     let k = 0;
     for (const [x0, cx, creux, x1] of segments) {
       for (const t of [0.2, 0.5, 0.8]) {
@@ -1421,83 +1316,17 @@ function construireGuirlande() {
         const x = u * u * x0 + 2 * u * t * cx + t * t * x1, y = u * u * haut + 2 * u * t * creux + t * t * haut;
         const dx = 2 * u * (cx - x0) + 2 * t * (x1 - cx), dy = 2 * u * (creux - haut) + 2 * t * (haut - creux);
         const angle = (Math.atan2(dy, dx) * 180) / Math.PI;
-        fanions += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${angle.toFixed(1)})"><polygon class="fanion" points="-7,0 7,0 0,15" style="fill:${C[k % C.length]};--retard:${(-(k * 0.37) % 2.6).toFixed(2)}s;--duree:${(2.2 + (k % 3) * 0.4).toFixed(1)}s"/></g>`;
+        fanions += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${angle.toFixed(1)})"><polygon class="fanion" points="-8,2 8,2 0,17" style="fill:${C[k % C.length]};stroke:${C[k % C.length]};--retard:${(-(k * 0.37) % 2.6).toFixed(2)}s;--duree:${(2.2 + (k % 3) * 0.4).toFixed(1)}s"/></g>`;
         k++;
       }
     }
   }
   svg.innerHTML = `<path class="cable" d="${d}"/>${fanions}`;
   if (anniv) { cont.innerHTML = ""; return; }
-  const C = fete ? ["var(--bougie-clair)", "var(--bougie)", "#ffe6a8"] : COULEURS_AMPOULES;
+  const C = fete ? ["var(--lavande)", "var(--ocre)", "var(--corail)", "var(--menthe)", "var(--rose)"] : COULEURS_AMPOULES;
   cont.innerHTML = pts.map(([x, y], i) =>
-    `<span class="ampoule${fete ? " ronde" : ""}" data-i="${i}" style="left:${x.toFixed(1)}px;top:${(y + (fete ? 9 : -1)).toFixed(1)}px;--c:${C[i % C.length]};--i:${i};--r:${fete ? 0 : i % 2 ? 7 : -7}deg"></span>`
+    `<span class="ampoule${fete ? " ronde" : ""}" data-i="${i}" style="left:${x.toFixed(1)}px;top:${(y + (fete ? 4 : 1)).toFixed(1)}px;--c:${C[i % C.length]};--i:${i};--r:${fete ? 0 : i % 2 ? 7 : -7}deg"></span>`
   ).join("");
-}
-/* En bas de l'en-tête : forêt de sapins (Noël), collines et pile de paquets (anniversaire), ville illuminée (fête). */
-function construireForet() {
-  const svg = $("#foret");
-  const W = Math.round(svg.getBoundingClientRect().width || innerWidth), H = 160, cle = `${W}-${themeActif}`;
-  if (!W || svg.dataset.cle === cle) return;
-  svg.dataset.cle = cle;
-  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-  svg.setAttribute("preserveAspectRatio", "none");
-  let graine = 12345;
-  const alea = () => { graine = (graine * 16807) % 2147483647; return graine / 2147483647; };
-  const colline = `<path class="colline" d="M0 ${H}L0 138Q${W * 0.25} 124 ${W * 0.5} 136T${W} 132L${W} ${H}Z"/>`;
-  const sol = `M0 ${H - 6}H${W}V${H}H0Z`;
-  if (themeActif === "anniversaire") {
-    let loin = `M0 ${H}L0 118`;
-    for (let x = 0; x < W + 90; x += 90) loin += `Q${x + 45} ${80 + alea() * 28} ${x + 90} ${108 + alea() * 14}`;
-    loin += `L${W + 90} ${H}Z`;
-    let pres = "";
-    for (let x = -10; x < W + 40; x += 30 + alea() * 34) {
-      const w = 22 + alea() * 30, h = 18 + alea() * 36, y = 160 - h, r = 3 + w * 0.09, cx = x + w / 2;
-      pres += `M${x.toFixed(1)} 160V${y.toFixed(1)}H${(x + w).toFixed(1)}V160Z`;
-      pres += `M${(cx - 2 * r).toFixed(1)} ${y.toFixed(1)}a${r.toFixed(1)} ${(r * 0.8).toFixed(1)} 0 1 1 ${(2 * r).toFixed(1)} 0a${r.toFixed(1)} ${(r * 0.8).toFixed(1)} 0 1 1 ${(2 * r).toFixed(1)} 0Z`;
-    }
-    svg.innerHTML = `<path class="loin" d="${loin}"/>${colline}<path class="pres" d="${pres}${sol}"/>`;
-    return;
-  }
-  if (themeActif === "fete") {
-    let loin = "", fenetres = "", pres = "";
-    for (let x = -10; x < W + 20;) {
-      const w = 26 + alea() * 40, h = 40 + alea() * 70, y = 140 - h;
-      loin += `M${x.toFixed(1)} 140V${y.toFixed(1)}H${(x + w).toFixed(1)}V140Z`;
-      for (let fy = y + 8; fy < 132; fy += 12) for (let fx = x + 5; fx < x + w - 6; fx += 9) if (alea() < 0.28) fenetres += `M${fx.toFixed(1)} ${fy.toFixed(1)}h4v5h-4Z`;
-      x += w + 2 + alea() * 6;
-    }
-    for (let x = -10; x < W + 20;) {
-      const w = 40 + alea() * 60, h = 14 + alea() * 30, y = 162 - h;
-      pres += `M${x.toFixed(1)} 162V${y.toFixed(1)}L${(x + w / 2).toFixed(1)} ${(y - 10).toFixed(1)}L${(x + w).toFixed(1)} ${y.toFixed(1)}V162Z`;
-      x += w;
-    }
-    svg.innerHTML = `<path class="loin" d="${loin}"/><path class="fenetres" d="${fenetres}"/>${colline}<path class="pres" d="${pres}${sol}"/>`;
-    return;
-  }
-  const sapin = (cx, base, h) => {
-    const w = h * 0.58, t = base - h;
-    const P = (dx, dy) => `${(cx + dx * w).toFixed(1)} ${(t + dy * h).toFixed(1)}`;
-    return `M${P(0, 0)}L${P(.26, .34)}L${P(.12, .34)}L${P(.38, .66)}L${P(.22, .66)}L${P(.5, .93)}L${P(.05, .93)}L${P(.05, 1)}L${P(-.05, 1)}L${P(-.05, .93)}L${P(-.5, .93)}L${P(-.22, .66)}L${P(-.38, .66)}L${P(-.12, .34)}L${P(-.26, .34)}Z`;
-  };
-  let loin = "", pres = "";
-  for (let x = -20; x < W + 40; x += 34 + alea() * 26) loin += sapin(x, 140, 46 + alea() * 54);
-  for (let x = -10; x < W + 60; x += 60 + alea() * 44) pres += sapin(x, 164, 62 + alea() * 72);
-  svg.innerHTML =
-    `<path class="loin" d="${loin}"/>` +
-    `<path class="colline" d="M0 ${H}L0 138Q${W * 0.25} 124 ${W * 0.5} 136T${W} 132L${W} ${H}Z"/>` +
-    `<path class="pres" d="${pres}M0 ${H - 6}H${W}V${H}H0Z"/>`;
-}
-function construireCiel() {
-  const ciel = $("#ciel"), W = ciel.clientWidth, H = ciel.clientHeight;
-  if (!W || Number(ciel.dataset.w) === W) return;
-  ciel.dataset.w = W;
-  let haut = 0;
-  for (let e = ciel; e; e = e.offsetParent) haut += e.offsetTop;
-  let graine = 4242;
-  const alea = () => { graine = (graine * 16807) % 2147483647; return graine / 2147483647; };
-  neige.ciel(Array.from({ length: Math.min(80, Math.round(W / 15)) }, () => ({
-    x: alea() * W, y: haut + alea() * 0.72 * H, r: (0.8 + alea() * 1.9) / 2, v: Math.PI / (60 * (1.8 + alea() * 3.4)), p: alea() * 6.28
-  })));
 }
 /* Ce qui sort de l'écran s'arrête : guirlande, en-tête et traîneau. */
 function surveillerEcran() {
@@ -1505,13 +1334,12 @@ function surveillerEcran() {
   const veille = new IntersectionObserver(entrees => {
     for (const e of entrees) {
       e.target.classList.toggle("loin", !e.isIntersecting);
-      if (e.target.classList.contains("hero")) neige.cielVisible(e.isIntersecting);
       if (e.isIntersecting && e.target.classList.contains("traineau")) feterSiPlein();
     }
   }, { rootMargin: "60px" });
   for (const el of $$(".guirlande,.hero,.traineau")) veille.observe(el);
 }
-/* Ciel vivant : étoiles filantes (Noël), ballons qui s'envolent (anniversaire), feux d'artifice (fête). */
+/* Derrière le pingouin : une étoile filante (Noël), un ballon qui s'envole (anniversaire), une gerbe de billes (fête). */
 function evenementCiel() {
   if (reduit || document.hidden || document.documentElement.classList.contains("intro-active")) return;
   const ciel = $("#ciel"), r = ciel.getBoundingClientRect();
@@ -1523,7 +1351,7 @@ function evenementCiel() {
 function lacherBallon(ciel, r) {
   const el = document.createElement("span");
   el.className = "ballon";
-  const C = ["var(--airelle)", "var(--bougie)", "var(--menthe)", "var(--glacier)"];
+  const C = COULEURS_AMPOULES;
   el.style.setProperty("--c", C[(Math.random() * C.length) | 0]);
   el.style.left = `${(6 + Math.random() * 86).toFixed(1)}%`;
   ciel.appendChild(el);
@@ -1538,7 +1366,7 @@ function lacherBallon(ciel, r) {
 }
 function feuArtifice(ciel, r) {
   const x = r.width * (0.15 + Math.random() * 0.7), y = 90 + Math.random() * r.height * 0.3;
-  const C = ["#f6c453", "#ff7a8a", "#8fb0ff", "#6fd3c0", "#fff3cf"];
+  const C = COULEURS_AMPOULES;
   const c = C[(Math.random() * C.length) | 0], n = 18, rayon = 50 + Math.random() * 40;
   for (let i = 0; i < n; i++) {
     const e = document.createElement("span");
@@ -1577,24 +1405,6 @@ function planifierCiel() {
   const [min, plage] = themeActif === "anniversaire" ? [2500, 3500] : themeActif === "fete" ? [3000, 4500] : [4500, 8500];
   setTimeout(() => { evenementCiel(); planifierCiel(); }, min + Math.random() * plage);
 }
-function brancherParallaxe() {
-  if (reduit) return;
-  const lune = $("#lune"), ciel = $("#ciel");
-  let attente = false;
-  addEventListener("scroll", () => {
-    if (attente) return;
-    attente = true;
-    requestAnimationFrame(() => {
-      attente = false;
-      const y = Math.min(scrollY, 1000);
-      lune.style.transform = `translateY(${(y * 0.38).toFixed(1)}px)`;
-      ciel.style.transform = `translateY(${(y * 0.22).toFixed(1)}px)`;
-      const loin = $("#foret .loin");
-      if (loin) loin.style.transform = `translateY(${(y * 0.1).toFixed(1)}px)`;
-    });
-  }, { passive: true });
-}
-
 /* ============================ Accueil (première visite) ============================ */
 function lancerAccueil() {
   const racine = document.documentElement;
@@ -1678,13 +1488,6 @@ function tic() {
   }
   reboursLance = true;
 }
-/** Un reflet passe sur le mot doré toutes les 20 secondes, au lieu d'une animation sans fin. */
-function dorer() {
-  const em = $("#titre-page em");
-  if (reduit || document.hidden || !em || !em.animate || $(".hero").classList.contains("loin")) return;
-  em.animate([{ backgroundPosition: "100% 0" }, { backgroundPosition: "0% 0" }], { duration: 3300 });
-}
-
 /* ============================ Occasion (thème, titre, textes) ============================ */
 function appliquerTheme() {
   const c = D.config, nouveau = THEMES[c.theme] ? c.theme : "noel";
@@ -1692,13 +1495,14 @@ function appliquerTheme() {
     themeActif = nouveau;
     document.documentElement.dataset.theme = nouveau;
     construireGuirlande();
-    construireForet();
+    poserPingouin(nouveau);
     neige.changerTheme();
     majLibelleNeige();
     const meta = $('meta[name="theme-color"]');
     if (meta) meta.content = T().couleur;
   }
   const th = T();
+  $("#pingouin").alt = th.pingouin;
   const debut = txt(c.titre) || th.titre, mot = txt(c.motDore) || th.motDore, complet = joindreTitre(debut, mot);
   const h1 = $("#titre-page");
   h1.innerHTML = /['’]$/.test(debut) ? `${esc(debut)}<em>${esc(mot)}</em>` : `${esc(debut)} <em>${esc(mot)}</em>`;
@@ -1714,7 +1518,6 @@ function appliquerTheme() {
 function rendreLettre() {
   const c = D.config;
   const salut = txt(c.salutation) || `Coucou ${dest()},`;
-  $("#env-salut").textContent = salut;
   $("#lettre-texte").innerHTML =
     `<p class="l-salut">${esc(salut)}</p>` +
     c.lettre.map(p => `<p>${esc(p)}</p>`).join("") +
@@ -1730,13 +1533,14 @@ function preparerEnveloppe() {
     env.setAttribute("aria-expanded", String(ouverte));
     lettre.inert = !ouverte;
     lettre.setAttribute("aria-hidden", String(!ouverte));
-    $("#env-label").textContent = ouverte ? "Refermer la lettre" : "Un petit mot pour vous";
+    $("#env-label").textContent = ouverte ? "Replier le petit mot" : "Lire le petit mot";
     if (ouverte) {
       zone.classList.add("lettre-lue");
       memo.ecrire("lettreLue", true);
       son.note(1318.5, 0, 1.4, 0.1); son.note(1975.5, 0.12, 1.4, 0.07);
       const r = env.getBoundingClientRect();
-      confettis.eclat(r.left + r.width / 2, r.top + r.height * 0.3, 28, { vitesse: 6, etoiles: 1, couleurs: ["#f3b950", "#fff1cc", "#c8344c"] });
+      confettis.eclat(r.left + r.width / 2, r.top + r.height * 0.3, 28, { vitesse: 6, etoiles: 1, couleurs: ["#e8b94a", "#ff7fab", "#ff6b5a"] });
+      setTimeout(() => { if (env.getAttribute("aria-expanded") === "true") lettre.scrollIntoView({ block: "nearest", behavior: reduit ? "auto" : "smooth" }); }, reduit ? 0 : 560);
     }
   });
 }
@@ -1789,31 +1593,31 @@ function cadeauHTML(c, num) {
       <span class="ruban-v"></span><span class="ruban-h"></span>
       <span class="couvercle"></span>
       <span class="noeud"><i></i><i></i><b></b></span>
-      <span class="etiquette"><span>N°${num}${c.coeur ? " <em>♥</em>" : ""}</span><small>à déballer</small></span>
+      <span class="etiquette">N°${num}${c.coeur ? " <em>♥</em>" : ""}</span>
       <span class="pris-avant"></span>
     </span>`;
 }
 
 function ficheCorpsHTML(c, num, idTitre) {
-  const infos = [["Prix", c.prix], ["Où le trouver", c.ou], ["Détails", c.details]].filter(x => txt(x[1]));
+  const infos = [["Où le trouver", c.ou], ["Détails", c.details]].filter(x => txt(x[1]));
   const lien = lienSur(c.lien);
   const sugg = txt(c.suggestion), mot = txt(c.mot);
   const postIt = sugg || mot
     ? `<div class="post-it">${sugg ? `<p class="pi-titre">Qui pourrait s'en occuper</p><p class="pi-sugg">${esc(sugg)}</p>` : `<p class="pi-titre">Petit mot</p>`}${mot ? `<p class="pi-mot">${esc(mot)}</p>` : ""}</div>`
     : "";
   return `
-    <div class="bandeau"></div>
-    <div class="illu" aria-hidden="true">${esc(c.emoji)}</div>
-    <p class="numero">Paquet n°${num}${c.coeur ? ' · <span class="coeur">Coup de cœur</span>' : ""}</p>
+    <div class="fiche-tete"><div class="illu" aria-hidden="true"><span>${esc(c.emoji)}</span></div>
+      <p class="numero">Paquet n°${num}${c.coeur ? " <span>Coup de cœur</span>" : ""}</p></div>
     <h3 tabindex="-1"${idTitre ? ` id="${idTitre}"` : ""}>${esc(txt(c.nom) || "Cadeau sans nom")}</h3>
     ${txt(c.note) ? `<p class="note">${esc(c.note)}</p>` : ""}
     ${infos.length ? `<dl class="infos">${infos.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}
     ${lien ? `<a class="lien" href="${esc(lien)}" target="_blank" rel="noopener noreferrer">Voir l'idée en ligne ↗</a>` : ""}
     ${postIt}
     <div class="actions">
+      ${txt(c.prix) ? `<p class="prix">${esc(c.prix)}</p>` : ""}
       <div class="resa-zone"></div>
-      <button class="btn-remballer" type="button" data-action="remballer">Remballer</button>
-    </div>
+      </div>
+    <button class="btn-remballer" type="button" data-action="remballer">Remballer</button>
     <span class="tampon" aria-hidden="true">Pris !</span>`;
 }
 
@@ -1884,7 +1688,7 @@ function majCarte(carte) {
   $(".indice", carte).textContent =
     estCompact() && deballe
       ? (etat === "libre" ? "Voir la fiche" : etat === "moi" ? "Tu t'en occupes" : `${nom} s'en ${k > 1 ? "occupent" : "occupe"}`)
-      : (etat === "libre" ? (partage && k ? "Il reste des parts" : "Touche pour déballer") : etat === "moi" ? "Tu t'en occupes · touche pour revoir" : `${nom} s'en ${k > 1 ? "occupent" : "occupe"} · touche pour voir`);
+      : (etat === "libre" ? (partage && k ? "Il reste des parts" : "Touche pour déballer") : etat === "moi" ? "Tu t'en occupes · touche pour revoir" : `${nom} s'en ${k > 1 ? "occupent" : "occupe"} · touche pour voir`);
   $(".face-avant", carte).setAttribute("aria-label",
     (deballe && estCompact() ? `Voir la fiche du paquet n°${num}` : etat === "libre" ? `Déballer le paquet n°${num}` : `Paquet n°${num}`) +
     (partage ? `, ${k} ${pluriel(k, "part prise", "parts prises")} sur ${n}` : "") +
@@ -1947,8 +1751,8 @@ function deballer(carte, opts = {}) {
   etape(1000, () => {
     carte.classList.add("surgit");
     const r = $(".objet", carte).getBoundingClientRect();
-    const ruban = getComputedStyle(carte).getPropertyValue("--ruban").trim() || "#c8344c";
-    confettis.eclat(r.left + r.width / 2, r.top, opts.discret ? 14 : 40, { vitesse: 7, etoiles: 0.7, couleurs: ["#f3b950", "#fff1cc", "#f4efe4", ruban] });
+    const ruban = getComputedStyle(carte).getPropertyValue("--ruban").trim() || "#ff6b5a";
+    confettis.eclat(r.left + r.width / 2, r.top, opts.discret ? 14 : 40, { vitesse: 7, etoiles: 0.7, couleurs: ["#e8b94a", "#ff7fab", "#a4d4c5", ruban] });
     if (!opts.discret) son.carillon();
   });
   etape(estCompact() ? 1600 : 1500, fin);
@@ -2023,6 +1827,31 @@ function majCompteurs() {
   for (const k of ["moins20", "de20a50", "plus50"]) $(`[data-filtre="${k}"]`).hidden = filtre !== k && !D.cadeaux.some(c => tranche(c) === k);
 }
 
+/** Couleur et largeur des cartes affichées : jamais deux fois la même couleur à la suite, et des rangées toujours pleines. */
+const RANGEES = [[5, 4, 3], [3, 4, 5], [4, 5, 3]], PAIRES = [[7, 5], [5, 7]];
+function habillerCartes(cartes) {
+  const ordre = TEINTES_CARTE[themeActif], donnees = [], largeurs = [];
+  const texte = cartes.map(c => { const g = trouver(c.dataset.id); return [g.nom, g.nom, g.note, g.ou, g.details, g.suggestion, g.mot].join("").length; });
+  for (let reste = cartes.length, k = 0; reste > 0; k++) {
+    const rangee = reste === 1 ? [6] : [...(reste === 2 || reste === 4 ? PAIRES[k % 2] : RANGEES[k % 3])];
+    // Le texte le plus long de la rangée prend la carte la plus large : les fiches restent basses.
+    const debut = largeurs.length, places = rangee.map((_, i) => i).sort((a, b) => texte[debut + b] - texte[debut + a]);
+    if (Math.max(...rangee.map((_, i) => texte[debut + i])) > 120) { const tri = [...rangee].sort((a, b) => b - a); places.forEach((i, n) => { rangee[i] = tri[n]; }); }
+    largeurs.push(...rangee); reste -= rangee.length;
+  }
+  cartes.forEach((carte, i) => {
+    const interdites = [...(PAPIER_PERDU[trouver(carte.dataset.id).papier] || []), ...donnees.slice(-3)];
+    let k = i;
+    while (interdites.includes(ordre[k % 6])) k++;
+    const teinte = ordre[k % 6];
+    donnees.push(teinte);
+    if (carte.dataset.teinte) carte.classList.remove(`c-${carte.dataset.teinte}`);
+    carte.dataset.teinte = teinte;
+    carte.classList.add(`c-${teinte}`);
+    carte.classList.toggle("seule", i === cartes.length - 1 && i % 2 === 0);
+    carte.style.setProperty("--l", largeurs[i]);
+  });
+}
 function appliquerFiltre() {
   let visibles = 0;
   for (const el of $$(".carte", grille)) {
@@ -2031,6 +1860,7 @@ function appliquerFiltre() {
     el.hidden = !ok;
     if (ok) visibles++;
   }
+  habillerCartes(cartesVisibles());
   vide.hidden = visibles > 0;
   vide.textContent = filtre === "libres" ? `Tout est déjà pris. Le ${T().vehicule} est plein !` : VIDES[filtre];
   majToutDeballer();
@@ -2047,11 +1877,11 @@ function majTraineau(observer) {
   let html = "";
   for (let i = 0; i < visibles; i++) {
     const c = prisListe[Math.min(prisListe.length - 1, Math.floor((i * k) / Math.max(visibles, 1)))];
-    const [fond] = TEINTES_PAPIER[c.papier] || TEINTES_PAPIER[1], ruban = couleurPersonne(personnesDe(c.id)[0].nom);
+    const fond = TEINTES_PAPIER[c.papier] || TEINTES_PAPIER[1], ruban = couleurPersonne(personnesDe(c.id)[0].nom);
     const [x, y] = PLACES[i];
     const neuf = observer && i >= colisAffiches;
     html += `<g class="colis${neuf ? " tombe" : ""}" style="--d:${neuf ? (i - colisAffiches) * 110 : 0}ms">` +
-      `<rect x="${x}" y="${y}" width="16" height="14" rx="1.5" fill="${fond}"/>` +
+      `<rect x="${x}" y="${y}" width="16" height="14" rx="3.5" fill="${fond}"/>` +
       `<rect x="${x + 6}" y="${y}" width="4" height="14" fill="#fff" opacity=".6"/>` +
       `<rect x="${x + 6.5}" y="${y}" width="3" height="14" fill="${ruban}"/>` +
       `<rect x="${x}" y="${y + 5.5}" width="16" height="3" fill="${ruban}"/>` +
@@ -2068,7 +1898,7 @@ function envolTraineau() {
   let n = 0;
   const trainee = setInterval(() => {
     const r = luge.getBoundingClientRect();
-    confettis.eclat(r.left + r.width * 0.2, r.top + r.height * 0.75, 6, { vitesse: 1.5, etoiles: 1, gravite: 0.02, duree: 40, couleurs: ["#fff1cc", "#f3b950", "#ffffff"] });
+    confettis.eclat(r.left + r.width * 0.2, r.top + r.height * 0.75, 6, { vitesse: 1.5, etoiles: 1, gravite: 0.02, duree: 40, couleurs: ["#ffd76a", "#e8b94a", "#a4d4c5"] });
     if (++n > 18) clearInterval(trainee);
   }, 100);
   setTimeout(() => {
@@ -2232,7 +2062,7 @@ function ouvrirFiche(carte) {
   if (!c || typeof fiche.showModal !== "function") return;
   ficheId = id;
   const p = c.papier || 1;
-  ficheCarte.className = `fiche-carte fiche-corps p${p}`;
+  ficheCarte.className = `fiche-carte fiche-corps p${p} c-${carte.dataset.teinte}`;
   ficheCarte.innerHTML = `<button class="fiche-fermer" type="button" data-action="fermer" aria-label="Fermer la fiche">×</button>` + ficheCorpsHTML(c, Number(carte.dataset.num), "fiche-titre");
   ficheCarte.dataset.sig = "";
   fiche.showModal();
@@ -2365,7 +2195,7 @@ function preparerDialogue() {
       const cible = fiche.open ? ficheCarte : carteDe(id);
       if (cible) {
         const r = cible.getBoundingClientRect();
-        confettis.eclat(r.left + r.width / 2, r.top + Math.min(r.height * 0.75, innerHeight * 0.7), 80, { vitesse: 11, couleurs: [couleurPersonne(nom), "#f3b950", "#fff1cc", "#f4efe4"] });
+        confettis.eclat(r.left + r.width / 2, r.top + Math.min(r.height * 0.75, innerHeight * 0.7), 80, { vitesse: 11, couleurs: [couleurPersonne(nom), "#e8b94a", "#ff7fab", "#a4d4c5"] });
       }
       son.ding();
       const reste = nbParts(trouver(id)) - partsDe(id).length;
@@ -2440,7 +2270,7 @@ function signalerConnexion(ok) {
   s.textContent = "Mis à jour en direct";
   // Le point ne bat qu'à chaque vraie mise à jour.
   if (!reduit && !document.hidden && s.animate && !$(".traineau").classList.contains("loin")) {
-    try { s.animate([{ boxShadow: "0 0 0 0 rgba(116,205,181,.6)" }, { boxShadow: "0 0 0 8px rgba(116,205,181,0)" }], { duration: 1200, pseudoElement: "::before" }); } catch (e) { /* ancien navigateur */ }
+    try { s.animate([{ boxShadow: "0 0 0 0 rgba(164,212,197,.6)" }, { boxShadow: "0 0 0 8px rgba(164,212,197,0)" }], { duration: 1200, pseudoElement: "::before" }); } catch (e) { /* ancien navigateur */ }
   }
 }
 function appliquerEtat(e) {
@@ -2580,7 +2410,7 @@ function majBarreAdmin() {
   const t = $("#admin-texte");
   if (DEMO) t.textContent = "Démo : l'éditeur est ouvert à tous. Change d'occasion, ajoute un cadeau, libère les réservations : rien n'est enregistré.";
   else if (horsLigne) t.textContent = "La base de données n'est pas encore branchée : les réservations et l'enregistrement ne marchent pas encore.";
-  else if (SAUVE && SAUVE.exemple) t.textContent = "Ces cadeaux sont des exemples. Touche « Modifier la liste » pour mettre tes vrais cadeaux. Toi seul vois ce message.";
+  else if (SAUVE && SAUVE.exemple) t.textContent = "Ces cadeaux sont des exemples. Touche « Modifier la liste » pour mettre tes vrais cadeaux. Toi seul vois ce message.";
   else t.textContent = "Toi seul vois ces boutons. Tes changements apparaissent pour toute la famille dès que tu enregistres.";
 }
 async function initAdmin() {
@@ -3081,15 +2911,11 @@ function preparerReglages() {
 /* ============================ Démarrage ============================ */
 lancerAccueil();
 construireGuirlande();
-construireForet();
-construireCiel();
 let tRes = 0;
-addEventListener("resize", () => { clearTimeout(tRes); tRes = setTimeout(() => { construireGuirlande(); construireForet(); construireCiel(); }, 150); });
-brancherParallaxe();
+addEventListener("resize", () => { clearTimeout(tRes); tRes = setTimeout(() => { construireGuirlande(); }, 150); });
 planifierCiel();
 tic();
 setInterval(tic, 1000);
-setInterval(dorer, 20000);
 preparerEnveloppe();
 brancherListe();
 preparerFiche();

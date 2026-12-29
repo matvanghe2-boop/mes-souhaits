@@ -51,8 +51,9 @@ http.createServer(async (req, res) => {
       "/apple-touch-icon.png": ["apple-touch-icon.png", "image/png"]
     };
     const police = /^\/polices\/([a-z0-9-]+\.woff2)$/.exec(url.pathname);
-    if (police || statiques[url.pathname]) {
-      const [fichier, type] = police ? [`polices/${police[1]}`, "font/woff2"] : statiques[url.pathname];
+    const image = /^\/images\/([a-z0-9-]+\.webp)$/.exec(url.pathname);
+    if (police || image || statiques[url.pathname]) {
+      const [fichier, type] = police ? [`polices/${police[1]}`, "font/woff2"] : image ? [`images/${image[1]}`, "image/webp"] : statiques[url.pathname];
       res.writeHead(200, { "content-type": type, "cache-control": "no-store" });
       res.end(await readFile(path.join(racine, fichier)));
       return;

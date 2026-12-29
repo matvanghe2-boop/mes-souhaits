@@ -8,11 +8,11 @@ import { lireListe, listeInitiale, texte, THEMES } from "./_lib/commun.js";
 
 // Mêmes textes par défaut que la table THEMES de page.html.
 const META = {
-  noel: { emoji: "🎄", titre: "Ma liste de", motDore: "Noël", couleur: "#0c1d1a", sousTitre: "Quelques idées pour remplir la hotte.",
+  noel: { emoji: "🎄", titre: "Ma liste de", motDore: "Noël", couleur: "#fffaf0", sousTitre: "Quelques idées pour remplir la hotte.",
     intro: "Chut… on allume les lumières", rubrique: "Sous le sapin", pied: "Joyeux Noël à tous." },
-  anniversaire: { emoji: "🎂", titre: "Ma liste d'", motDore: "anniversaire", couleur: "#160f26", sousTitre: "Quelques idées pour souffler les bougies en beauté.",
+  anniversaire: { emoji: "🎂", titre: "Ma liste d'", motDore: "anniversaire", couleur: "#fffaf0", sousTitre: "Quelques idées pour souffler les bougies en beauté.",
     intro: "Chut… on allume les bougies", rubrique: "La pile de cadeaux", pied: "Merci d'avance, et vive la fête !" },
-  fete: { emoji: "🎉", titre: "Ma liste pour la", motDore: "fête", couleur: "#0b1229", sousTitre: "Quelques idées pour faire plaisir.",
+  fete: { emoji: "🎉", titre: "Ma liste pour la", motDore: "fête", couleur: "#fffaf0", sousTitre: "Quelques idées pour faire plaisir.",
     intro: "Chut… on allume les lampions", rubrique: "La table des cadeaux", pied: "Merci d'avance, et à très vite !" }
 };
 const DESCRIPTION = "Déballe les paquets et dis à la famille de quel cadeau tu t'occupes.";
@@ -77,7 +77,7 @@ export async function GET(request) {
     `<meta property="og:image:type" content="image/jpeg">`,
     `<meta property="og:image:width" content="1200">`,
     `<meta property="og:image:height" content="630">`,
-    `<meta property="og:image:alt" content="Des paquets cadeaux emballés et le titre Ma liste de souhaits">`,
+    `<meta property="og:image:alt" content="Un pingouin en pâte à modeler entouré de cadeaux, et le titre Ma liste de souhaits">`,
     `<meta property="og:locale" content="fr_FR">`,
     `<meta name="twitter:card" content="summary_large_image">`,
     `<meta name="theme-color" content="${m.couleur}">`

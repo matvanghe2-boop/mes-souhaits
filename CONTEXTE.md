@@ -27,7 +27,11 @@ On dit « Je m'en occupe » avec son prénom, et tout le monde voit en direct qu
   `HSETNX`. Une réservation simple est la part n° 1 : rien à migrer. `/api/etat` rend `parts` en plus ; dans `reservations`, un cadeau à
   plusieurs n'apparaît qu'une fois complet, donc une page restée ouverte continue de marcher.
 - **Mercis** : table `noel:mercis`, lue et écrite par `api/admin.js` seulement ; « Libérer toutes les réservations » l'efface.
-- Étoiles et neige : une seule toile (`neige`), 60 images par seconde au plus. Ce qui sort de l'écran s'arrête (classe `loin`).
+- Neige, confettis ou paillettes : une seule toile (`neige`), 60 images par seconde au plus. Ce qui sort de l'écran s'arrête (classe `loin`).
+- Style « pâte à modeler » : couleurs des cartes données par `habillerCartes()` (jamais deux voisines pareilles, la carte la plus large au texte le
+  plus long). Un pingouin par occasion dans `images/` (deux tailles), fait par `outils/pingouins3d.py` sous Blender ; celui de la fête est l'image de la maquette.
+- `outils/controle-visuel.mjs` : ouvre tout le site dans Chrome à 1360 et 390 px et refuse débordement, texte coupé, contraste faible ; réserve et
+  libère pour de vrai en local. `--seul noel` pour une occasion (une à la fois : deux ensemble saturent le PC et faussent les attentes), `--captures dossier` pour les images. À lancer à la main après un changement d'apparence.
 - `api/etat.js` (liste + réservations), `api/reserver.js` (prise **atomique** : un seul gagnant si deux clics simultanés),
   `api/admin.js` (enregistrer la liste, libérer un cadeau ou toutes les réservations), `api/commun.js`.
 - `outils/` : serveur local et `generer-images.py` (images de partage, demande Chrome + Pillow) — non déployés.
@@ -39,10 +43,12 @@ On dit « Je m'en occupe » avec son prénom, et tout le monde voit en direct qu
 - Dans Orbit : catégorie Relations, pingouin de fête (ajouté le 2026-11-17). Le fond du réseau reste en `theme="default"` : la page a déjà sa neige.
 
 ## État actuel
+- 2026-12-29, **en ligne**, style validé par l'utilisateur : nouveau style sur toute la page, l'éditeur, les images de partage et l'icône.
+  Fonctions, base et réservations inchangées. Dans `api/page.js`, seuls la couleur du navigateur et le texte de l'image de partage ont changé.
 - 2026-12-25, **en ligne** : les 14 points de l'audit. Secondes toujours visibles, page gardée, une toile au lieu de 80 animations (processeur
   au repos divisé par deux), intro d'une seconde et demie que tout geste passe, demandes espacées à 30 s sans geste, éditeur qui ne refait que la
   carte touchée, cadeau à plusieurs, filtres de prix, rappel d'agenda, mercis, ruban à la couleur de chacun, guirlande dorée quand tout est pris.
-- 2026-12-24, **en ligne** : polices servies par le site au lieu de Google Fonts, mêmes familles et mêmes graisses (`polices/`, déclarées en tête du style de `page.html`). `outils/partage.html`, qui fabrique les images, reste sur Google.
+- Polices servies par le site (`polices/`) : Rubik seule.
 - 2026-12-16 : `CLAUDE.md`, `CONTEXTE.md`, `.claude/` et `outils/verifier-syntaxe.mjs` commités et poussés ;
   `graphify-out/` ignoré par git et par Vercel.
 
@@ -50,8 +56,12 @@ On dit « Je m'en occupe » avec son prénom, et tout le monde voit en direct qu
 Aucune.
 
 ## Prochaines étapes / idées en attente
+- À décider par l'utilisateur : garder le bouton « Voir les idées » (simple lien vers la liste, venu de la maquette) ? Filtres sur une seule ligne à faire
+  glisser sur téléphone ? Un seul bouton de réglages sur ordinateur, comme sur téléphone ?
 - À vérifier par l'utilisateur : le rappel d'agenda sur son téléphone (le fichier s'ouvre-t-il dans l'agenda ?), et un vrai cadeau à plusieurs avec deux personnes.
 
 ## Pièges connus
+- Prénom, prix et suggestion sont des champs libres : tout nouvel endroit qui les affiche doit accepter un mot très long (`overflow-wrap:anywhere`). Le contrôle visuel le vérifie.
+- Une fois, le contrôle a signalé 16 px de débordement pendant l'écran d'accueil (anniversaire, 1360 px), jamais revu ensuite. Il nomme maintenant l'élément.
 - **`LIEN-ADMIN.txt` contient le vrai lien admin** : ne jamais l'afficher, le copier ni le publier.
 - Dépôt public : vérifier qu'aucun secret ni lien admin n'entre dans un commit (`LIEN-ADMIN.txt` et `.env*` sont ignorés).

@@ -12,7 +12,8 @@ et tout le monde voit qui s'occupe de quoi, en direct, sans doublon possible.
   - `etat.js` renvoie la liste et les réservations.
   - `reserver.js` prend ou libère un cadeau (la prise est atomique : un seul gagnant si deux personnes cliquent en même temps).
   - `admin.js` enregistre la liste, libère un cadeau ou toutes les réservations.
-- `outils/` : serveur de test local et génération des images de partage (non déployés).
+- `images/` : les pingouins en pâte à modeler, un par occasion, en deux tailles.
+- `outils/` (non déployés) : serveur de test local, contrôle visuel dans Chrome (`controle-visuel.mjs`), images de partage (`generer-images.py`), pingouins sous Blender (`pingouins3d.py`).
 
 ## Réglages sur Vercel
 
